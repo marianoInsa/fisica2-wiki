@@ -4186,12 +4186,8 @@
     "bloque": "1. Electricidad",
     "origin": "pdf",
     "source": "UT 01 c MultipleChoice.pdf (#24)",
-    "question_md": "Para una esfera conductora de radio a y con una carga Q. Determinar el campo eléctrico a una distancia r",
+    "question_md": "Para una esfera conductora de radio a y con una carga Q. Determinar el campo eléctrico a una distancia r a) Para r<a y b) Para r>a 2",
     "options": [
-      {
-        "letra": "a",
-        "texto": "Para r<a y b) Para r>a 2"
-      },
       {
         "letra": "a",
         "texto": "a) para r<a E= Eo b) r>a E=Q/(4 π εo r) 2"
@@ -4234,12 +4230,8 @@
     "bloque": "1. Electricidad",
     "origin": "pdf",
     "source": "UT 01 c MultipleChoice.pdf (#25)",
-    "question_md": "Para una esfera no conductora de radio a y con una densidad de carga ρ. Determinar el campo eléctrico a una distancia r",
+    "question_md": "Para una esfera no conductora de radio a y con una densidad de carga ρ. Determinar el campo eléctrico a una distancia r a) Para r<a y b) Para r>a 32",
     "options": [
-      {
-        "letra": "a",
-        "texto": "Para r<a y b) Para r>a 32"
-      },
       {
         "letra": "a",
         "texto": "a) para r<a E=ρ r/3 εo b) r>a E=ρ a/3 εo r 32"
@@ -4282,12 +4274,8 @@
     "bloque": "1. Electricidad",
     "origin": "pdf",
     "source": "UT 01 c MultipleChoice.pdf (#26)",
-    "question_md": "Para un cilindro conductor de radio a muy largo de longitud L con carga Q. Determinar el campo eléctrico a una distancia r",
+    "question_md": "Para un cilindro conductor de radio a muy largo de longitud L con carga Q. Determinar el campo eléctrico a una distancia r a) Para r<a y b) Para r>a",
     "options": [
-      {
-        "letra": "a",
-        "texto": "Para r<a y b) Para r>a"
-      },
       {
         "letra": "a",
         "texto": "a) para r<a E= Eo b) r>a E=Q/(2 π εo r L)"
@@ -4330,12 +4318,8 @@
     "bloque": "1. Electricidad",
     "origin": "pdf",
     "source": "UT 01 c MultipleChoice.pdf (#27)",
-    "question_md": "Para un cilindro no conductor de radio a muy largo de longitud L con una densidad de carga ρ. Determinar el campo eléctrico a una distancia r",
+    "question_md": "Para un cilindro no conductor de radio a muy largo de longitud L con una densidad de carga ρ. Determinar el campo eléctrico a una distancia r a) Para r<a y b) Para r>a",
     "options": [
-      {
-        "letra": "a",
-        "texto": "Para r<a y b) Para r>a"
-      },
       {
         "letra": "a",
         "texto": "a) para r<a E=ρ r/(2εo ) b) r>a E=ρ r/(2εo )"
@@ -13879,24 +13863,8 @@
     "bloque": "2. Magnetismo",
     "origin": "pdf",
     "source": "UT 07 MultipleChoice.pdf (#34)",
-    "question_md": "Un generador es operado al rotar una bobina de N vueltas en un campo magnético de magnitud B a frecuencia f. La resistencia de la bobina es R, y el área de la sección transversal de la bobina es A. Decida si cada una de las siguientes afirmaciones es falsa o verdadera",
+    "question_md": "Un generador es operado al rotar una bobina de N vueltas en un campo magnético de magnitud B a frecuencia f. La resistencia de la bobina es R, y el área de la sección transversal de la bobina es A. Decida si cada una de las siguientes afirmaciones es falsa o verdadera\n- a) La diferencia de potencial inducida media se duplica si la frecuencia, f, se duplica.\n- b) La diferencia de potencial inducida media se duplica si la resistencia, R, se duplica.\n- c) La diferencia de potencial inducida media se duplica si la magnitud del campo magnético, B, se duplica.\n- d) La diferencia de potencial inducida media se duplica si el área, A, se duplica.",
     "options": [
-      {
-        "letra": "a",
-        "texto": "La diferencia de potencial inducida media se duplica si la frecuencia, f, se duplica."
-      },
-      {
-        "letra": "b",
-        "texto": "La diferencia de potencial inducida media se duplica si la resistencia, R, se duplica."
-      },
-      {
-        "letra": "c",
-        "texto": "La diferencia de potencial inducida media se duplica si la magnitud del campo magnético, B, se duplica."
-      },
-      {
-        "letra": "d",
-        "texto": "La diferencia de potencial inducida media se duplica si el área, A, se duplica."
-      },
       {
         "letra": "a",
         "texto": "VVVV"
@@ -25918,8 +25886,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L41; sección original: UT 1 / Campo eléctrico de distribuciones de carga)",
-    "question_md": "La figura muestra una barra uniformemente cargada de longitud L. Si la longitud de la barra tiende a infinito, el campo en el punto P será igual a\n\n| $\\infty$ | 0       | $2 \\cdot k \\cdot \\lambda \\cdot y$ | $2 \\cdot k \\cdot \\frac{\\lambda}{y}$ | $2 \\cdot k \\cdot \\frac{y}{\\lambda}$ |\n| -------- | ------- | --------------------------------- | ----------------------------------- | ----------------------------------- |\n| **(a)**  | **(b)** | **(c)**                           | ==**(d)**==                         | **(e)**                             |\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_5.png\" alt=\"Gráfico que muestra una barra uniformemente cargada sobre el eje x de longitud L, con un elemento de carga dq = λ dx, y el cálculo de los componentes de campo eléctrico dE, dEx, dEy en un punto P situado a una distancia y\" loading=\"lazy\" />",
-    "options": [],
+    "question_md": "La figura muestra una barra uniformemente cargada de longitud L. Si la longitud de la barra tiende a infinito, el campo en el punto P será igual a\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_5.png\" alt=\"Gráfico que muestra una barra uniformemente cargada sobre el eje x de longitud L, con un elemento de carga dq = λ dx, y el cálculo de los componentes de campo eléctrico dE, dEx, dEy en un punto P situado a una distancia y\" loading=\"lazy\" />",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "$\\infty$"
+      },
+      {
+        "letra": "b",
+        "texto": "$0$"
+      },
+      {
+        "letra": "c",
+        "texto": "$2 \\cdot k \\cdot \\lambda \\cdot y$"
+      },
+      {
+        "letra": "d",
+        "texto": "$2 \\cdot k \\cdot \\frac{\\lambda}{y}$"
+      },
+      {
+        "letra": "e",
+        "texto": "$2 \\cdot k \\cdot \\frac{y}{\\lambda}$"
+      }
+    ],
     "correct": [
       "d"
     ],
@@ -26013,6 +26002,18 @@
       {
         "letra": "a",
         "texto": "Cero"
+      },
+      {
+        "letra": "b",
+        "texto": "$\\dfrac{Q}{4\\pi\\varepsilon_0 R^2}$"
+      },
+      {
+        "letra": "c",
+        "texto": "$\\dfrac{Q}{4\\pi\\varepsilon_0 R}$"
+      },
+      {
+        "letra": "d",
+        "texto": "$\\dfrac{\\sigma}{\\varepsilon_0}$"
       }
     ],
     "correct": [
@@ -26029,7 +26030,7 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L84; sección original: UT 1 / Movimiento de cargas en un campo eléctrico uniforme)",
-    "question_md": "En la figura se tienen 2 placas con cargas opuestas, separadas una distancia d = 5 cm, las cuales producen un campo eléctrico E uniforme. Si se deja un electrón en reposo sobre la placa con carga negativa y se lo suelta, actuará sobre este electrón una fuerza eléctrica que lo acelerará y provocará que al cabo de un tiempo t = 2 x10⁻⁸ s, impacte sobre la placa cargada positivamente. Si despreciamos el efecto del peso sobre el electrón, calcular el valor que deberá tener el campo eléctrico E, para que esto suceda.\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_2.png\" alt=\"Diagrama con dos placas paralelas separadas una distancia d con líneas de campo eléctrico E hacia la derecha y un electrón con carga Qe y masa me cerca de la placa negativa\" loading=\"lazy\" />\n\n\n**Si sabemos que:**\n**Qe = -1,6 x 10⁻¹⁹ C      me = 9,11 x 10⁻³¹ kg**",
+    "question_md": "En la figura se tienen 2 placas con cargas opuestas, separadas una distancia d = 5 cm, las cuales producen un campo eléctrico E uniforme. Si se deja un electrón en reposo sobre la placa con carga negativa y se lo suelta, actuará sobre este electrón una fuerza eléctrica que lo acelerará y provocará que al cabo de un tiempo t = 2 x10⁻⁸ s, impacte sobre la placa cargada positivamente. Si despreciamos el efecto del peso sobre el electrón, calcular el valor que deberá tener el campo eléctrico E, para que esto suceda.\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_2.png\" alt=\"Diagrama con dos placas paralelas separadas una distancia d con líneas de campo eléctrico E hacia la derecha y un electrón con carga Qe y masa me cerca de la placa negativa\" loading=\"lazy\" />\n\n**Si sabemos que:**\n**Qe = -1,6 x 10⁻¹⁹ C      me = 9,11 x 10⁻³¹ kg**",
     "options": [
       {
         "letra": "a",
@@ -26068,10 +26069,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L100; sección original: UT 1 / Dipolo eléctrico)",
-    "question_md": "A que ángulo se debe rotar el momento dipolar eléctrico para que se tenga un momento máximo con un campo eléctrico constante? rta:90º",
-    "options": [],
-    "correct": [],
-    "correct_text": "90° *(se valida `rta:90º`)*",
+    "question_md": "¿A qué ángulo respecto a un campo eléctrico constante se debe orientar el momento dipolar eléctrico para que experimente un torque (momento) máximo?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "$0^\\circ$"
+      },
+      {
+        "letra": "b",
+        "texto": "$45^\\circ$"
+      },
+      {
+        "letra": "c",
+        "texto": "$90^\\circ$"
+      },
+      {
+        "letra": "d",
+        "texto": "$180^\\circ$"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "correct_text": "c. $90^\\circ$ *(se valida `rta:90º`)*",
     "justification": "El momento de torsión sobre un dipolo eléctrico es $\\tau = pE\\operatorname{sen}\\theta$, el cual alcanza su valor máximo cuando el ángulo $\\theta$ entre $\\vec{p}$ y $\\vec{E}$ es $90^\\circ$.",
     "nota_moodle": null,
     "images": []
@@ -26082,10 +26102,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L108; sección original: UT 2 / Potencial eléctrico de distribuciones de carga)",
-    "question_md": "Potencial eléctrico en el centro de un anillo con densidad de carga λ: Te daba varias posibles expresiones y vos tenías que poner la que era correcta.",
-    "options": [],
-    "correct": [],
-    "correct_text": "$V = 2\\pi k \\lambda = \\dfrac{\\lambda}{2\\varepsilon_0}$",
+    "question_md": "¿Cuál es la expresión del potencial eléctrico en el centro de un anillo cargado uniformemente con densidad lineal $\\lambda$ y radio $R$?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "$V = 2\\pi k \\lambda = \\dfrac{\\lambda}{2\\varepsilon_0}$"
+      },
+      {
+        "letra": "b",
+        "texto": "$V = 0$"
+      },
+      {
+        "letra": "c",
+        "texto": "$V = \\dfrac{k \\lambda}{R}$"
+      },
+      {
+        "letra": "d",
+        "texto": "$V = \\dfrac{2 k \\lambda}{R^2}$"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "correct_text": "a. $V = 2\\pi k \\lambda = \\dfrac{\\lambda}{2\\varepsilon_0}$",
     "justification": "Cada elemento de carga $dq = \\lambda\\,dl$ del anillo equidista una distancia $R$ del centro, por lo que $V = \\frac{k}{R}\\oint \\lambda\\,dl = \\frac{k\\lambda(2\\pi R)}{R} = 2\\pi k\\lambda = \\frac{\\lambda}{2\\varepsilon_0}$.",
     "nota_moodle": null,
     "images": []
@@ -26192,10 +26231,41 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L135; sección original: UT 2 / Potencial eléctrico de distribuciones de carga)",
-    "question_md": "La figura presenta un hilo infinito con densidad uniforme de carga positiva ubicado en el eje z. La cantidad de trabajo por unidad de carga para mover una carga desde un punto A a otro punto B en el seno del campo eléctrico del hilo es:\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_4.png\" alt=\"Diagrama tridimensional que muestra los ejes coordenados x, y, z con un hilo infinito cargado positivamente a lo largo del eje z, y las distancias xA y xB medidas sobre el eje x respecto al eje y hacia los puntos A y B\" loading=\"lazy\" />\n\n\n$$\\text{No sabe / No responde}$$\n$$\\frac{\\lambda}{2\\cdot\\pi\\cdot\\varepsilon_0}\\left(\\frac{\\text{xA}}{\\text{xB}}\\right)$$\n$$\\frac{\\lambda}{2\\cdot\\pi\\cdot\\varepsilon_0}\\cdot(\\text{xA} - \\text{xB})$$\n$$\\frac{\\lambda}{2\\cdot\\pi\\cdot\\varepsilon_0\\cdot(\\text{xA} - \\text{xB})}$$\n$$\\frac{\\lambda\\cdot(\\ln(\\text{xA}) - \\ln(\\text{xB}))}{2\\cdot\\pi\\cdot\\varepsilon_0}$$\n$$\\text{Cero}$$\n$$\\text{Infinito}$$",
-    "options": [],
-    "correct": [],
-    "correct_text": "$\\dfrac{\\lambda\\cdot(\\ln(\\text{xA}) - \\ln(\\text{xB}))}{2\\cdot\\pi\\cdot\\varepsilon_0}$",
+    "question_md": "La figura presenta un hilo infinito con densidad uniforme de carga positiva ubicado en el eje z. La cantidad de trabajo por unidad de carga para mover una carga desde un punto A a otro punto B en el seno del campo eléctrico del hilo es:\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_4.png\" alt=\"Diagrama tridimensional que muestra los ejes coordenados x, y, z con un hilo infinito cargado positivamente a lo largo del eje z, y las distancias xA y xB medidas sobre el eje x respecto al eje y hacia los puntos A y B\" loading=\"lazy\" />",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "$\\text{No sabe / No responde}$"
+      },
+      {
+        "letra": "b",
+        "texto": "$\\frac{\\lambda}{2\\cdot\\pi\\cdot\\varepsilon_0}\\left(\\frac{\\text{xA}}{\\text{xB}}\\right)$"
+      },
+      {
+        "letra": "c",
+        "texto": "$\\frac{\\lambda}{2\\cdot\\pi\\cdot\\varepsilon_0}\\cdot(\\text{xA} - \\text{xB})$"
+      },
+      {
+        "letra": "d",
+        "texto": "$\\frac{\\lambda}{2\\cdot\\pi\\cdot\\varepsilon_0\\cdot(\\text{xA} - \\text{xB})}$"
+      },
+      {
+        "letra": "e",
+        "texto": "$\\frac{\\lambda\\cdot(\\ln(\\text{xA}) - \\ln(\\text{xB}))}{2\\cdot\\pi\\cdot\\varepsilon_0}$"
+      },
+      {
+        "letra": "f",
+        "texto": "$\\text{Cero}$"
+      },
+      {
+        "letra": "g",
+        "texto": "$\\text{Infinito}$"
+      }
+    ],
+    "correct": [
+      "e"
+    ],
+    "correct_text": "e. $\\dfrac{\\lambda\\cdot(\\ln(\\text{xA}) - \\ln(\\text{xB}))}{2\\cdot\\pi\\cdot\\varepsilon_0}$",
     "justification": "Al integrar el campo radial de un hilo infinito $E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$ entre $x_A$ y $x_B$, el trabajo por unidad de carga resulta proporcional a $\\frac{\\lambda}{2\\pi\\varepsilon_0}(\\ln x_A - \\ln x_B)$.",
     "nota_moodle": null,
     "images": [
@@ -26280,10 +26350,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L168; sección original: UT 2 / Energía potencial eléctrica y carácter conservativo)",
-    "question_md": "Sistema de +q y -q, te decía que la -q se acercaba al +q y te preguntaba cómo variaba la energía potencial en esa carga.",
-    "options": [],
-    "correct": [],
-    "correct_text": "Disminuye",
+    "question_md": "En un sistema formado por dos cargas puntuales $+q$ y $-q$, si la carga $-q$ se acerca a la carga $+q$, ¿cómo varía la energía potencial eléctrica del sistema?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "Aumenta"
+      },
+      {
+        "letra": "b",
+        "texto": "Disminuye"
+      },
+      {
+        "letra": "c",
+        "texto": "Permanece constante"
+      },
+      {
+        "letra": "d",
+        "texto": "Se anula"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "correct_text": "b. Disminuye",
     "justification": "La energía potencial eléctrica del sistema vale $U = -\\frac{k q^2}{r}$, por lo que al acercarse las cargas ($r$ disminuye) $U$ se vuelve más negativa y, por ende, disminuye.",
     "nota_moodle": null,
     "images": []
@@ -26294,11 +26383,23 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L174; sección original: UT 2 / Energía potencial eléctrica y carácter conservativo)",
-    "question_md": "Se tiene una esfera conductora en la que se forma una densidad de carga en la superficie. Si se sabe que el potencial en el infinito es cero, ¿cuál es el valor del **potencial** en el centro?\n\n$\\dfrac{Q}{4\\pi\\epsilon_0 \\cdot R^2}$ (con (R) al cuadrado es para el campo en la superficie)",
+    "question_md": "Se tiene una esfera conductora en la que se forma una densidad de carga en la superficie. Si se sabe que el potencial en el infinito es cero, ¿cuál es el valor del **potencial** en el centro?",
     "options": [
       {
+        "letra": "a",
+        "texto": "Cero"
+      },
+      {
+        "letra": "b",
+        "texto": "$\\dfrac{Q}{4\\pi\\varepsilon_0 R^2}$"
+      },
+      {
         "letra": "c",
-        "texto": "$\\dfrac{Q}{4\\pi\\epsilon_0 \\cdot R}$ (con (R) lineal, sin elevar al cuadrado)"
+        "texto": "$\\dfrac{Q}{4\\pi\\epsilon_0 \\cdot R}$"
+      },
+      {
+        "letra": "d",
+        "texto": "$\\dfrac{\\sigma}{\\varepsilon_0}$"
       }
     ],
     "correct": [
@@ -26315,11 +26416,23 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L179; sección original: UT 2 / Energía potencial eléctrica y carácter conservativo)",
-    "question_md": "Cuál de las siguientes figuras corresponde a la gráfica del potencial V en función de la distancia r para una esfera conductora de radio R con carga positiva?\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_11.png\" alt=\"Gráfica de V vs r constante para r ≤ R y decreciente hiperbólicamente para r > R\" loading=\"lazy\" />\n\nb. \n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_12.png\" alt=\"Gráfica de V vs r creciente linealmente para r ≤ R y decreciente para r > R\" loading=\"lazy\" />\n\nc. \n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_13.png\" alt=\"Gráfica de V vs r nula para r < R y decreciente a partir de r = R\" loading=\"lazy\" />\n\nd. \n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_14.png\" alt=\"Gráfica de V vs r creciente de forma cóncava hacia arriba para r ≤ R y decreciente para r > R\" loading=\"lazy\" />",
+    "question_md": "Cuál de las siguientes figuras corresponde a la gráfica del potencial V en función de la distancia r para una esfera conductora de radio R con carga positiva?",
     "options": [
       {
         "letra": "a",
-        "texto": ""
+        "texto": "<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_11.png\" alt=\"Gráfica de V vs r constante para r ≤ R y decreciente hiperbólicamente para r > R\" loading=\"lazy\" />"
+      },
+      {
+        "letra": "b",
+        "texto": "<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_12.png\" alt=\"Gráfica de V vs r creciente linealmente para r ≤ R y decreciente para r > R\" loading=\"lazy\" />"
+      },
+      {
+        "letra": "c",
+        "texto": "<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_13.png\" alt=\"Gráfica de V vs r nula para r < R y decreciente a partir de r = R\" loading=\"lazy\" />"
+      },
+      {
+        "letra": "d",
+        "texto": "<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_14.png\" alt=\"Gráfica de V vs r creciente de forma cóncava hacia arriba para r ≤ R y decreciente para r > R\" loading=\"lazy\" />"
       }
     ],
     "correct": [
@@ -26341,10 +26454,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L197; sección original: UT 3 / Capacidad y asociación de condensadores)",
-    "question_md": "Capacidad menor, te daba 3 capacitores, siendo C1<C2<C3 y te daba 6 configuraciones diferentes (dos en serie y uno en paralelo, los tres en paralelo etc) y vos tenías que elegir la de menor capacitancia total",
-    "options": [],
-    "correct": [],
-    "correct_text": "Los tres capacitores conectados en serie",
+    "question_md": "Se tienen 3 capacitores con $C_1 < C_2 < C_3$. ¿Qué configuración da la menor capacitancia equivalente total?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "Los tres capacitores conectados en serie"
+      },
+      {
+        "letra": "b",
+        "texto": "Los tres capacitores conectados en paralelo"
+      },
+      {
+        "letra": "c",
+        "texto": "$C_1$ y $C_2$ en paralelo, y el conjunto en serie con $C_3$"
+      },
+      {
+        "letra": "d",
+        "texto": "$C_1$ y $C_2$ en serie, y el conjunto en paralelo con $C_3$"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "correct_text": "a. Los tres capacitores conectados en serie",
     "justification": "En una conexión en serie la capacitancia equivalente cumple $C_{\\text{eq}}^{-1} = C_1^{-1} + C_2^{-1} + C_3^{-1}$, resultando siempre menor que la menor de las capacitancias individuales ($C_{\\text{eq}} < C_1$).",
     "nota_moodle": null,
     "images": []
@@ -26355,10 +26487,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L199; sección original: UT 3 / Capacidad y asociación de condensadores)",
-    "question_md": "Capacitores. Varias configuraciones y elegir y justificar cuál da la capacitancia equivalente más grande (paralelo,mixto,serie)",
-    "options": [],
-    "correct": [],
-    "correct_text": "Los capacitores conectados en paralelo",
+    "question_md": "Se tienen varios capacitores. ¿Qué configuración proporciona la mayor capacitancia equivalente posible?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "Todos conectados en serie"
+      },
+      {
+        "letra": "b",
+        "texto": "Todos conectados en paralelo"
+      },
+      {
+        "letra": "c",
+        "texto": "Conexión mixta (serie-paralelo)"
+      },
+      {
+        "letra": "d",
+        "texto": "Depende del orden en que se conecten"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "correct_text": "b. Todos conectados en paralelo",
     "justification": "En una conexión en paralelo las capacitancias se suman directamente ($C_{\\text{eq}} = \\sum C_i$), obteniéndose la mayor capacitancia equivalente posible.",
     "nota_moodle": null,
     "images": []
@@ -26549,10 +26700,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L247; sección original: UT 3 / Polarización eléctrica de dieléctricos)",
-    "question_md": "Como decrece la polarización de un dieléctrico si se disminuye la intensidad del campo eléctrico externo? rta: decrece linealmente",
-    "options": [],
-    "correct": [],
-    "correct_text": "Decrece linealmente *(se valida `rta: decrece linealmente`)*",
+    "question_md": "¿Cómo decrece la polarización de un dieléctrico lineal si se disminuye la intensidad del campo eléctrico externo?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "Decrece linealmente"
+      },
+      {
+        "letra": "b",
+        "texto": "Decrece cuadráticamente"
+      },
+      {
+        "letra": "c",
+        "texto": "Decrece exponencialmente"
+      },
+      {
+        "letra": "d",
+        "texto": "Permanece constante"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "correct_text": "a. Decrece linealmente *(se valida `rta: decrece linealmente`)*",
     "justification": "En un dieléctrico lineal, el vector polarización $\\vec{P} = \\varepsilon_0 \\chi_e \\vec{E}$ es directamente proporcional al campo eléctrico externo, por lo que decrece linealmente al disminuir $E$.",
     "nota_moodle": null,
     "images": []
@@ -26674,7 +26844,7 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L304; sección original: UT 4 / Circuitos de corriente continua y Leyes de Kirchhoff)",
-    "question_md": "Para el circuito de la siguiente figura. Calcular las corrientes en cada ramas y las d.d.p $\\text{V}_{\\text{AB}}$ entre los puntos A y B.\n\n**Se dan los siguientes datos:**\n**$\\text{E}_1 = 60\\text{ V}$ ; $\\text{E}_2 = 40\\text{ V}$ ; $\\text{E}_3 = 50\\text{ V}$ .**\n**$\\text{R}_1 = 30\\ \\Omega$ ; $\\text{R}_2 = 8\\ \\Omega$ ; $\\text{R}_3 = \\text{R}_4 = 35\\ \\Omega$**\n\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_1.png\" alt=\"Diagrama del circuito con fuentes E1, E2, E3, resistencias R1, R2, R3, R4 y terminales A y B\" loading=\"lazy\" />",
+    "question_md": "Para el circuito de la siguiente figura. Calcular las corrientes en cada ramas y las d.d.p $\\text{V}_{\\text{AB}}$ entre los puntos A y B.\n\n**Se dan los siguientes datos:**\n**$\\text{E}_1 = 60\\text{ V}$ ; $\\text{E}_2 = 40\\text{ V}$ ; $\\text{E}_3 = 50\\text{ V}$ .**\n**$\\text{R}_1 = 30\\ \\Omega$ ; $\\text{R}_2 = 8\\ \\Omega$ ; $\\text{R}_3 = \\text{R}_4 = 35\\ \\Omega$**\n\n<img class=\"item-img\" src=\"/img/uni_modelos-mesa-26-02-2026_1.png\" alt=\"Diagrama del circuito con fuentes E1, E2, E3, resistencias R1, R2, R3, R4 y terminales A y B\" loading=\"lazy\" />",
     "options": [
       {
         "letra": "a",
@@ -26752,10 +26922,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L331; sección original: UT 4 / Circuitos RC)",
-    "question_md": "Circuito RC, te preguntaba cómo aumentaba la carga en el proceso de carga del capacitor, si lineal o exponencialmente",
-    "options": [],
-    "correct": [],
-    "correct_text": "Exponencialmente (de forma asintótica hacia $Q_{\\max}$)",
+    "question_md": "En un circuito RC, ¿cómo aumenta la carga en las placas durante el proceso de carga del capacitor?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "Linealmente"
+      },
+      {
+        "letra": "b",
+        "texto": "Exponencialmente (de forma asintótica hacia $Q_{\\max}$)"
+      },
+      {
+        "letra": "c",
+        "texto": "Cuadráticamente"
+      },
+      {
+        "letra": "d",
+        "texto": "De forma sinusoidal"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "correct_text": "b. Exponencialmente (de forma asintótica hacia $Q_{\\max}$)",
     "justification": "Durante la carga de un circuito RC, la carga del capacitor sigue $q(t) = C\\varepsilon(1 - e^{-t/(RC)})$, creciendo exponencialmente de forma asintótica hasta su valor máximo.",
     "nota_moodle": null,
     "images": []
@@ -26805,8 +26994,25 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L612; sección original: UT 9 / Circuitos RLC, reactancia y resonancia)",
-    "question_md": "En un circuito $RLC$ serie conectado a una fuente de corriente alterna, cuando la reactancia inductiva es igual a la reactancia capacitiva ($X_L = X_C$):\n\n- ==c. La potencia reactiva neta es cero ($Q = 0$) y toda la potencia entregada al circuito es potencia activa ($P = S$).==",
-    "options": [],
+    "question_md": "En un circuito $RLC$ serie conectado a una fuente de corriente alterna, cuando la reactancia inductiva es igual a la reactancia capacitiva ($X_L = X_C$):",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "La impedancia es máxima y la corriente es nula"
+      },
+      {
+        "letra": "b",
+        "texto": "Toda la potencia entregada es reactiva ($P = 0$)"
+      },
+      {
+        "letra": "c",
+        "texto": "La potencia reactiva neta es cero ($Q = 0$) y toda la potencia entregada al circuito es potencia activa ($P = S$)."
+      },
+      {
+        "letra": "d",
+        "texto": "El factor de potencia es nulo"
+      }
+    ],
     "correct": [
       "c"
     ],
@@ -26821,10 +27027,29 @@
     "bloque": "1. Electricidad",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L616; sección original: UT 9 / Circuitos RLC, reactancia y resonancia)",
-    "question_md": "En la condición de resonancia serie ($X_L = X_C$), ¿qué ocurre con el intercambio de energía reactiva con la fuente?\n\n- ==La potencia reactiva total intercambiada con la fuente es nula ($Q = 0$), ya que la energía oscila íntegramente entre el campo magnético del inductor y el campo eléctrico del capacitor.==",
-    "options": [],
-    "correct": [],
-    "correct_text": "La potencia reactiva total intercambiada con la fuente es nula ($Q = 0$), ya que la energía oscila íntegramente entre el campo magnético del inductor y el campo eléctrico del capacitor. *(se valida `==...==`)*",
+    "question_md": "En la condición de resonancia serie ($X_L = X_C$), ¿qué ocurre con el intercambio de energía reactiva con la fuente?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "La potencia reactiva total intercambiada con la fuente es nula ($Q = 0$), ya que la energía oscila íntegramente entre el campo magnético del inductor y el campo eléctrico del capacitor."
+      },
+      {
+        "letra": "b",
+        "texto": "La fuente entrega continuamente potencia reactiva máxima al inductor."
+      },
+      {
+        "letra": "c",
+        "texto": "Toda la energía reactiva se disipa en el capacitor."
+      },
+      {
+        "letra": "d",
+        "texto": "La corriente eficaz cae a cero."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "correct_text": "a. La potencia reactiva total intercambiada con la fuente es nula ($Q = 0$), ya que la energía oscila íntegramente entre el campo magnético del inductor y el campo eléctrico del capacitor. *(se valida `==...==`)*",
     "justification": "En resonancia ($X_L = X_C$), las tensiones reactivas $V_L$ y $V_C$ son iguales y opuestas en fase, de modo que la energía reactiva se intercambia entre $L$ y $C$ sin flujo neto desde la fuente.",
     "nota_moodle": null,
     "images": []
@@ -27866,10 +28091,29 @@
     "bloque": "2. Magnetismo",
     "origin": "modelos",
     "source": "`Modelos Ordenados.md` (L591, L593; sección original: UT 8 / Materiales ferromagnéticos)",
-    "question_md": "Una bobina encierra un material ferromagnético, si yo aumento la I en la bobina, el campo magnetico dentro del material: Aumenta con I, disminuye, aumenta hasta cierto punto",
-    "options": [],
-    "correct": [],
-    "correct_text": "Aumenta hasta cierto punto (saturación magnética)",
+    "question_md": "Una bobina encierra un material ferromagnético; si se aumenta la corriente $I$ en la bobina, ¿qué ocurre con el campo magnético dentro del material?",
+    "options": [
+      {
+        "letra": "a",
+        "texto": "Aumenta indefinidamente de forma lineal con $I$"
+      },
+      {
+        "letra": "b",
+        "texto": "Disminuye al aumentar $I$"
+      },
+      {
+        "letra": "c",
+        "texto": "Aumenta hasta cierto punto (saturación magnética)"
+      },
+      {
+        "letra": "d",
+        "texto": "Permanece constante desde $I = 0$"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "correct_text": "c. Aumenta hasta cierto punto (saturación magnética)",
     "justification": "En un material ferromagnético, el campo magnético interno crece rápidamente con la corriente $I$ hasta que se alinean todos los dominios magnéticos y el núcleo alcanza la saturación.",
     "nota_moodle": null,
     "images": []
@@ -28367,25 +28611,31 @@
     "ut": 13,
     "bloque": "3. Óptica",
     "origin": "modelos",
-    "source": "`Modelos Ordenados.md` (L857; sección original: UT 14 / Tipos de luz polarizada: elíptica, circular y lineal)",
-    "question_md": "Se superponen dos ondas de luz caracterizadas por los campos eléctricos $$\\vec{E}_x(z,t) = \\vec{i} E_0 \\cos(kz - \\omega t) \\qquad \\vec{E}_y(z,t) = \\vec{j} E_0 \\cos(kz - \\omega t + \\delta)$$\n\n**¿Qué valor debe tomar $\\delta$ para obtener una oem con polarización *==🟣elíptica==*?**\n\n**¿Qué valor debe tomar $\\delta$ para obtener una oem con polarización *==🟢circular==*?**\n\n**¿Qué valor debe tomar $\\delta$ para obtener una oem con polarización *==🔵lineal==*?**",
+    "source": "`Modelos Ordenados.md` (L857; sección original: UT 14 / Tipos de luz polarizada; elíptica y circular ya están en `UT 13` PDF #15–#16)",
+    "question_md": "Se superponen dos ondas de luz caracterizadas por los campos eléctricos $$\\vec{E}_x(z,t) = \\vec{i} E_0 \\cos(kz - \\omega t) \\qquad \\vec{E}_y(z,t) = \\vec{j} E_0 \\cos(kz - \\omega t + \\delta)$$ ¿Qué valor debe tomar $\\delta$ para obtener una onda electromagnética con polarización **lineal**?",
     "options": [
       {
         "letra": "a",
-        "texto": "45"
+        "texto": "$0^\\circ$"
       },
       {
-        "letra": "a",
-        "texto": "90"
+        "letra": "b",
+        "texto": "$45^\\circ$"
       },
       {
-        "letra": "a",
-        "texto": "0"
+        "letra": "c",
+        "texto": "$90^\\circ$"
+      },
+      {
+        "letra": "d",
+        "texto": "$135^\\circ$"
       }
     ],
-    "correct": [],
-    "correct_text": "Elíptica: 45°; Circular: 90°; Lineal: 0° *(se validan las tres marcas `==a==`)*",
-    "justification": "Con amplitudes iguales en $x$ e $y$, un desfase $\\delta = 0^\\circ$ produce polarización lineal, $\\delta = 90^\\circ$ polarización circular y cualquier ángulo intermedio como $\\delta = 45^\\circ$ polarización elíptica.",
+    "correct": [
+      "a"
+    ],
+    "correct_text": "a. $0^\\circ$ *(se valida `==a==`)*",
+    "justification": "Con amplitudes iguales en $x$ e $y$, un desfase $\\delta = 0^\\circ$ mantiene ambos campos en fase y produce polarización lineal (mientras que $\\delta = 90^\\circ$ da circular y $\\delta = 45^\\circ$ elíptica).",
     "nota_moodle": null,
     "images": []
   },

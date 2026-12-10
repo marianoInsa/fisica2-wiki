@@ -69,7 +69,7 @@ def rewrite_obsidian_images(md_text: str):
         fname = copy_vault_img(raw_path)
         imgs.append(fname)
         alt_esc = alt.replace('"', "&quot;")
-        return f'\n<img class="item-img" src="/img/{fname}" alt="{alt_esc}" loading="lazy" />\n'
+        return f'<img class="item-img" src="/img/{fname}" alt="{alt_esc}" loading="lazy" />'
 
     out = re.sub(r"!\[\[([^|\]]+)(?:\|([^\]]*))?\]\]", repl, md_text)
     return out, imgs
@@ -382,6 +382,15 @@ def main():
             for item in col:
                 for im in item.get("images", []):
                     assert os.path.exists(os.path.join(IMG_DST, im)), f"Missing img {im}"
+        for q in mc_all:
+            opts = q.get("options", [])
+            corr = q.get("correct", [])
+            assert len(opts) >= 2, f"{q['id']} has < 2 options: {opts}"
+            assert len(corr) >= 1, f"{q['id']} has empty correct: {q.get('correct_text')}"
+            letters = [o["letra"] for o in opts]
+            assert len(letters) == len(set(letters)), f"{q['id']} has duplicate option letters: {letters}"
+            for c in corr:
+                assert c in letters, f"{q['id']} correct '{c}' not in {letters}"
         for fn in ("meta.json", "practica.json", "demostraciones.json", "mc.json"):
             txt = open(os.path.join(DATA_DIR, fn), encoding="utf-8").read().lower()
             assert "fotometría" not in txt and "candela" not in txt, f"Fotometria found in {fn}"
