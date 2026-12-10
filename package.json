@@ -1,0 +1,18 @@
+{
+  "name": "fisica2-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wiki minimalista de estudio para el final de Física 2 con progreso sincronizado en Cloudflare D1",
+  "scripts": {
+    "build:data": "python scripts/build_data.py --check",
+    "types": "wrangler types -c wrangler.local.jsonc",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply fisica2-wiki-db --local -c wrangler.local.jsonc",
+    "dev": "wrangler dev -c wrangler.local.jsonc",
+    "deploy:dry": "wrangler deploy --dry-run -c wrangler.local.jsonc"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "wrangler": "^4.172.1"
+  }
+}
