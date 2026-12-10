@@ -46,6 +46,7 @@
       "name": "Electrostática",
       "bloque": "1. Electricidad",
       "counts": {
+        "teoria": 1,
         "practica": 4,
         "demo": 2,
         "mc": 133
@@ -56,6 +57,7 @@
       "name": "Energía potencial eléctrica y potencial eléctrico",
       "bloque": "1. Electricidad",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 2,
         "mc": 49
@@ -66,6 +68,7 @@
       "name": "Capacidad y propiedades eléctricas de la materia",
       "bloque": "1. Electricidad",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 2,
         "mc": 53
@@ -76,6 +79,7 @@
       "name": "Electrodinámica",
       "bloque": "1. Electricidad",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 2,
         "mc": 50
@@ -86,6 +90,7 @@
       "name": "Fuerzas magnéticas",
       "bloque": "2. Magnetismo",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 2,
         "mc": 42
@@ -96,6 +101,7 @@
       "name": "Campo de inducción magnética: propiedades",
       "bloque": "2. Magnetismo",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 2,
         "mc": 53
@@ -106,6 +112,7 @@
       "name": "Ley de Faraday",
       "bloque": "2. Magnetismo",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 1,
         "mc": 45
@@ -116,6 +123,7 @@
       "name": "Magnetismo en medios materiales",
       "bloque": "2. Magnetismo",
       "counts": {
+        "teoria": 1,
         "practica": 2,
         "demo": 1,
         "mc": 35
@@ -126,6 +134,7 @@
       "name": "Circuitos de corriente alterna",
       "bloque": "1. Electricidad",
       "counts": {
+        "teoria": 1,
         "practica": 2,
         "demo": 2,
         "mc": 47
@@ -136,6 +145,7 @@
       "name": "Ecuaciones de Maxwell",
       "bloque": "2. Magnetismo",
       "counts": {
+        "teoria": 1,
         "practica": 2,
         "demo": 1,
         "mc": 45
@@ -146,6 +156,7 @@
       "name": "Interferencia",
       "bloque": "3. Óptica",
       "counts": {
+        "teoria": 1,
         "practica": 2,
         "demo": 1,
         "mc": 45
@@ -156,6 +167,7 @@
       "name": "Difracción",
       "bloque": "3. Óptica",
       "counts": {
+        "teoria": 1,
         "practica": 2,
         "demo": 1,
         "mc": 43
@@ -166,6 +178,7 @@
       "name": "Polarización",
       "bloque": "3. Óptica",
       "counts": {
+        "teoria": 1,
         "practica": 2,
         "demo": 1,
         "mc": 44
@@ -176,6 +189,7 @@
       "name": "Introducción a la Termodinámica",
       "bloque": "4. Termodinámica",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 1,
         "mc": 51
@@ -186,6 +200,7 @@
       "name": "Principios de la Termodinámica",
       "bloque": "4. Termodinámica",
       "counts": {
+        "teoria": 1,
         "practica": 3,
         "demo": 2,
         "mc": 43
@@ -193,11 +208,12 @@
     }
   ],
   "totals": {
+    "teoria": 15,
     "practica": 40,
     "demo": 23,
     "mc": 778,
     "mc_pdf": 691,
     "mc_modelos": 87,
-    "all": 841
+    "all": 856
   }
 }

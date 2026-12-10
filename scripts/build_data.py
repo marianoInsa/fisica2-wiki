@@ -14,6 +14,7 @@ MC_PDFS_RES = r"D:\CARRERA\FISICA 2\000AAA\_work\mc_pdfs_resueltos.json"
 IMG_MC_SRC = r"D:\CARRERA\FISICA 2\000AAA\_work\img_mc_v2"
 
 WIKI_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEORIA_SRC = os.path.join(WIKI_ROOT, "content", "teoria.json")
 DATA_DIR = os.path.join(WIKI_ROOT, "public", "data")
 IMG_DST = os.path.join(WIKI_ROOT, "public", "img")
 
@@ -321,6 +322,11 @@ def load_mc_pdfs():
     return result
 
 
+def load_teoria():
+    data = json.load(open(TEORIA_SRC, encoding="utf-8"))
+    return sorted(data, key=lambda x: x["ut"])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -331,6 +337,7 @@ def main():
         shutil.rmtree(IMG_DST)
     os.makedirs(IMG_DST, exist_ok=True)
 
+    teoria = load_teoria()
     practica = parse_practica()
     demos = parse_demos()
     mc_mod = parse_mc_modelos()
@@ -344,6 +351,7 @@ def main():
             "name": UT_NAMES[ut],
             "bloque": UT_TO_BLOQUE[ut],
             "counts": {
+                "teoria": sum(1 for x in teoria if x["ut"] == ut),
                 "practica": sum(1 for x in practica if x["ut"] == ut),
                 "demo": sum(1 for x in demos if x["ut"] == ut),
                 "mc": sum(1 for x in mc_all if x["ut"] == ut),
@@ -354,17 +362,20 @@ def main():
         "bloques": BLOQUES,
         "units": units_meta,
         "totals": {
+            "teoria": len(teoria),
             "practica": len(practica),
             "demo": len(demos),
             "mc": len(mc_all),
             "mc_pdf": len(mc_pdf),
             "mc_modelos": len(mc_mod),
-            "all": len(practica) + len(demos) + len(mc_all),
+            "all": len(teoria) + len(practica) + len(demos) + len(mc_all),
         },
     }
 
     with open(os.path.join(DATA_DIR, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(DATA_DIR, "teoria.json"), "w", encoding="utf-8") as f:
+        json.dump(teoria, f, ensure_ascii=False, indent=2)
     with open(os.path.join(DATA_DIR, "practica.json"), "w", encoding="utf-8") as f:
         json.dump(practica, f, ensure_ascii=False, indent=2)
     with open(os.path.join(DATA_DIR, "demostraciones.json"), "w", encoding="utf-8") as f:
@@ -375,6 +386,24 @@ def main():
     print("Compiled:", json.dumps(meta["totals"], ensure_ascii=False))
 
     if args.check:
+        assert len(teoria) == 15, f"Expected 15 teoria, got {len(teoria)}"
+        assert [t["ut"] for t in teoria] == list(range(1, 16)), "Teoria UTs must be 1..15"
+        for t in teoria:
+            ut = t["ut"]
+            assert t["id"] == f"T-UT{ut:02d}", f"Invalid teoria id: {t['id']}"
+            assert t["title"] == UT_NAMES[ut], f"Title mismatch in {t['id']}: {t['title']}"
+            assert t["bloque"] == UT_TO_BLOQUE[ut], f"Bloque mismatch in {t['id']}: {t['bloque']}"
+            assert t.get("one_liner", "").strip(), f"Empty one_liner in {t['id']}"
+            assert t.get("example", "").strip(), f"Empty example in {t['id']}"
+            assert len(t.get("theory", [])) >= 4, f"Too few theory paragraphs in {t['id']}"
+            assert len(t.get("formulas", [])) >= 2, f"Too few formulas in {t['id']}"
+            for fm in t["formulas"]:
+                for k in ("name", "latex", "meaning", "intuition"):
+                    assert fm.get(k, "").strip(), f"Empty formula.{k} in {t['id']}"
+            assert len(t.get("tips", [])) >= 2, f"Too few tips in {t['id']}"
+        teoria_blob = json.dumps(teoria, ensure_ascii=False)
+        assert "fotometr" not in teoria_blob.lower(), "Fotometria found in teoria"
+        assert not re.search(r"<(strong|em|sub|sup|span|br|div|p|code)\b", teoria_blob), "Raw HTML tag found in teoria"
         assert len(practica) == 40, f"Expected 40 practica, got {len(practica)}"
         assert len(demos) == 23, f"Expected 23 demos, got {len(demos)}"
         assert len(mc_pdf) == 691, f"Expected 691 mc_pdf, got {len(mc_pdf)}"
@@ -398,10 +427,10 @@ def main():
             assert len(letters) == len(set(letters)), f"{q['id']} has duplicate option letters: {letters}"
             for c in corr:
                 assert c in letters, f"{q['id']} correct '{c}' not in {letters}"
-        for fn in ("meta.json", "practica.json", "demostraciones.json", "mc.json"):
+        for fn in ("meta.json", "teoria.json", "practica.json", "demostraciones.json", "mc.json"):
             txt = open(os.path.join(DATA_DIR, fn), encoding="utf-8").read().lower()
             assert "fotometría" not in txt and "candela" not in txt, f"Fotometria found in {fn}"
-        print("CHECK PASSED: 841 items, all images present, 0 Fotometria.")
+        print("CHECK PASSED: 856 items, all images present, 0 Fotometria.")
 
 
 if __name__ == "__main__":
