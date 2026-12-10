@@ -11,7 +11,7 @@ D_MD = os.path.join(MODELOS_DIR, "2. Demostraciones.md")
 MC_MD = os.path.join(MODELOS_DIR, "3. Multiple Choice.md")
 
 MC_PDFS_RES = r"D:\CARRERA\FISICA 2\000AAA\_work\mc_pdfs_resueltos.json"
-IMG_MC_SRC = r"D:\CARRERA\FISICA 2\000AAA\_work\img_mc"
+IMG_MC_SRC = r"D:\CARRERA\FISICA 2\000AAA\_work\img_mc_v2"
 
 WIKI_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(WIKI_ROOT, "public", "data")
@@ -327,6 +327,8 @@ def main():
     args = parser.parse_args()
 
     os.makedirs(DATA_DIR, exist_ok=True)
+    if os.path.exists(IMG_DST):
+        shutil.rmtree(IMG_DST)
     os.makedirs(IMG_DST, exist_ok=True)
 
     practica = parse_practica()
@@ -382,6 +384,11 @@ def main():
             for item in col:
                 for im in item.get("images", []):
                     assert os.path.exists(os.path.join(IMG_DST, im)), f"Missing img {im}"
+        u14_39 = next(q for q in mc_all if q["id"] == "MC-UT14-39")
+        assert u14_39["images"] == [], f"MC-UT14-39 must have 0 images, got {u14_39['images']}"
+        referenced_imgs = {im for col in (practica, demos, mc_all) for item in col for im in item.get("images", [])}
+        actual_imgs = set(os.listdir(IMG_DST))
+        assert referenced_imgs == actual_imgs, f"Orphan/missing imgs diff: {actual_imgs ^ referenced_imgs}"
         for q in mc_all:
             opts = q.get("options", [])
             corr = q.get("correct", [])
