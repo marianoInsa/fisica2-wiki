@@ -1,0 +1,203 @@
+{
+  "bloques": [
+    {
+      "id": 1,
+      "name": "1. Electricidad",
+      "uts": [
+        1,
+        2,
+        3,
+        4,
+        9
+      ]
+    },
+    {
+      "id": 2,
+      "name": "2. Magnetismo",
+      "uts": [
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "id": 3,
+      "name": "3. Óptica",
+      "uts": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": 4,
+      "name": "4. Termodinámica",
+      "uts": [
+        14,
+        15
+      ]
+    }
+  ],
+  "units": [
+    {
+      "ut": 1,
+      "name": "Electrostática",
+      "bloque": "1. Electricidad",
+      "counts": {
+        "practica": 4,
+        "demo": 2,
+        "mc": 133
+      }
+    },
+    {
+      "ut": 2,
+      "name": "Energía potencial eléctrica y potencial eléctrico",
+      "bloque": "1. Electricidad",
+      "counts": {
+        "practica": 3,
+        "demo": 2,
+        "mc": 49
+      }
+    },
+    {
+      "ut": 3,
+      "name": "Capacidad y propiedades eléctricas de la materia",
+      "bloque": "1. Electricidad",
+      "counts": {
+        "practica": 3,
+        "demo": 2,
+        "mc": 53
+      }
+    },
+    {
+      "ut": 4,
+      "name": "Electrodinámica",
+      "bloque": "1. Electricidad",
+      "counts": {
+        "practica": 3,
+        "demo": 2,
+        "mc": 50
+      }
+    },
+    {
+      "ut": 5,
+      "name": "Fuerzas magnéticas",
+      "bloque": "2. Magnetismo",
+      "counts": {
+        "practica": 3,
+        "demo": 2,
+        "mc": 42
+      }
+    },
+    {
+      "ut": 6,
+      "name": "Campo de inducción magnética: propiedades",
+      "bloque": "2. Magnetismo",
+      "counts": {
+        "practica": 3,
+        "demo": 2,
+        "mc": 53
+      }
+    },
+    {
+      "ut": 7,
+      "name": "Ley de Faraday",
+      "bloque": "2. Magnetismo",
+      "counts": {
+        "practica": 3,
+        "demo": 1,
+        "mc": 45
+      }
+    },
+    {
+      "ut": 8,
+      "name": "Magnetismo en medios materiales",
+      "bloque": "2. Magnetismo",
+      "counts": {
+        "practica": 2,
+        "demo": 1,
+        "mc": 35
+      }
+    },
+    {
+      "ut": 9,
+      "name": "Circuitos de corriente alterna",
+      "bloque": "1. Electricidad",
+      "counts": {
+        "practica": 2,
+        "demo": 2,
+        "mc": 47
+      }
+    },
+    {
+      "ut": 10,
+      "name": "Ecuaciones de Maxwell",
+      "bloque": "2. Magnetismo",
+      "counts": {
+        "practica": 2,
+        "demo": 1,
+        "mc": 45
+      }
+    },
+    {
+      "ut": 11,
+      "name": "Interferencia",
+      "bloque": "3. Óptica",
+      "counts": {
+        "practica": 2,
+        "demo": 1,
+        "mc": 45
+      }
+    },
+    {
+      "ut": 12,
+      "name": "Difracción",
+      "bloque": "3. Óptica",
+      "counts": {
+        "practica": 2,
+        "demo": 1,
+        "mc": 43
+      }
+    },
+    {
+      "ut": 13,
+      "name": "Polarización",
+      "bloque": "3. Óptica",
+      "counts": {
+        "practica": 2,
+        "demo": 1,
+        "mc": 44
+      }
+    },
+    {
+      "ut": 14,
+      "name": "Introducción a la Termodinámica",
+      "bloque": "4. Termodinámica",
+      "counts": {
+        "practica": 3,
+        "demo": 1,
+        "mc": 51
+      }
+    },
+    {
+      "ut": 15,
+      "name": "Principios de la Termodinámica",
+      "bloque": "4. Termodinámica",
+      "counts": {
+        "practica": 3,
+        "demo": 2,
+        "mc": 43
+      }
+    }
+  ],
+  "totals": {
+    "practica": 40,
+    "demo": 23,
+    "mc": 778,
+    "mc_pdf": 691,
+    "mc_modelos": 87,
+    "all": 841
+  }
+}

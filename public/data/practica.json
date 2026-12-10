@@ -1,0 +1,442 @@
+[
+  {
+    "id": "P-UT01-01",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Ley de Coulomb: Fuerza neta en sistema de tres cargas colineales",
+    "source": "Adaptación directa de `Modelos Ordenados.md` (L15) ante ausencia de `Guía 1.1`",
+    "statement_md": "Sean dos cargas positivas $Q_1 = 2{,}0\\,\\mu\\text{C}$ y $Q_2 = 4 Q_1$, separadas una distancia $d = 0{,}40\\,\\text{m}$ sobre el eje $x$ ($Q_1$ en $x=0$, $Q_2$ en $x=d$). Se coloca una carga negativa $Q_3 = -Q_1$ en el punto medio entre ambas ($x = d/2$). Calcular la magnitud, dirección y sentido de la fuerza eléctrica neta que actúa sobre la carga $Q_1$.",
+    "solution_md": "- **Datos (SI):**\n  - $Q_1 = 2{,}0\\,\\mu\\text{C} = 2{,}0 \\cdot 10^{-6}\\,\\text{C}$ en $x = 0$\n  - $Q_2 = 4Q_1 = 8{,}0 \\cdot 10^{-6}\\,\\text{C}$ en $x = d = 0{,}40\\,\\text{m}$\n  - $Q_3 = -Q_1 = -2{,}0 \\cdot 10^{-6}\\,\\text{C}$ en $x = d/2 = 0{,}20\\,\\text{m}$\n  - $k_e = 8{,}99 \\cdot 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Ley de Coulomb: $F = k_e \\dfrac{|q_i q_j|}{r^2}$\n  - Principio de superposición: $\\vec{F}_{\\text{neta},1} = \\vec{F}_{21} + \\vec{F}_{31}$\n- **Desarrollo paso a paso:**\n  1. **Fuerza de $Q_2$ sobre $Q_1$ ($\\vec{F}_{21}$):** Como ambas son positivas, se repelen; sobre $Q_1$ (en $x=0$), la fuerza apunta en sentido $-x$ ($-\\hat{\\imath}$):\n     $$F_{21} = k_e \\frac{|Q_1 Q_2|}{d^2} = (8{,}99 \\cdot 10^9) \\frac{(2{,}0 \\cdot 10^{-6})(8{,}0 \\cdot 10^{-6})}{(0{,}40)^2} = 0{,}899\\,\\text{N} \\implies \\vec{F}_{21} = -0{,}899\\,\\hat{\\imath}\\,\\text{N}$$\n  2. **Fuerza de $Q_3$ sobre $Q_1$ ($\\vec{F}_{31}$):** Como $Q_3 < 0$ y $Q_1 > 0$, se atraen; sobre $Q_1$, la fuerza apunta hacia $Q_3$, en sentido $+x$ ($+\\hat{\\imath}$):\n     $$F_{31} = k_e \\frac{|Q_1 Q_3|}{(d/2)^2} = (8{,}99 \\cdot 10^9) \\frac{(2{,}0 \\cdot 10^{-6})(2{,}0 \\cdot 10^{-6})}{(0{,}20)^2} = 0{,}899\\,\\text{N} \\implies \\vec{F}_{31} = +0{,}899\\,\\hat{\\imath}\\,\\text{N}$$\n  3. **Suma vectorial:**\n     $$\\vec{F}_{\\text{neta},1} = (-0{,}899 + 0{,}899)\\,\\hat{\\imath}\\,\\text{N} = \\vec{0}\\,\\text{N}$$\n- **Resultado final:**\n$$\\boxed{\\vec{F}_{\\text{neta},1} = \\vec{0}\\,\\text{N} \\quad (\\text{magnitud nula; las fuerzas se equilibran exactamente})}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT01-02",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Punto de campo eléctrico nulo entre dos cargas puntuales",
+    "source": "`Guía 1.2 - Problema 6`",
+    "statement_md": "En la figura, determinar el punto (que no sea infinito) en el que el campo eléctrico sea cero.\n\n\n<img class=\"item-img\" src=\"/img/ut01_p02_campo_nulo.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (leídos de la figura)\n  - $q_1 = -2{,}50\\,\\mu\\text{C} = -2{,}50 \\cdot 10^{-6}\\,\\text{C}$ (izquierda, en $x_1 = 0$)\n  - $q_2 = +6{,}00\\,\\mu\\text{C} = 6{,}00 \\cdot 10^{-6}\\,\\text{C}$ (derecha, en $x_2 = 1{,}00\\,\\text{m}$)\n  - Separación $d = 1{,}00\\,\\text{m}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Campo de carga puntual: $E = k_e \\dfrac{|q|}{r^2}$\n  - Condición de campo nulo: $\\vec{E}_1 + \\vec{E}_2 = \\vec{0} \\implies E_1 = E_2$ con sentidos opuestos\n- **Desarrollo paso a paso:**\n  1. Como $q_1$ y $q_2$ tienen **signos opuestos**, entre ellas los campos apuntan en el mismo sentido (hacia $q_1$). El punto nulo debe estar fuera del segmento, más cerca de la carga de menor valor absoluto ($|q_1| < |q_2|$), es decir, a la **izquierda** de $q_1$.\n  2. Sea $x > 0$ la distancia desde $q_1$ hacia la izquierda. Entonces $r_1 = x$ y $r_2 = x + 1{,}00\\,\\text{m}$. Igualando módulos:\n     $$k_e \\frac{|q_1|}{x^2} = k_e \\frac{|q_2|}{(x + 1{,}00)^2} \\implies \\left(\\frac{x + 1{,}00}{x}\\right)^2 = \\frac{6{,}00}{2{,}50} = 2{,}4$$\n  3. Tomando raíz cuadrada positiva ($x > 0$):\n     $$1 + \\frac{1{,}00}{x} = \\sqrt{2{,}4} \\approx 1{,}5492 \\implies x = \\frac{1{,}00}{\\sqrt{2{,}4} - 1} \\approx 1{,}82\\,\\text{m}$$\n- **Resultado final:**\n$$\\boxed{x = 1{,}82\\,\\text{m a la izquierda de la carga } q_1 = -2{,}50\\,\\mu\\text{C} \\quad (\\text{es decir, } 2{,}82\\,\\text{m a la izquierda de } q_2)}$$",
+    "images": [
+      "ut01_p02_campo_nulo.png"
+    ]
+  },
+  {
+    "id": "P-UT01-03",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Movimiento de un electrón en campo eléctrico uniforme entre placas",
+    "source": "`Guía 1.2 - Problema 12`",
+    "statement_md": "Entre dos placas conductoras paralelas existe un campo eléctrico uniforme $E = 16 \\cdot 10^4\\,\\text{N/C}$; las placas están separadas una distancia $d = 0{,}08\\,\\text{m}$ y tienen un ancho $a = 0{,}02\\,\\text{m}$, como muestra la figura. En esa región ingresa un electrón con velocidad $V_0 = 4 \\cdot 10^7\\,\\text{m/s}$.\n*(Núcleo tipo final: determinar la desviación en grados respecto de su dirección original y la velocidad al salir de las placas; opcionalmente la deflexión en la pantalla a $L = 0{,}2\\,\\text{m}$).*\n\n\n<img class=\"item-img\" src=\"/img/ut01_p03_placas_electron.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $E = 1{,}6 \\cdot 10^5\\,\\text{N/C}$ (hacia abajo, $-\\hat{\\jmath}$, según la figura)\n  - $d = 0{,}08\\,\\text{m}$, $a = 0{,}02\\,\\text{m}$, $L = 0{,}2\\,\\text{m}$\n  - $V_0 = 4 \\cdot 10^7\\,\\text{m/s}$ (en $+\\hat{\\imath}$)\n  - $q = -e = -1{,}602 \\cdot 10^{-19}\\,\\text{C}$, $m_e = 9{,}109 \\cdot 10^{-31}\\,\\text{kg}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Aceleración eléctrica: $\\vec{a} = \\dfrac{q\\vec{E}}{m_e}$\n  - Cinemática (MRU en $x$, MRUV en $y$): $t = \\dfrac{a}{V_0}$, $v_y = a_y t$, $y_1 = \\dfrac{1}{2}a_y t^2$\n  - Velocidad y ángulo de salida: $v = \\sqrt{V_0^2 + v_y^2}$, $\\tan\\theta = \\dfrac{v_y}{V_0}$\n- **Desarrollo paso a paso:**\n  1. Como $q < 0$ y $\\vec{E}$ apunta hacia abajo, la fuerza y aceleración son hacia **arriba** ($+\\hat{\\jmath}$):\n     $$a_y = \\frac{e E}{m_e} = \\frac{(1{,}602 \\cdot 10^{-19})(1{,}6 \\cdot 10^5)}{9{,}109 \\cdot 10^{-31}} \\approx 2{,}814 \\cdot 10^{16}\\,\\text{m/s}^2$$\n  2. Tiempo de tránsito entre las placas:\n     $$t = \\frac{a}{V_0} = \\frac{0{,}02}{4 \\cdot 10^7} = 5{,}0 \\cdot 10^{-10}\\,\\text{s}$$\n     Verificamos que no choca con la placa superior ($d/2 = 0{,}04\\,\\text{m}$):\n     $$y_1 = \\frac{1}{2} a_y t^2 = \\frac{1}{2}(2{,}814 \\cdot 10^{16})(5{,}0 \\cdot 10^{-10})^2 = 3{,}52 \\cdot 10^{-3}\\,\\text{m} < 0{,}04\\,\\text{m}$$\n  3. Componente vertical y módulo de la velocidad de salida:\n     $$v_y = a_y t = (2{,}814 \\cdot 10^{16})(5{,}0 \\cdot 10^{-10}) \\approx 1{,}407 \\cdot 10^7\\,\\text{m/s}$$\n     $$v = \\sqrt{V_0^2 + v_y^2} = \\sqrt{(4 \\cdot 10^7)^2 + (1{,}407 \\cdot 10^7)^2} \\approx 4{,}24 \\cdot 10^7\\,\\text{m/s}$$\n  4. Desviación angular respecto de $+x$:\n     $$\\theta = \\arctan\\left(\\frac{v_y}{V_0}\\right) = \\arctan\\left(\\frac{1{,}407 \\cdot 10^7}{4 \\cdot 10^7}\\right) \\approx 19{,}38^\\circ$$\n  5. *(Opcional)* Deflexión total en la pantalla a $L = 0{,}2\\,\\text{m}$ (MRU fuera de placas):\n     $$y_{\\text{pantalla}} = y_1 + L \\tan\\theta = 3{,}52 \\cdot 10^{-3} + 0{,}2 \\cdot \\frac{1{,}407}{4} \\approx 0{,}0739\\,\\text{m} = 7{,}39\\,\\text{cm}$$\n- **Resultado final:**\n$$\\boxed{\\theta \\approx 19{,}4^\\circ \\text{ (hacia arriba)}, \\quad v \\approx 4{,}24 \\cdot 10^7\\,\\text{m/s}, \\quad y_{\\text{pantalla}} \\approx 7{,}39\\,\\text{cm}}$$",
+    "images": [
+      "ut01_p03_placas_electron.png"
+    ]
+  },
+  {
+    "id": "P-UT01-04",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Ley de Gauss: Campo eléctrico de esfera no conductora uniforme",
+    "source": "`Guía 1.3 - Problema 9`",
+    "statement_md": "Cálculo del campo eléctrico creado por una distribución de cargas con simetría esférica de radio $R$ y densidad volumétrica constante $\\rho$ (carga total $Q$), tanto en el interior ($r < R$) como en el exterior ($r > R$).\n\n\n<img class=\"item-img\" src=\"/img/ut01_p04_esfera_gauss.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - Esfera aislante de radio $R$, carga total $Q$, densidad uniforme $\\rho = \\dfrac{Q}{\\frac{4}{3}\\pi R^3}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Ley de Gauss: $\\oint \\vec{E} \\cdot d\\vec{A} = \\dfrac{Q_{\\text{enc}}}{\\varepsilon_0}$\n  - Superficie gaussiana esférica concéntrica de radio $r$: $A = 4\\pi r^2$, $\\vec{E} \\parallel d\\vec{A}$ radial\n- **Desarrollo paso a paso:**\n  1. Por simetría esférica, $\\vec{E} = E(r)\\hat{r}$ es radial y constante en módulo sobre una esfera gaussiana concéntrica de radio $r$, por lo que $\\oint \\vec{E}\\cdot d\\vec{A} = E(r)(4\\pi r^2)$.\n  2. **Interior ($r < R$):** La carga encerrada es proporcional al volumen de radio $r$:\n     $$Q_{\\text{enc}} = \\rho \\left(\\frac{4}{3}\\pi r^3\\right) = Q \\left(\\frac{r}{R}\\right)^3$$\n     Aplicando Gauss:\n     $$E(r) \\cdot 4\\pi r^2 = \\frac{1}{\\varepsilon_0} \\frac{4}{3}\\pi r^3 \\rho \\implies E(r) = \\frac{\\rho r}{3\\varepsilon_0} = \\frac{k_e Q r}{R^3}$$\n  3. **Exterior ($r > R$):** Toda la carga queda encerrada ($Q_{\\text{enc}} = Q$):\n     $$E(r) \\cdot 4\\pi r^2 = \\frac{Q}{\\varepsilon_0} \\implies E(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2} = \\frac{k_e Q}{r^2} = \\frac{\\rho R^3}{3\\varepsilon_0 r^2}$$\n- **Resultado final:**\n$$\\boxed{\\vec{E}(r) = \\begin{cases} \\dfrac{\\rho r}{3\\varepsilon_0}\\hat{r} = \\dfrac{k_e Q r}{R^3}\\hat{r} & \\text{si } r < R \\\\[8pt] \\dfrac{k_e Q}{r^2}\\hat{r} = \\dfrac{\\rho R^3}{3\\varepsilon_0 r^2}\\hat{r} & \\text{si } r > R \\end{cases}}$$",
+    "images": [
+      "ut01_p04_esfera_gauss.png"
+    ]
+  },
+  {
+    "id": "P-UT02-01",
+    "ut": 2,
+    "bloque": "1. Electricidad",
+    "title": "Potencial eléctrico de una distribución de cargas puntuales",
+    "source": "`Guía 2 - Problema 2`",
+    "statement_md": "Calcular el potencial eléctrico de la distribución de cargas puntuales mostradas en la figura, en el punto $P$. El valor de las cargas es $Q_1 = 10^{-6}\\,\\text{C}$, $Q_2 = -2\\cdot 10^{-6}\\,\\text{C}$, $Q_3 = 3\\cdot 10^{-6}\\,\\text{C}$ y $Q_4 = -2\\cdot 10^{-6}\\,\\text{C}$. La distancia $L = 0{,}1\\,\\text{m}$.\n\n\n<img class=\"item-img\" src=\"/img/ut02_p01_cargas_cubo.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (posiciones leídas de la figura en cubo de arista $L = 0{,}1\\,\\text{m}$)\n  - $Q_1 = 10^{-6}\\,\\text{C}$ en $(0,0,0)$\n  - $Q_2 = -2\\cdot 10^{-6}\\,\\text{C}$ en $(0,L,L)$\n  - $Q_3 = 3\\cdot 10^{-6}\\,\\text{C}$ en $(L,L,0)$\n  - $Q_4 = -2\\cdot 10^{-6}\\,\\text{C}$ en $(L,0,L)$\n  - Punto $P$ en $(L,L,L)$; $k_e = 8{,}99 \\cdot 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Principio de superposición para potencial: $V_P = k_e \\sum_{i=1}^{4} \\dfrac{Q_i}{r_i}$\n- **Desarrollo paso a paso:**\n  1. Distancias desde cada carga al vértice $P(L,L,L)$:\n     - $r_1 = \\sqrt{L^2 + L^2 + L^2} = L\\sqrt{3}$\n     - $r_2 = L$ (arista paralela a $x$)\n     - $r_3 = L$ (arista paralela a $z$)\n     - $r_4 = L$ (arista paralela a $y$)\n  2. Suma escalar de potenciales:\n     $$V_P = k_e \\left(\\frac{Q_1}{L\\sqrt{3}} + \\frac{Q_2 + Q_3 + Q_4}{L}\\right)$$\n     $$V_P = \\frac{8{,}99 \\cdot 10^9}{0{,}1} \\left(\\frac{10^{-6}}{\\sqrt{3}} + (-2 + 3 - 2)\\cdot 10^{-6}\\right) = 8{,}99 \\cdot 10^4 \\left(\\frac{1}{\\sqrt{3}} - 1\\right) \\approx -3{,}80 \\cdot 10^4\\,\\text{V}$$\n- **Resultado final:**\n$$\\boxed{V_P \\approx -3{,}80 \\cdot 10^4\\,\\text{V} = -38{,}0\\,\\text{kV}}$$",
+    "images": [
+      "ut02_p01_cargas_cubo.png"
+    ]
+  },
+  {
+    "id": "P-UT02-02",
+    "ut": 2,
+    "bloque": "1. Electricidad",
+    "title": "Diferencia de potencial en presencia de placa plana infinita",
+    "source": "`Guía 2 - Problema 4`",
+    "statement_md": "Calcular la diferencia de potencial eléctrico entre dos puntos $A$ y $B$ ubicados en una región donde existe una placa plana infinitamente grande con densidad de carga $\\sigma$.\n\n\n<img class=\"item-img\" src=\"/img/Pasted_image_20261209213557.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (leídos de la figura `Pasted image 20261209213557.png`)\n  - Placa plana infinita en el plano $yz$ ($x = 0$) con densidad superficial $\\sigma$.\n  - Campo eléctrico uniforme perpendicular a la placa: $\\vec{E} = \\dfrac{\\sigma}{2\\varepsilon_0}\\hat{\\imath}$ (para $x > 0$).\n  - Puntos $A$ y $B$ con vectores posición $\\vec{r}_A$ y $\\vec{r}_B$ cuyas componentes perpendiculares al plano son $x_A = \\vec{r}_A \\cdot \\hat{\\imath}$ y $x_B = \\vec{r}_B \\cdot \\hat{\\imath}$.\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Campo de plano infinito: $E = \\dfrac{\\sigma}{2\\varepsilon_0}$ (uniforme, perpendicular al plano)\n  - Diferencia de potencial: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{l}$\n- **Desarrollo paso a paso:**\n  1. Como $\\vec{E} = \\dfrac{\\sigma}{2\\varepsilon_0}\\hat{\\imath}$ es uniforme y paralelo al eje $x$, la integral de línea depende solo de la variación en $x$:\n     $$V_B - V_A = -\\int_{x_A}^{x_B} \\frac{\\sigma}{2\\varepsilon_0}\\,dx = -\\frac{\\sigma}{2\\varepsilon_0}(x_B - x_A) = \\frac{\\sigma}{2\\varepsilon_0}(x_A - x_B)$$\n  2. Si $x_A > x_B$ (como en la figura, donde $A$ está más lejos del plano que $B$), $V_B - V_A > 0$, es decir, el punto $B$ (más cercano al plano positivo) está a mayor potencial.\n- **Resultado final:**\n$$\\boxed{V_B - V_A = -\\frac{\\sigma}{2\\varepsilon_0}(x_B - x_A) = \\frac{\\sigma}{2\\varepsilon_0}(x_A - x_B)}$$",
+    "images": [
+      "Pasted_image_20261209213557.png"
+    ]
+  },
+  {
+    "id": "P-UT02-03",
+    "ut": 2,
+    "bloque": "1. Electricidad",
+    "title": "Potencial de una esfera conductora aislada",
+    "source": "`Guía 2 - Problema 8`",
+    "statement_md": "Dada una esfera conductora de radio $R$ con carga $Q$ aislada. Calcular $V(r)$ para $r \\ge R$ y $r \\le R$ (considerando $V = 0$ en el infinito).",
+    "solution_md": "- **Datos (SI):**\n  - Esfera conductora de radio $R$, carga neta $Q$, referencia $V(\\infty) = 0$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Campo de conductor esférico en equilibrio: $E(r) = \\dfrac{k_e Q}{r^2}$ para $r \\ge R$, y $E(r) = 0$ para $r < R$\n  - Potencial eléctrico: $V(r) = -\\int_{\\infty}^{r} \\vec{E} \\cdot d\\vec{l}$\n- **Desarrollo paso a paso:**\n  1. **Exterior y superficie ($r \\ge R$):** Integrando desde $\\infty$ hasta $r$:\n     $$V(r) = -\\int_{\\infty}^{r} \\frac{k_e Q}{r'^2}\\,dr' = \\left[\\frac{k_e Q}{r'}\\right]_{\\infty}^{r} = \\frac{k_e Q}{r} = \\frac{Q}{4\\pi\\varepsilon_0 r}$$\n  2. **Interior ($r \\le R$):** Como $E = 0$ dentro del conductor, el potencial es constante e igual al de la superficie ($r = R$):\n     $$V(r) = V(R) - \\int_{R}^{r} 0\\,dr' = \\frac{k_e Q}{R} = \\frac{Q}{4\\pi\\varepsilon_0 R}$$\n- **Resultado final:**\n$$\\boxed{V(r) = \\begin{cases} \\dfrac{k_e Q}{r} & \\text{si } r \\ge R \\\\[8pt] \\dfrac{k_e Q}{R} & \\text{si } r \\le R \\end{cases}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT03-01",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "title": "Capacidad equivalente de circuitos mixtos",
+    "source": "`Guía 3 - Problema 5`",
+    "statement_md": "Para los circuitos de las figuras, determinar la capacidad equivalente si $C = 10\\,\\mu\\text{F}$.\n\n\n<img class=\"item-img\" src=\"/img/ut03_p01_cap_eq_1.png\" alt=\"\" loading=\"lazy\" />\n\n\n<img class=\"item-img\" src=\"/img/ut03_p01_cap_eq_2.png\" alt=\"\" loading=\"lazy\" />\n\n\n<img class=\"item-img\" src=\"/img/ut03_p01_cap_eq_3.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $C = 10\\,\\mu\\text{F} = 10 \\cdot 10^{-6}\\,\\text{F}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Serie: $\\dfrac{1}{C_{\\text{eq}}} = \\sum \\dfrac{1}{C_i}$ ; Paralelo: $C_{\\text{eq}} = \\sum C_i$\n- **Desarrollo paso a paso:**\n  1. **Circuito 1:** Dos ramas en paralelo.\n     - Rama izquierda ($2C$ y $C$ en serie): $C_{\\text{izq}} = \\dfrac{2C \\cdot C}{2C + C} = \\dfrac{2}{3}C$.\n     - Rama derecha ($C$ y $3C$ en serie): $C_{\\text{der}} = \\dfrac{C \\cdot 3C}{C + 3C} = \\dfrac{3}{4}C$.\n     - Paralelo total: $C_{\\text{eq},1} = \\left(\\dfrac{2}{3} + \\dfrac{3}{4}\\right)C = \\dfrac{17}{12}C = \\dfrac{17}{12}(10\\,\\mu\\text{F}) \\approx 14{,}17\\,\\mu\\text{F}$.\n  2. **Circuito 2:** Los dos capacitores $C$ de la derecha están en paralelo ($C_p = C + C = 2C$). Este bloque queda en serie con $C$ (arriba-izquierda) y $2C$ (abajo-izquierda):\n     $$\\frac{1}{C_{\\text{eq},2}} = \\frac{1}{C} + \\frac{1}{2C} + \\frac{1}{2C} = \\frac{2}{C} \\implies C_{\\text{eq},2} = \\frac{C}{2} = 5{,}00\\,\\mu\\text{F}$$\n  3. **Circuito 3:** Las tres ramas verticales ($C$, $2C$, $C$) están en paralelo ($C_p = C + 2C + C = 4C$). Este bloque queda en serie con el capacitor $C$ de entrada:\n     $$C_{\\text{eq},3} = \\frac{C \\cdot 4C}{C + 4C} = \\frac{4}{5}C = 8{,}00\\,\\mu\\text{F}$$\n- **Resultado final:**\n$$\\boxed{C_{\\text{eq},1} = \\frac{17}{12}C \\approx 14{,}2\\,\\mu\\text{F}, \\quad C_{\\text{eq},2} = \\frac{C}{2} = 5{,}00\\,\\mu\\text{F}, \\quad C_{\\text{eq},3} = \\frac{4}{5}C = 8{,}00\\,\\mu\\text{F}}$$",
+    "images": [
+      "ut03_p01_cap_eq_1.png",
+      "ut03_p01_cap_eq_2.png",
+      "ut03_p01_cap_eq_3.png"
+    ]
+  },
+  {
+    "id": "P-UT03-02",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "title": "Carga eléctrica en cada capacitor de un circuito mixto",
+    "source": "`Guía 3 - Problema 6`",
+    "statement_md": "Determinar la carga en cada capacitor si $V_0 = 24\\,\\text{V}$ y $C_1 = C_3 = 10\\,\\mu\\text{F}$, $C_2 = C_4 = 15\\,\\mu\\text{F}$.\n\n\n<img class=\"item-img\" src=\"/img/ut03_p02_cap_carga.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $V_0 = 24\\,\\text{V}$, $C_1 = C_3 = 10\\,\\mu\\text{F}$, $C_2 = C_4 = 15\\,\\mu\\text{F}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $Q = C \\Delta V$; en serie comparten $Q$; en paralelo comparten $\\Delta V$\n- **Desarrollo paso a paso:**\n  1. **Circuito izquierdo ($C_1, C_2, C_3$ en serie):**\n     $$\\frac{1}{C_{\\text{eq,izq}}} = \\frac{1}{10} + \\frac{1}{15} + \\frac{1}{10} = \\frac{8}{30}\\,\\mu\\text{F}^{-1} \\implies C_{\\text{eq,izq}} = 3{,}75\\,\\mu\\text{F}$$\n     $$Q_1 = Q_2 = Q_3 = C_{\\text{eq,izq}} V_0 = (3{,}75\\,\\mu\\text{F})(24\\,\\text{V}) = 90{,}0\\,\\mu\\text{C}$$\n  2. **Circuito derecho ($C_2 \\parallel C_3$ en serie con $C_1$ y $C_4$):**\n     - Bloque paralelo: $C_{23} = C_2 + C_3 = 15 + 10 = 25\\,\\mu\\text{F}$.\n     - Serie total: $\\dfrac{1}{C_{\\text{eq,der}}} = \\dfrac{1}{10} + \\dfrac{1}{25} + \\dfrac{1}{15} = \\dfrac{31}{150}\\,\\mu\\text{F}^{-1} \\implies C_{\\text{eq,der}} = \\dfrac{150}{31}\\,\\mu\\text{F} \\approx 4{,}84\\,\\mu\\text{F}$.\n     - Carga total (y en $C_1, C_4$): $Q_1 = Q_4 = C_{\\text{eq,der}} V_0 = \\dfrac{150}{31}(24) \\approx 116{,}1\\,\\mu\\text{C}$.\n     - Tensión en el bloque paralelo: $V_{23} = \\dfrac{Q_{\\text{tot}}}{C_{23}} = \\dfrac{116{,}13}{25} \\approx 4{,}645\\,\\text{V}$.\n     - Cargas en $C_2$ y $C_3$: $Q_2 = C_2 V_{23} \\approx 69{,}7\\,\\mu\\text{C}$; $Q_3 = C_3 V_{23} \\approx 46{,}5\\,\\mu\\text{C}$.\n- **Resultado final:**\n$$\\boxed{\\text{Izq: } Q_1 = Q_2 = Q_3 = 90{,}0\\,\\mu\\text{C} \\quad | \\quad \\text{Der: } Q_1 = Q_4 \\approx 116{,}1\\,\\mu\\text{C},\\; Q_2 \\approx 69{,}7\\,\\mu\\text{C},\\; Q_3 \\approx 46{,}5\\,\\mu\\text{C}}$$",
+    "images": [
+      "ut03_p02_cap_carga.png"
+    ]
+  },
+  {
+    "id": "P-UT03-03",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "title": "Condensador de placas paralelas con dos dieléctricos",
+    "source": "`Guía 3 - Problema 11`",
+    "statement_md": "En un condensador de placas paralelas se colocan dos medios dieléctricos ($1$ y $2$) como muestra la figura. Determinar el valor de la capacidad equivalente.\n\n\n<img class=\"item-img\" src=\"/img/ut03_p03_dielectricos.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (de la figura)\n  - Área total de placas $A$, separación $d$. Cada dieléctrico ocupa longitud $L/2$ (mitad del área, $A/2$) y toda la separación $d$.\n  - Constantes dieléctricas $\\kappa_1, \\kappa_2$ (o permitividades $\\varepsilon_1 = \\kappa_1 \\varepsilon_0$, $\\varepsilon_2 = \\kappa_2 \\varepsilon_0$).\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Capacitor plano con dieléctrico: $C = \\dfrac{\\kappa \\varepsilon_0 A}{d}$\n  - Dieléctricos que dividen el área de las placas $\\implies$ conexión en **paralelo**: $C_{\\text{eq}} = C_1 + C_2$\n- **Desarrollo paso a paso:**\n  1. Como ambas mitades comparten las mismas placas superior e inferior, están sometidas a la misma diferencia de potencial $\\Delta V$ (conexión en paralelo).\n  2. Capacidad de cada mitad (área $A/2$, espesor $d$):\n     $$C_1 = \\frac{\\kappa_1 \\varepsilon_0 (A/2)}{d}, \\qquad C_2 = \\frac{\\kappa_2 \\varepsilon_0 (A/2)}{d}$$\n  3. Sumando en paralelo:\n     $$C_{\\text{eq}} = C_1 + C_2 = \\frac{\\varepsilon_0 A}{2d}(\\kappa_1 + \\kappa_2) = C_0 \\left(\\frac{\\kappa_1 + \\kappa_2}{2}\\right)$$\n- **Resultado final:**\n$$\\boxed{C_{\\text{eq}} = \\frac{\\varepsilon_0 A}{2d}(\\kappa_1 + \\kappa_2) = \\frac{A}{2d}(\\varepsilon_1 + \\varepsilon_2)}$$",
+    "images": [
+      "ut03_p03_dielectricos.png"
+    ]
+  },
+  {
+    "id": "P-UT04-01",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "title": "Resistencia, corriente, densidad de corriente y potencia en conductor",
+    "source": "`Guía 4 - Problema 1`",
+    "statement_md": "Una barra de cobre de sección transversal rectangular de $20\\,\\text{mm}$ por $80\\,\\text{mm}$ y largo $2\\,\\text{m}$ tiene aplicada una diferencia de potencial de $50\\,\\text{mV}$ entre sus extremos. Hallar: resistencia $R$, corriente $I$, densidad de corriente $J$, campo eléctrico $E$ y potencia disipada $P$. *(Dato: $\\rho_{\\text{Cu}} = 1{,}7 \\cdot 10^{-8}\\,\\Omega\\cdot\\text{m}$).*",
+    "solution_md": "- **Datos (SI):**\n  - $A = (0{,}020\\,\\text{m})(0{,}080\\,\\text{m}) = 1{,}6 \\cdot 10^{-3}\\,\\text{m}^2$\n  - $L = 2\\,\\text{m}$, $V = 50\\,\\text{mV} = 0{,}050\\,\\text{V}$, $\\rho = 1{,}7 \\cdot 10^{-8}\\,\\Omega\\cdot\\text{m}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $R = \\rho\\dfrac{L}{A}$, $I = \\dfrac{V}{R}$, $J = \\dfrac{I}{A}$, $E = \\dfrac{V}{L}$, $P = V I$\n- **Desarrollo paso a paso:**\n  1. $R = \\dfrac{(1{,}7 \\cdot 10^{-8})(2)}{1{,}6 \\cdot 10^{-3}} = 2{,}125 \\cdot 10^{-5}\\,\\Omega$\n  2. $I = \\dfrac{0{,}050}{2{,}125 \\cdot 10^{-5}} \\approx 2352{,}9\\,\\text{A}$\n  3. $J = \\dfrac{2352{,}94}{1{,}6 \\cdot 10^{-3}} \\approx 1{,}47 \\cdot 10^6\\,\\text{A/m}^2$\n  4. $E = \\dfrac{0{,}050}{2} = 0{,}025\\,\\text{V/m}$\n  5. $P = V I = (0{,}050)(2352{,}94) \\approx 117{,}6\\,\\text{W}$\n- **Resultado final:**\n$$\\boxed{R = 2{,}13 \\cdot 10^{-5}\\,\\Omega,\\; I \\approx 2353\\,\\text{A},\\; J \\approx 1{,}47 \\cdot 10^6\\,\\text{A/m}^2,\\; E = 0{,}025\\,\\text{V/m},\\; P \\approx 117{,}6\\,\\text{W}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT04-02",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "title": "Circuito de mallas (Leyes de Kirchhoff) y d.d.p. entre dos puntos",
+    "source": "`Guía 4 - Problema 9` (Figura 6)",
+    "statement_md": "En el circuito de la figura 6, determinar las corrientes en cada rama y la diferencia de potencial $V_b - V_a$. Los valores de las resistencias son $R_1 = 25\\,\\Omega$, $R_2 = 20\\,\\Omega$, $R_3 = 10\\,\\Omega$, $R_4 = 15\\,\\Omega$, $R_5 = 30\\,\\Omega$. Las fuentes son $E_1 = 10\\,\\text{V}$, $E_2 = 15\\,\\text{V}$ y $E_3 = 10\\,\\text{V}$.\n\n\n<img class=\"item-img\" src=\"/img/ut04_p02_kirchhoff.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (polaridades y sentidos leídos de la figura 6)\n  - $R_1 = 25\\,\\Omega$, $R_2 = 20\\,\\Omega$, $R_3 = 10\\,\\Omega$, $R_4 = 15\\,\\Omega$, $R_5 = 30\\,\\Omega$\n  - $E_1 = 10\\,\\text{V}$ ($+$ arriba, $-$ abajo), $E_2 = 15\\,\\text{V}$ ($+$ arriba, $-$ abajo), $E_3 = 10\\,\\text{V}$ ($-$ arriba, $+$ abajo)\n  - Corrientes en nodo $A$: $I_0$ entra por la izquierda, $I_1$ entra por abajo, $I_2$ sale por la derecha\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - 1ª Ley de Kirchhoff: $\\sum I_{\\text{entra}} = \\sum I_{\\text{sale}}$\n  - 2ª Ley de Kirchhoff: $\\sum \\Delta V = 0$ en cada malla cerrada\n- **Desarrollo paso a paso:**\n  1. **Nodo $A$:** $I_0 + I_1 = I_2$.\n  2. **Malla izquierda** (recorrido horario desde abajo-izquierda):\n     $$+E_1 - I_0 R_1 + I_1 R_3 - E_2 - I_0 R_4 = 0 \\implies -40 I_0 + 10 I_1 = 5$$\n  3. **Malla derecha** (recorrido horario desde abajo-centro):\n     $$+E_2 - I_1 R_3 - I_2 R_2 + E_3 - I_2 R_5 = 0 \\implies -10 I_1 - 50(I_0 + I_1) = -25 \\implies 50 I_0 + 60 I_1 = 25$$\n  4. **Resolución del sistema:**\n     Multiplicando la 1ª ecuación por $6$: $-240 I_0 + 60 I_1 = 30$. Restando a la 2ª:\n     $$290 I_0 = -5 \\implies I_0 = -\\frac{1}{58}\\,\\text{A} \\approx -0{,}0172\\,\\text{A} \\quad (\\text{sentido opuesto al dibujado})$$\n     $$I_1 = \\frac{5 + 40(-1/58)}{10} = \\frac{25}{58}\\,\\text{A} \\approx 0{,}431\\,\\text{A}$$\n     $$I_2 = I_0 + I_1 = \\frac{24}{58} = \\frac{12}{29}\\,\\text{A} \\approx 0{,}414\\,\\text{A}$$\n  5. **Diferencia de potencial $V_b - V_a$** (recorriendo de $a$ a $b$ por arriba-derecha):\n     $$V_b - V_a = -I_0 R_1 - I_2 R_2 + E_3 = -\\left(-\\frac{1}{58}\\right)(25) - \\left(\\frac{24}{58}\\right)(20) + 10 = \\frac{125}{58}\\,\\text{V} \\approx +2{,}16\\,\\text{V}$$\n- **Resultado final:**\n$$\\boxed{I_0 \\approx -0{,}0172\\,\\text{A},\\quad I_1 \\approx 0{,}431\\,\\text{A},\\quad I_2 \\approx 0{,}414\\,\\text{A},\\quad V_b - V_a \\approx +2{,}16\\,\\text{V}}$$",
+    "images": [
+      "ut04_p02_kirchhoff.png"
+    ]
+  },
+  {
+    "id": "P-UT04-03",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "title": "Circuito RC transitorio: corriente a partir de la carga",
+    "source": "`Guía 4 - Problema 4`",
+    "statement_md": "Si $Q(t) = Q_0 \\left(1 - e^{-t/(RC)}\\right)$ donde $Q_0$, $R$ y $C$ son constantes, determinar la expresión de la corriente $I(t)$ y analizar su comportamiento en $t=0$ y $t \\to \\infty$.",
+    "solution_md": "- **Datos (SI):**\n  - $Q(t) = Q_0 \\left(1 - e^{-t/(RC)}\\right)$ con $Q_0, R, C$ constantes\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Definición de corriente: $I(t) = \\dfrac{dQ}{dt}$\n- **Desarrollo paso a paso:**\n  1. Derivando $Q(t)$ respecto del tiempo:\n     $$I(t) = \\frac{dQ}{dt} = Q_0 \\left(0 - \\left(-\\frac{1}{RC}\\right) e^{-t/(RC)}\\right) = \\frac{Q_0}{RC} e^{-t/(RC)}$$\n  2. **En $t = 0$:** $I(0) = \\dfrac{Q_0}{RC}$ (corriente máxima; el capacitor descargado se comporta como un cortocircuito).\n  3. **Para $t \\to \\infty$:** $e^{-t/(RC)} \\to 0 \\implies I(\\infty) = 0$ (el capacitor cargado se comporta como un circuito abierto).\n- **Resultado final:**\n$$\\boxed{I(t) = \\frac{Q_0}{RC} e^{-t/(RC)}; \\quad I(0) = \\frac{Q_0}{RC}\\text{ (máxima)}, \\quad \\lim_{t\\to\\infty} I(t) = 0}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT09-01",
+    "ut": 9,
+    "bloque": "1. Electricidad",
+    "title": "Circuito RLC serie completo",
+    "source": "`Guía 9 - Problema 4` (Figura 4P)",
+    "statement_md": "Para el circuito de la figura 4P calcule: a) reactancias inductiva y capacitiva, b) impedancia total $Z$, c) corriente eficaz y su desfase con la fem de la fuente, d) diferencia de potencial sobre cada elemento, e) potencias activa, reactiva y aparente, f) frecuencia de resonancia. La expresión de la fuente es $V(t) = 20\\cos(2\\pi f t)\\,\\text{V}$ con $f = 50\\,\\text{Hz}$.\n\n\n<img class=\"item-img\" src=\"/img/ut09_p01_rlc_4p.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (valores leídos de la figura 4P)\n  - $R = 20\\,\\Omega$, $L = 2{,}5\\,\\text{mH} = 2{,}5 \\cdot 10^{-3}\\,\\text{H}$, $C = 1000\\,\\mu\\text{F} = 10^{-3}\\,\\text{F}$\n  - $V_0 = 20\\,\\text{V} \\implies V_{\\text{ef}} = \\dfrac{20}{\\sqrt{2}} \\approx 14{,}14\\,\\text{V}$\n  - $f = 50\\,\\text{Hz} \\implies \\omega = 2\\pi f = 100\\pi \\approx 314{,}16\\,\\text{rad/s}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $X_L = \\omega L$, $X_C = \\dfrac{1}{\\omega C}$, $Z = \\sqrt{R^2 + (X_L - X_C)^2}$, $\\tan\\phi = \\dfrac{X_L - X_C}{R}$\n  - $I_{\\text{ef}} = \\dfrac{V_{\\text{ef}}}{Z}$, $P = V_{\\text{ef}} I_{\\text{ef}} \\cos\\phi$, $Q = V_{\\text{ef}} I_{\\text{ef}} \\sin\\phi$, $S = V_{\\text{ef}} I_{\\text{ef}}$, $f_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$\n- **Desarrollo paso a paso:**\n  - **a)** $X_L = (100\\pi)(2{,}5 \\cdot 10^{-3}) \\approx 0{,}785\\,\\Omega$; $X_C = \\dfrac{1}{(100\\pi)(10^{-3})} \\approx 3{,}183\\,\\Omega$.\n  - **b)** $Z = \\sqrt{20^2 + (0{,}785 - 3{,}183)^2} = \\sqrt{400 + 5{,}749} \\approx 20{,}14\\,\\Omega$.\n  - **c)** $I_{\\text{ef}} = \\dfrac{14{,}142}{20{,}143} \\approx 0{,}702\\,\\text{A}$; $\\phi = \\arctan\\left(\\dfrac{0{,}785 - 3{,}183}{20}\\right) \\approx -6{,}84^\\circ$ (la tensión atrasa a la corriente en $6{,}84^\\circ$, circuito capacitivo).\n  - **d)** $V_R = I_{\\text{ef}} R \\approx 14{,}04\\,\\text{V}$; $V_L = I_{\\text{ef}} X_L \\approx 0{,}551\\,\\text{V}$; $V_C = I_{\\text{ef}} X_C \\approx 2{,}23\\,\\text{V}$ (valores eficaces).\n  - **e)** $P = I_{\\text{ef}}^2 R \\approx 9{,}86\\,\\text{W}$; $Q = V_{\\text{ef}} I_{\\text{ef}} \\sin(-6{,}84^\\circ) \\approx -1{,}18\\,\\text{VAR}$; $S = V_{\\text{ef}} I_{\\text{ef}} \\approx 9{,}93\\,\\text{VA}$.\n  - **f)** $f_0 = \\dfrac{1}{2\\pi\\sqrt{(2{,}5 \\cdot 10^{-3})(10^{-3})}} \\approx 100{,}7\\,\\text{Hz}$.\n- **Resultado final:**\n$$\\boxed{\\begin{aligned}\n&\\text{a) } X_L \\approx 0{,}785\\,\\Omega,\\; X_C \\approx 3{,}18\\,\\Omega \\qquad \\text{b) } Z \\approx 20{,}1\\,\\Omega \\\\\n&\\text{c) } I_{\\text{ef}} \\approx 0{,}702\\,\\text{A},\\; \\phi \\approx -6{,}84^\\circ \\qquad \\text{d) } V_R \\approx 14{,}0\\,\\text{V},\\; V_L \\approx 0{,}551\\,\\text{V},\\; V_C \\approx 2{,}23\\,\\text{V} \\\\\n&\\text{e) } P \\approx 9{,}86\\,\\text{W},\\; Q \\approx -1{,}18\\,\\text{VAR},\\; S \\approx 9{,}93\\,\\text{VA} \\qquad \\text{f) } f_0 \\approx 100{,}7\\,\\text{Hz}\n\\end{aligned}}$$",
+    "images": [
+      "ut09_p01_rlc_4p.png"
+    ]
+  },
+  {
+    "id": "P-UT09-02",
+    "ut": 9,
+    "bloque": "1. Electricidad",
+    "title": "Determinación de $R$, $L$, $C$ y desfase desde valores eficaces",
+    "source": "`Guía 9 - Problema 5`",
+    "statement_md": "Con las siguientes mediciones de valores eficaces: $V_L = 8\\,\\text{V}$, $V_C = 4\\,\\text{V}$, $I_{\\text{ef}} = 3\\,\\text{A}$, fem eficaz de la fuente $V_{\\text{ef}} = 5\\,\\text{V}$ y frecuencia $f = 250\\,\\text{Hz}$, determinar los valores de $R$, $L$ y $C$ conectados en serie y el ángulo de desfase correspondiente.",
+    "solution_md": "- **Datos (SI):**\n  - $V_L = 8\\,\\text{V}$, $V_C = 4\\,\\text{V}$, $I_{\\text{ef}} = 3\\,\\text{A}$, $V_{\\text{ef}} = 5\\,\\text{V}$, $f = 250\\,\\text{Hz}$ ($\\omega = 500\\pi\\,\\text{rad/s}$)\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $V_{\\text{ef}}^2 = V_R^2 + (V_L - V_C)^2$, $R = \\dfrac{V_R}{I_{\\text{ef}}}$, $X_L = \\dfrac{V_L}{I_{\\text{ef}}} = \\omega L$, $X_C = \\dfrac{V_C}{I_{\\text{ef}}} = \\dfrac{1}{\\omega C}$, $\\tan\\phi = \\dfrac{V_L - V_C}{V_R}$\n- **Desarrollo paso a paso:**\n  1. Tensión en la resistencia: $V_R = \\sqrt{V_{\\text{ef}}^2 - (V_L - V_C)^2} = \\sqrt{5^2 - (8 - 4)^2} = 3\\,\\text{V}$.\n  2. Resistencia: $R = \\dfrac{3}{3} = 1{,}00\\,\\Omega$.\n  3. Inductancia: $X_L = \\dfrac{8}{3}\\,\\Omega \\implies L = \\dfrac{8/3}{2\\pi(250)} \\approx 1{,}70 \\cdot 10^{-3}\\,\\text{H} = 1{,}70\\,\\text{mH}$.\n  4. Capacitancia: $X_C = \\dfrac{4}{3}\\,\\Omega \\implies C = \\dfrac{1}{2\\pi(250)(4/3)} \\approx 4{,}77 \\cdot 10^{-4}\\,\\text{F} = 477\\,\\mu\\text{F}$.\n  5. Ángulo de desfase: $\\phi = \\arctan\\left(\\dfrac{8 - 4}{3}\\right) = \\arctan\\left(\\dfrac{4}{3}\\right) \\approx +53{,}1^\\circ$ (la tensión adelanta a la corriente).\n- **Resultado final:**\n$$\\boxed{R = 1{,}00\\,\\Omega,\\quad L \\approx 1{,}70\\,\\text{mH},\\quad C \\approx 477\\,\\mu\\text{F},\\quad \\phi \\approx +53{,}1^\\circ}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT05-01",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "title": "Fuerza magnética sobre una carga en movimiento (partícula alfa)",
+    "source": "`Guía 5 - Problema 3`",
+    "statement_md": "Una partícula alfa (núcleo de helio doblemente ionizado, $q = +2e$) se mueve hacia el norte con una velocidad de $3{,}8 \\cdot 10^5\\,\\text{m/s}$ en una región donde el campo magnético es $1{,}0\\,\\text{T}$ apuntando horizontalmente hacia el este. ¿Cuál es la magnitud y la dirección de la fuerza magnética sobre esta partícula alfa?",
+    "solution_md": "- **Datos (SI):**\n  - $q = +2e = 2(1{,}602 \\cdot 10^{-19}) = 3{,}204 \\cdot 10^{-19}\\,\\text{C}$\n  - $\\vec{v} = 3{,}8 \\cdot 10^5\\,\\hat{\\jmath}\\,\\text{m/s}$ (norte), $\\vec{B} = 1{,}0\\,\\hat{\\imath}\\,\\text{T}$ (este), $\\theta = 90^\\circ$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Fuerza de Lorentz magnética: $\\vec{F}_m = q(\\vec{v} \\times \\vec{B})$, módulo $F_m = |q| v B \\sin\\theta$\n- **Desarrollo paso a paso:**\n  1. **Magnitud:** $F_m = (3{,}204 \\cdot 10^{-19})(3{,}8 \\cdot 10^5)(1{,}0)\\sin 90^\\circ \\approx 1{,}22 \\cdot 10^{-13}\\,\\text{N}$.\n  2. **Dirección y sentido (regla de la mano derecha):** $\\vec{v}$ (norte, $+\\hat{\\jmath}$) $\\times$ $\\vec{B}$ (este, $+\\hat{\\imath}$) $= -\\hat{k}$, es decir, **verticalmente hacia abajo**. Como $q > 0$, la fuerza mantiene ese sentido.\n- **Resultado final:**\n$$\\boxed{F_m \\approx 1{,}22 \\cdot 10^{-13}\\,\\text{N}, \\quad \\text{dirección vertical hacia abajo}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT05-02",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "title": "Espectrómetro de masas y selector de velocidades",
+    "source": "`Guía 5 - Problema 7`",
+    "statement_md": "Considere el espectrómetro de masas que se muestra esquemáticamente en la figura. El campo eléctrico entre las placas del selector de velocidades es de $950\\,\\text{V/m}$ y el campo magnético tanto en el selector de velocidades como en la cámara de desviación tiene una magnitud de $0{,}93\\,\\text{T}$. Calcule el radio de la trayectoria en el sistema para un ion simplemente cargado con masa $m = 2{,}18 \\cdot 10^{-26}\\,\\text{kg}$.\n\n\n<img class=\"item-img\" src=\"/img/ut05_p02_espectrometro.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $E = 950\\,\\text{V/m}$, $B = B_0 = 0{,}93\\,\\text{T}$\n  - $q = e = 1{,}602 \\cdot 10^{-19}\\,\\text{C}$, $m = 2{,}18 \\cdot 10^{-26}\\,\\text{kg}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Selector de velocidades ($F_e = F_m$): $v = \\dfrac{E}{B}$\n  - Radio en cámara magnética ($F_m = F_c$): $r = \\dfrac{m v}{|q| B_0}$\n- **Desarrollo paso a paso:**\n  1. Rapidez seleccionada: $v = \\dfrac{950}{0{,}93} \\approx 1021{,}5\\,\\text{m/s}$.\n  2. Radio de la trayectoria semicircular:\n     $$r = \\frac{m E}{q B^2} = \\frac{(2{,}18 \\cdot 10^{-26})(950)}{(1{,}602 \\cdot 10^{-19})(0{,}93)^2} \\approx 1{,}49 \\cdot 10^{-4}\\,\\text{m} = 0{,}149\\,\\text{mm}$$\n- **Resultado final:**\n$$\\boxed{r \\approx 1{,}49 \\cdot 10^{-4}\\,\\text{m} = 0{,}149\\,\\text{mm}}$$",
+    "images": [
+      "ut05_p02_espectrometro.png"
+    ]
+  },
+  {
+    "id": "P-UT05-03",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "title": "Momento (torque) magnético sobre una espira rectangular",
+    "source": "`Guía 5 - Problema 11`",
+    "statement_md": "Una espira rectangular que consta de $100$ vueltas tiene dimensiones de $0{,}4\\,\\text{m} \\times 0{,}3\\,\\text{m}$. La espira está articulada a lo largo del eje $y$ y el plano de la bobina forma un ángulo de $30^\\circ$ con el eje $x$. ¿Cuál es la magnitud del momento ejercido sobre la espira por un campo magnético de $0{,}8\\,\\text{T}$ dirigido a lo largo del eje $x$ cuando la corriente en las espiras es de $1{,}2\\,\\text{A}$ en la dirección mostrada?\n\n\n<img class=\"item-img\" src=\"/img/ut05_p03_espira_torque.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $N = 100$, $A = (0{,}4)(0{,}3) = 0{,}12\\,\\text{m}^2$, $I = 1{,}2\\,\\text{A}$, $B = 0{,}8\\,\\text{T}$\n  - El plano de la espira forma $30^\\circ$ con $\\vec{B}$ (eje $x$), luego la normal $\\vec{A}$ forma $\\theta = 90^\\circ - 30^\\circ = 60^\\circ$ con $\\vec{B}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Momento dipolar magnético: $\\mu = N I A$; Torque: $\\tau = \\mu B \\sin\\theta = N I A B \\sin\\theta$\n- **Desarrollo paso a paso:**\n  1. Calculamos la magnitud del torque usando $\\theta = 60^\\circ$ (ángulo entre $\\vec{\\mu}$ y $\\vec{B}$):\n     $$\\tau = (100)(1{,}2)(0{,}12)(0{,}8)\\sin 60^\\circ = 11{,}52 \\cdot \\frac{\\sqrt{3}}{2} \\approx 9{,}98\\,\\text{N}\\cdot\\text{m}$$\n- **Resultado final:**\n$$\\boxed{\\tau \\approx 9{,}98\\,\\text{N}\\cdot\\text{m}}$$",
+    "images": [
+      "ut05_p03_espira_torque.png"
+    ]
+  },
+  {
+    "id": "P-UT06-01",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Campo magnético resultante de dos conductores rectos paralelos",
+    "source": "`Guía 6 - Problema 4`",
+    "statement_md": "Dos conductores largos paralelos llevan corrientes $I_1 = 3\\,\\text{A}$ e $I_2 = 3\\,\\text{A}$, ambas dirigidas hacia el interior de la hoja, como se muestra en la figura. Los conductores están separados por una distancia de $13\\,\\text{cm}$. Determine la magnitud y la dirección del campo magnético resultante en el punto $P$, localizado a $5\\,\\text{cm}$ de $I_1$ y a $12\\,\\text{cm}$ de $I_2$.\n\n\n<img class=\"item-img\" src=\"/img/ut06_p01_conductores_1.png\" alt=\"\" loading=\"lazy\" />\n\n\n<img class=\"item-img\" src=\"/img/ut06_p01_conductores_2.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (de la figura 30.44)\n  - $I_1 = I_2 = 3\\,\\text{A}$ entrantes ($\\otimes$); $d_{12} = 0{,}13\\,\\text{m}$, $r_1 = 0{,}05\\,\\text{m}$, $r_2 = 0{,}12\\,\\text{m}$\n  - $\\mu_0 = 4\\pi \\cdot 10^{-7}\\,\\text{T}\\cdot\\text{m/A}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Campo de conductor recto infinito: $B = \\dfrac{\\mu_0 I}{2\\pi r}$\n  - Superposición vectorial: $\\vec{B}_P = \\vec{B}_1 + \\vec{B}_2$\n- **Desarrollo paso a paso:**\n  1. Notamos que $5^2 + 12^2 = 13^2$, por lo que el triángulo formado por $I_1$, $I_2$ y $P$ es rectángulo en $P$, y por ende $\\vec{B}_1 \\perp \\vec{B}_2$.\n  2. Módulos individuales:\n     $$B_1 = \\frac{(4\\pi \\cdot 10^{-7})(3)}{2\\pi(0{,}05)} = 1{,}20 \\cdot 10^{-5}\\,\\text{T} = 12{,}0\\,\\mu\\text{T}$$\n     $$B_2 = \\frac{(4\\pi \\cdot 10^{-7})(3)}{2\\pi(0{,}12)} = 5{,}00 \\cdot 10^{-6}\\,\\text{T} = 5{,}00\\,\\mu\\text{T}$$\n  3. Magnitud resultante:\n     $$B_P = \\sqrt{B_1^2 + B_2^2} = \\sqrt{12{,}0^2 + 5{,}00^2}\\,\\mu\\text{T} = 13{,}0\\,\\mu\\text{T} = 1{,}30 \\cdot 10^{-5}\\,\\text{T}$$\n  4. Dirección (regla de la mano derecha, circulación horaria alrededor de cada hilo): si $I_1$ está arriba e $I_2$ abajo, $\\vec{B}_1$ apunta hacia $I_2$ (ángulo $\\theta_2 = \\arcsin(5/13) \\approx 22{,}6^\\circ$ a la izquierda de la vertical descendente) y $\\vec{B}_2$ apunta perpendicularmente hacia abajo-derecha ($\\theta_2$ debajo de la horizontal). Las componentes horizontales se cancelan ($-12\\cdot\\frac{5}{13} + 5\\cdot\\frac{12}{13} = 0$) y $\\vec{B}_P$ apunta **verticalmente hacia abajo** (paralelo al segmento $I_1 \\to I_2$).\n- **Resultado final:**\n$$\\boxed{B_P = 1{,}30 \\cdot 10^{-5}\\,\\text{T} = 13{,}0\\,\\mu\\text{T}, \\quad \\text{verticalmente hacia abajo (sentido } I_1 \\to I_2\\text{)}}$$",
+    "images": [
+      "ut06_p01_conductores_1.png",
+      "ut06_p01_conductores_2.png"
+    ]
+  },
+  {
+    "id": "P-UT06-02",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Fuerza por unidad de longitud entre conductores paralelos",
+    "source": "`Guía 6 - Problema 10`",
+    "statement_md": "Dos conductores largos paralelos, separados por una distancia $a = 10\\,\\text{cm}$, llevan corrientes en la misma dirección. Si $I_1 = 5\\,\\text{A}$ e $I_2 = 8\\,\\text{A}$, ¿cuál es la fuerza por unidad de longitud sobre cada alambre debida al otro? Calcule además la magnitud y dirección del campo magnético en el punto $P$ localizado a $2\\,\\text{cm}$ a la izquierda del conductor con corriente $I_2$.\n\n\n<img class=\"item-img\" src=\"/img/ut06_p02_fuerza_conductores_1.png\" alt=\"\" loading=\"lazy\" />\n\n\n<img class=\"item-img\" src=\"/img/ut06_p02_fuerza_conductores_2.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (de la figura 30.41)\n  - $a = 0{,}10\\,\\text{m}$, $I_1 = 5\\,\\text{A}$ (izquierda, hacia abajo), $I_2 = 8\\,\\text{A}$ (derecha, hacia abajo)\n  - Punto $P$: a $r_2 = 0{,}02\\,\\text{m}$ a la izquierda de $I_2$, por lo tanto a $r_1 = 0{,}08\\,\\text{m}$ a la derecha de $I_1$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Fuerza por unidad de longitud: $\\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi a}$ (atractiva si igual sentido)\n  - Campo de hilo recto: $B = \\dfrac{\\mu_0 I}{2\\pi r}$\n- **Desarrollo paso a paso:**\n  1. **Fuerza por unidad de longitud:**\n     $$\\frac{F}{L} = \\frac{(4\\pi \\cdot 10^{-7})(5)(8)}{2\\pi(0{,}10)} = 8{,}00 \\cdot 10^{-5}\\,\\text{N/m} \\quad (\\text{atractiva})$$\n  2. **Campo magnético en $P$:**\n     - Con $I_1$ hacia abajo, a su derecha ($P$) el campo $\\vec{B}_1$ es **saliente** ($\\odot$): $B_1 = \\dfrac{\\mu_0 (5)}{2\\pi(0{,}08)} = 1{,}25 \\cdot 10^{-5}\\,\\text{T}$.\n     - Con $I_2$ hacia abajo, a su izquierda ($P$) el campo $\\vec{B}_2$ es **entrante** ($\\otimes$): $B_2 = \\dfrac{\\mu_0 (8)}{2\\pi(0{,}02)} = 8{,}00 \\cdot 10^{-5}\\,\\text{T}$.\n     - Como tienen sentidos opuestos y $B_2 > B_1$:\n       $$B_P = B_2 - B_1 = 6{,}75 \\cdot 10^{-5}\\,\\text{T} = 67{,}5\\,\\mu\\text{T} \\quad (\\text{entrante a la página, } \\otimes)$$\n- **Resultado final:**\n$$\\boxed{\\frac{F}{L} = 8{,}00 \\cdot 10^{-5}\\,\\text{N/m (atractiva)}, \\quad B_P = 6{,}75 \\cdot 10^{-5}\\,\\text{T} = 67{,}5\\,\\mu\\text{T (entrante, } \\otimes\\text{)}}$$",
+    "images": [
+      "ut06_p02_fuerza_conductores_1.png",
+      "ut06_p02_fuerza_conductores_2.png"
+    ]
+  },
+  {
+    "id": "P-UT06-03",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Campo magnético en el centro de arcos circulares concéntricos (Biot-Savart)",
+    "source": "`Guía 6 - Problema 9`",
+    "statement_md": "Utilice la ley de Biot-Savart para calcular la magnitud y la dirección del campo magnético en el punto $P$ localizado en el centro de círculos concéntricos de radios $a = 5\\,\\text{cm}$ y $b = 8\\,\\text{cm}$, cuando una corriente $I = 2\\,\\text{A}$ se mantiene en el circuito de la espira.\n\n\n<img class=\"item-img\" src=\"/img/ut06_p03_arcos_concentricos.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):** (de la figura 30.40)\n  - $a = 0{,}05\\,\\text{m}$ (arco interior, sentido antihorario), $b = 0{,}08\\,\\text{m}$ (arco exterior, sentido horario)\n  - Ángulo de cada arco: $\\theta = \\pi\\,\\text{rad}$ (semicircunferencias); $I = 2\\,\\text{A}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Biot-Savart para arco de ángulo $\\theta$ y radio $R$: $B = \\dfrac{\\mu_0 I \\theta}{4\\pi R}$\n- **Desarrollo paso a paso:**\n  1. Los dos tramos rectos horizontales están alineados con $P$ ($d\\vec{l} \\times \\hat{r} = 0$), por lo que no aportan al campo en $P$.\n  2. Arco interior ($a$, corriente antihoraria $\\implies \\vec{B}_a$ saliente $\\odot$):\n     $$B_a = \\frac{\\mu_0 I \\pi}{4\\pi a} = \\frac{\\mu_0 I}{4a}$$\n  3. Arco exterior ($b$, corriente horaria $\\implies \\vec{B}_b$ entrante $\\otimes$):\n     $$B_b = \\frac{\\mu_0 I \\pi}{4\\pi b} = \\frac{\\mu_0 I}{4b}$$\n  4. Como $a < b$, domina $B_a$:\n     $$B_P = B_a - B_b = \\frac{\\mu_0 I}{4}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = \\frac{(4\\pi \\cdot 10^{-7})(2)}{4}\\left(\\frac{1}{0{,}05} - \\frac{1}{0{,}08}\\right) \\approx 4{,}71 \\cdot 10^{-6}\\,\\text{T} \\quad (\\odot)$$\n- **Resultado final:**\n$$\\boxed{B_P \\approx 4{,}71 \\cdot 10^{-6}\\,\\text{T} = 4{,}71\\,\\mu\\text{T}, \\quad \\text{saliendo de la página (}\\odot\\text{)}}$$",
+    "images": [
+      "ut06_p03_arcos_concentricos.png"
+    ]
+  },
+  {
+    "id": "P-UT07-01",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "title": "fem inducida por campo magnético dependiente del tiempo $B(t)$",
+    "source": "`Guía 7 - Problema 4`",
+    "statement_md": "Una bobina circular de $30$ vueltas de radio $4\\,\\text{cm}$ y resistencia $1\\,\\Omega$ se coloca en un campo magnético dirigido perpendicularmente al plano de la bobina. La magnitud del campo magnético varía en el tiempo de acuerdo con la expresión $B(t) = 0{,}01t + 0{,}04t^2$, donde $t$ está en $\\text{s}$ y $B$ en $\\text{T}$. Calcule la fem inducida en la bobina para $t = 5\\,\\text{s}$. Si $B(t)$ es entrante, ¿en qué sentido circula la corriente en la espira?\n\n\n<img class=\"item-img\" src=\"/img/ut07_p01_bobina_bt.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $N = 30$, $r = 0{,}04\\,\\text{m} \\implies A = \\pi r^2$, $R = 1\\,\\Omega$, $t = 5\\,\\text{s}$\n  - $B(t) = 0{,}01t + 0{,}04t^2$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Ley de Faraday: $|\\mathcal{E}| = N \\left|\\dfrac{d\\Phi_B}{dt}\\right| = N A \\left|\\dfrac{dB}{dt}\\right|$\n- **Desarrollo paso a paso:**\n  1. Tasa de variación del campo: $\\dfrac{dB}{dt} = 0{,}01 + 0{,}08t$. En $t = 5\\,\\text{s}$: $\\left.\\dfrac{dB}{dt}\\right|_{t=5} = 0{,}01 + 0{,}40 = 0{,}41\\,\\text{T/s}$.\n  2. Magnitud de la fem inducida:\n     $$|\\mathcal{E}| = 30 \\cdot \\pi (0{,}04)^2 \\cdot (0{,}41) \\approx 0{,}0618\\,\\text{V} = 61{,}8\\,\\text{mV}$$\n  3. **Sentido (Ley de Lenz):** Si $\\vec{B}(t)$ es entrante ($\\otimes$) y está **aumentando**, el flujo entrante crece; la corriente inducida genera un campo $\\vec{B}_{\\text{ind}}$ **saliente** ($\\odot$) para oponerse, lo que corresponde a un sentido **antihorario**.\n- **Resultado final:**\n$$\\boxed{|\\mathcal{E}| \\approx 0{,}0618\\,\\text{V} = 61{,}8\\,\\text{mV}, \\quad \\text{corriente en sentido antihorario}}$$",
+    "images": [
+      "ut07_p01_bobina_bt.png"
+    ]
+  },
+  {
+    "id": "P-UT07-02",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "title": "fem promedio por variación lineal de flujo magnético",
+    "source": "`Guía 7 - Problema 1`",
+    "statement_md": "Una bobina rectangular de $50$ vueltas de dimensiones $5\\,\\text{cm} \\times 10\\,\\text{cm}$ se deja caer desde una posición donde $B = 0$ hasta una nueva posición donde $B = 0{,}5\\,\\text{T}$ dirigido perpendicularmente al plano de la bobina. Calcule la fem promedio resultante si el desplazamiento ocurre en $0{,}25\\,\\text{s}$.",
+    "solution_md": "- **Datos (SI):**\n  - $N = 50$, $A = (0{,}05\\,\\text{m})(0{,}10\\,\\text{m}) = 5{,}0 \\cdot 10^{-3}\\,\\text{m}^2$\n  - $\\Delta B = 0{,}5\\,\\text{T} - 0 = 0{,}5\\,\\text{T}$, $\\Delta t = 0{,}25\\,\\text{s}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - fem promedio: $|\\mathcal{E}_{\\text{prom}}| = N \\dfrac{|\\Delta\\Phi_B|}{\\Delta t} = N A \\dfrac{|\\Delta B|}{\\Delta t}$\n- **Desarrollo paso a paso:**\n  1. Sustituyendo en la Ley de Faraday para valores medios:\n     $$|\\mathcal{E}_{\\text{prom}}| = 50 \\cdot (5{,}0 \\cdot 10^{-3}) \\cdot \\frac{0{,}5}{0{,}25} = 0{,}500\\,\\text{V}$$\n- **Resultado final:**\n$$\\boxed{|\\mathcal{E}_{\\text{prom}}| = 0{,}500\\,\\text{V}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT07-03",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "title": "fem de movimiento en barra conductora sobre rieles",
+    "source": "`Guía 7 - Problema 8`",
+    "statement_md": "Considere el arreglo de la figura. Suponga que $R = 6\\,\\Omega$, $l = 1{,}2\\,\\text{m}$ y que un campo magnético uniforme de $2{,}5\\,\\text{T}$ está dirigido hacia dentro de la página. ¿Con qué velocidad debería moverse la barra para producir una corriente de $0{,}5\\,\\text{A}$ en la resistencia? ¿Cuál es el sentido de circulación de la corriente?\n\n\n<img class=\"item-img\" src=\"/img/ut07_p03_barra_movil.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - $R = 6\\,\\Omega$, $l = 1{,}2\\,\\text{m}$, $B = 2{,}5\\,\\text{T}$ ($\\otimes$), $I = 0{,}5\\,\\text{A}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - fem de movimiento: $|\\mathcal{E}| = B l v$; Ley de Ohm: $|\\mathcal{E}| = I R$\n- **Desarrollo paso a paso:**\n  1. Despejando la rapidez $v$:\n     $$B l v = I R \\implies v = \\frac{I R}{B l} = \\frac{(0{,}5)(6)}{(2{,}5)(1{,}2)} = \\frac{3{,}0}{3{,}0} = 1{,}00\\,\\text{m/s}$$\n  2. **Sentido de la corriente (Ley de Lenz):** Según la figura, $\\vec{F}_{\\text{aplicada}}$ desplaza la barra hacia la **derecha**, aumentando el área encerrada y el flujo entrante ($\\otimes$). Para oponerse, $\\vec{B}_{\\text{ind}}$ es saliente ($\\odot$), por lo que la corriente circula en sentido **antihorario** (hacia arriba por la barra y hacia abajo por $R$).\n- **Resultado final:**\n$$\\boxed{v = 1{,}00\\,\\text{m/s}, \\quad \\text{corriente en sentido antihorario}}$$",
+    "images": [
+      "ut07_p03_barra_movil.png"
+    ]
+  },
+  {
+    "id": "P-UT08-01",
+    "ut": 8,
+    "bloque": "2. Magnetismo",
+    "title": "Toroide con núcleo magnético: $H$, $\\mu$, $M$ y $B$",
+    "source": "`Guía 8 - Problema 1`",
+    "statement_md": "Sobre una muestra toroidal de un material cuya susceptibilidad magnética es $\\chi_m = 4 \\cdot 10^{-2}$, se han devanado $4000$ espiras por las que circula una corriente de $3\\,\\text{A}$. El toroide tiene $15\\,\\text{cm}$ de longitud media. Calcular: a) densidad lineal de vueltas / corriente solenoidal, b) campo $H$ producido por la corriente, c) permeabilidad magnética $\\mu$ del material, d) magnetización $M$, e) campo $B$ resultante.",
+    "solution_md": "- **Datos (SI):**\n  - $\\chi_m = 4 \\cdot 10^{-2}$, $N = 4000$, $I = 3\\,\\text{A}$, $L = 0{,}15\\,\\text{m}$, $\\mu_0 = 4\\pi \\cdot 10^{-7}\\,\\text{T}\\cdot\\text{m/A}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $n = \\dfrac{N}{L}$, $H = n I$, $\\mu = \\mu_0(1 + \\chi_m)$, $M = \\chi_m H$, $B = \\mu H = \\mu_0(H + M)$\n- **Desarrollo paso a paso:**\n  - **a)** Densidad de vueltas: $n = \\dfrac{4000}{0{,}15} \\approx 2{,}67 \\cdot 10^4\\,\\text{vueltas/m}$; corriente solenoidal (superficial libre): $K_f = n I = 8{,}00 \\cdot 10^4\\,\\text{A/m}$.\n  - **b)** $H = n I = \\dfrac{4000 \\cdot 3}{0{,}15} = 8{,}00 \\cdot 10^4\\,\\text{A/m}$.\n  - **c)** $\\mu = \\mu_0(1 + \\chi_m) = (4\\pi \\cdot 10^{-7})(1 + 0{,}04) \\approx 1{,}307 \\cdot 10^{-6}\\,\\text{T}\\cdot\\text{m/A}$.\n  - **d)** $M = \\chi_m H = (0{,}04)(8{,}00 \\cdot 10^4) = 3{,}20 \\cdot 10^3\\,\\text{A/m}$.\n  - **e)** $B = \\mu H = (1{,}307 \\cdot 10^{-6})(8{,}00 \\cdot 10^4) \\approx 0{,}1046\\,\\text{T}$.\n- **Resultado final:**\n$$\\boxed{\\begin{aligned}\n&\\text{a) } n \\approx 2{,}67 \\cdot 10^4\\,\\text{m}^{-1},\\; K_f = 8{,}00 \\cdot 10^4\\,\\text{A/m} \\qquad \\text{b) } H = 8{,}00 \\cdot 10^4\\,\\text{A/m} \\\\\n&\\text{c) } \\mu \\approx 1{,}31 \\cdot 10^{-6}\\,\\text{T}\\cdot\\text{m/A} \\qquad \\text{d) } M = 3{,}20 \\cdot 10^3\\,\\text{A/m} \\qquad \\text{e) } B \\approx 0{,}105\\,\\text{T}\n\\end{aligned}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT08-02",
+    "ut": 8,
+    "bloque": "2. Magnetismo",
+    "title": "Anillo de Rowland de hierro: $B$, $H$, $M$, $\\mu$ y $\\chi_m$",
+    "source": "`Guía 8 - Problema 2`",
+    "statement_md": "Un anillo de Rowland hecho de hierro, cuya longitud de la circunferencia media es de $30\\,\\text{cm}$ y cuya sección es de $1\\,\\text{cm}^2$, está enrollado uniformemente con $300$ espiras de hilo conductor. Cuando la corriente en el enrollamiento es de $32\\,\\text{mA}$, el flujo en el anillo es de $2 \\cdot 10^{-6}\\,\\text{Wb}$. Calcúlese: a) $B$ en el anillo, b) el vector $H$, c) la magnetización $M$, d) la permeabilidad $\\mu$ del hierro, e) la susceptibilidad $\\chi_m$.",
+    "solution_md": "- **Datos (SI):**\n  - $L = 0{,}30\\,\\text{m}$, $A = 1\\,\\text{cm}^2 = 10^{-4}\\,\\text{m}^2$, $N = 300$, $I = 32\\,\\text{mA} = 3{,}2 \\cdot 10^{-2}\\,\\text{A}$, $\\Phi_B = 2 \\cdot 10^{-6}\\,\\text{Wb}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $B = \\dfrac{\\Phi_B}{A}$, $H = \\dfrac{N I}{L}$, $M = \\dfrac{B}{\\mu_0} - H$, $\\mu = \\dfrac{B}{H}$, $\\chi_m = \\dfrac{M}{H}$\n- **Desarrollo paso a paso:**\n  - **a)** $B = \\dfrac{2 \\cdot 10^{-6}}{10^{-4}} = 2{,}00 \\cdot 10^{-2}\\,\\text{T}$.\n  - **b)** $H = \\dfrac{300 \\cdot (3{,}2 \\cdot 10^{-2})}{0{,}30} = 32{,}0\\,\\text{A/m}$.\n  - **c)** $M = \\dfrac{0{,}020}{4\\pi \\cdot 10^{-7}} - 32{,}0 \\approx 1{,}592 \\cdot 10^4 - 32{,}0 \\approx 1{,}588 \\cdot 10^4\\,\\text{A/m}$.\n  - **d)** $\\mu = \\dfrac{0{,}020}{32{,}0} = 6{,}25 \\cdot 10^{-4}\\,\\text{T}\\cdot\\text{m/A}$.\n  - **e)** $\\chi_m = \\dfrac{M}{H} = \\dfrac{1{,}588 \\cdot 10^4}{32{,}0} \\approx 496{,}4$.\n- **Resultado final:**\n$$\\boxed{\\text{a) } B = 0{,}0200\\,\\text{T},\\; \\text{b) } H = 32{,}0\\,\\text{A/m},\\; \\text{c) } M \\approx 1{,}59 \\cdot 10^4\\,\\text{A/m},\\; \\text{d) } \\mu = 6{,}25 \\cdot 10^{-4}\\,\\text{T}\\cdot\\text{m/A},\\; \\text{e) } \\chi_m \\approx 496}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT10-01",
+    "ut": 10,
+    "bloque": "2. Magnetismo",
+    "title": "Onda electromagnética plana: $E_m$, $B_m$, $k$ y $\\omega$",
+    "source": "`Guía 10 - Problema 3`",
+    "statement_md": "Una onda electromagnética plana propagándose en el vacío tiene una frecuencia de $6{,}4 \\cdot 10^{14}\\,\\text{Hz}$ y una amplitud de campo eléctrico de $320\\,\\text{N/C}$. Escriba las ecuaciones que describen los campos eléctricos y magnéticos en la forma $E(x,t) = E_m \\cos(kx - \\omega t)$ y $B(x,t) = B_m \\cos(kx - \\omega t)$, indicando los valores numéricos de $E_m$, $B_m$, $k$ y $\\omega$.",
+    "solution_md": "- **Datos (SI):**\n  - $f = 6{,}4 \\cdot 10^{14}\\,\\text{Hz}$, $E_m = 320\\,\\text{N/C}$, $c = 3{,}0 \\cdot 10^8\\,\\text{m/s}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $B_m = \\dfrac{E_m}{c}$, $\\omega = 2\\pi f$, $k = \\dfrac{\\omega}{c}$\n- **Desarrollo paso a paso:**\n  1. Amplitud magnética: $B_m = \\dfrac{320}{3{,}0 \\cdot 10^8} \\approx 1{,}07 \\cdot 10^{-6}\\,\\text{T}$.\n  2. Frecuencia angular: $\\omega = 2\\pi(6{,}4 \\cdot 10^{14}) \\approx 4{,}02 \\cdot 10^{15}\\,\\text{rad/s}$.\n  3. Número de onda: $k = \\dfrac{4{,}021 \\cdot 10^{15}}{3{,}0 \\cdot 10^8} \\approx 1{,}34 \\cdot 10^7\\,\\text{rad/m}$.\n- **Resultado final:**\n$$\\boxed{\\begin{aligned}\n&E(x,t) = 320\\,\\cos\\left(1{,}34 \\cdot 10^7 x - 4{,}02 \\cdot 10^{15} t\\right)\\,\\text{N/C} \\\\\n&B(x,t) = 1{,}07 \\cdot 10^{-6}\\,\\cos\\left(1{,}34 \\cdot 10^7 x - 4{,}02 \\cdot 10^{15} t\\right)\\,\\text{T}\n\\end{aligned}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT10-02",
+    "ut": 10,
+    "bloque": "2. Magnetismo",
+    "title": "Intensidad solar, potencia y presión de radiación",
+    "source": "`Guía 10 - Problema 6`",
+    "statement_md": "El Sol entrega aproximadamente $1000\\,\\text{W/m}^2$ de flujo electromagnético a la superficie terrestre. a) Calcúlese la potencia total que incide sobre una azotea cuyas dimensiones son $8\\,\\text{m} \\times 20\\,\\text{m}$. b) Determínese la presión de radiación y la fuerza de la radiación sobre la azotea suponiendo absorción perfecta. c) ¿Cuánta energía solar llega en una hora?",
+    "solution_md": "- **Datos (SI):**\n  - $I = 1000\\,\\text{W/m}^2$, $A = (8\\,\\text{m})(20\\,\\text{m}) = 160\\,\\text{m}^2$, $t = 1\\,\\text{h} = 3600\\,\\text{s}$, $c = 3{,}0 \\cdot 10^8\\,\\text{m/s}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - $P = I A$, $P_{\\text{rad}} = \\dfrac{I}{c}$ (absorción perfecta), $F_{\\text{rad}} = P_{\\text{rad}} A = \\dfrac{P}{c}$, $E = P t$\n- **Desarrollo paso a paso:**\n  - **a)** $P = (1000)(160) = 1{,}60 \\cdot 10^5\\,\\text{W} = 160\\,\\text{kW}$.\n  - **b)** $P_{\\text{rad}} = \\dfrac{1000}{3{,}0 \\cdot 10^8} \\approx 3{,}33 \\cdot 10^{-6}\\,\\text{Pa}$; $F_{\\text{rad}} = P_{\\text{rad}} A = (3{,}333 \\cdot 10^{-6})(160) \\approx 5{,}33 \\cdot 10^{-4}\\,\\text{N}$.\n  - **c)** $E = P t = (1{,}60 \\cdot 10^5\\,\\text{W})(3600\\,\\text{s}) = 5{,}76 \\cdot 10^8\\,\\text{J} = 576\\,\\text{MJ}$.\n- **Resultado final:**\n$$\\boxed{\\text{a) } P = 1{,}60 \\cdot 10^5\\,\\text{W},\\quad \\text{b) } P_{\\text{rad}} \\approx 3{,}33 \\cdot 10^{-6}\\,\\text{Pa},\\; F_{\\text{rad}} \\approx 5{,}33 \\cdot 10^{-4}\\,\\text{N},\\quad \\text{c) } E = 5{,}76 \\cdot 10^8\\,\\text{J}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT11-01",
+    "ut": 11,
+    "bloque": "3. Óptica",
+    "title": "Doble rendija de Young: longitud de onda y separación entre franjas",
+    "source": "`Guía 11 - Problema 1`",
+    "statement_md": "Una pantalla se encuentra a $1{,}2\\,\\text{m}$ de una fuente de luz compuesta por dos rendijas. La separación entre las rendijas es de $0{,}03\\,\\text{mm}$. La posición de las franjas brillantes de orden dos ($m = 2$) medida desde la línea central es $4{,}5\\,\\text{cm}$. a) Determine la longitud de onda de la luz. b) Calcule la separación entre franjas brillantes consecutivas.",
+    "solution_md": "- **Datos (SI):**\n  - Distancia a la pantalla: $L = 1{,}2\\,\\text{m}$\n  - Separación entre rendijas: $d = 0{,}03\\,\\text{mm} = 3{,}0 \\times 10^{-5}\\,\\text{m}$\n  - Orden del máximo brillante: $m = 2$\n  - Posición de la franja brillante de orden $2$: $y_2 = 4{,}5\\,\\text{cm} = 4{,}5 \\times 10^{-2}\\,\\text{m}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Posición de franjas brillantes (aproximación de ángulos pequeños, $L \\gg d$): $y_m = \\dfrac{m\\,\\lambda\\,L}{d}$\n  - Separación entre franjas brillantes contiguas: $\\Delta y = y_{m+1} - y_m = \\dfrac{\\lambda\\,L}{d}$\n- **Desarrollo paso a paso:**\n  1. **Parte a):** Despejamos la longitud de onda $\\lambda$ de la condición de máximo constructivo para $m = 2$:\n     $$\\lambda = \\frac{y_2\\,d}{m\\,L} = \\frac{(4{,}5 \\times 10^{-2}\\,\\text{m})(3{,}0 \\times 10^{-5}\\,\\text{m})}{2 \\cdot 1{,}2\\,\\text{m}} = \\frac{1{,}35 \\times 10^{-6}\\,\\text{m}^2}{2{,}4\\,\\text{m}} = 5{,}625 \\times 10^{-7}\\,\\text{m} = 562{,}5\\,\\text{nm}$$\n  2. **Parte b):** Como las franjas brillantes están igualmente espaciadas (en régimen de ángulos pequeños), la separación entre dos consecutivas es $\\Delta y = \\dfrac{y_2}{2} = \\dfrac{\\lambda\\,L}{d}$:\n     $$\\Delta y = \\frac{(5{,}625 \\times 10^{-7}\\,\\text{m})(1{,}2\\,\\text{m})}{3{,}0 \\times 10^{-5}\\,\\text{m}} = 2{,}25 \\times 10^{-2}\\,\\text{m} = 2{,}25\\,\\text{cm}$$\n- **Resultado final:**\n  $$\\boxed{\\text{a) }\\lambda = 5{,}625 \\times 10^{-7}\\,\\text{m} = 562{,}5\\,\\text{nm} \\qquad \\text{b) }\\Delta y = 2{,}25 \\times 10^{-2}\\,\\text{m} = 2{,}25\\,\\text{cm}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT11-02",
+    "ut": 11,
+    "bloque": "3. Óptica",
+    "title": "Doble rendija con dos longitudes de onda ($\\lambda_1$ y $\\lambda_2$)",
+    "source": "`Guía 11 - Problema 2`",
+    "statement_md": "Una fuente de luz emite en la región visible con dos longitudes de onda $\\lambda_1 = 430\\,\\text{nm}$ y $\\lambda_2 = 510\\,\\text{nm}$. La fuente se utiliza en un experimento de interferencia con doble rendija, donde la distancia a la pantalla es $1{,}5\\,\\text{m}$ y la separación entre rendijas es $0{,}025\\,\\text{mm}$. Encuéntrese la separación entre las franjas brillantes de orden tres ($m = 3$) que corresponden a cada una de estas longitudes de onda.",
+    "solution_md": "- **Datos (SI):**\n  - Longitud de onda 1: $\\lambda_1 = 430\\,\\text{nm} = 4{,}30 \\times 10^{-7}\\,\\text{m}$\n  - Longitud de onda 2: $\\lambda_2 = 510\\,\\text{nm} = 5{,}10 \\times 10^{-7}\\,\\text{m}$\n  - Distancia a la pantalla: $L = 1{,}5\\,\\text{m}$\n  - Separación entre rendijas: $d = 0{,}025\\,\\text{mm} = 2{,}5 \\times 10^{-5}\\,\\text{m}$\n  - Orden considerado: $m = 3$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Posición del máximo brillante de orden $m$: $y_m = \\dfrac{m\\,\\lambda\\,L}{d}$\n  - Separación entre las franjas de orden $m$: $\\Delta y_m = y_{m,2} - y_{m,1} = \\dfrac{m\\,(\\lambda_2 - \\lambda_1)\\,L}{d}$\n- **Desarrollo paso a paso:**\n  1. Calculamos la posición de la franja brillante de orden $m = 3$ para cada longitud de onda:\n     $$y_{3,1} = \\frac{3 \\cdot (4{,}30 \\times 10^{-7}\\,\\text{m}) \\cdot (1{,}5\\,\\text{m})}{2{,}5 \\times 10^{-5}\\,\\text{m}} = 7{,}74 \\times 10^{-2}\\,\\text{m} = 7{,}74\\,\\text{cm}$$\n     $$y_{3,2} = \\frac{3 \\cdot (5{,}10 \\times 10^{-7}\\,\\text{m}) \\cdot (1{,}5\\,\\text{m})}{2{,}5 \\times 10^{-5}\\,\\text{m}} = 9{,}18 \\times 10^{-2}\\,\\text{m} = 9{,}18\\,\\text{cm}$$\n  2. Restamos ambas posiciones para hallar la separación sobre la pantalla:\n     $$\\Delta y_3 = y_{3,2} - y_{3,1} = 9{,}18 \\times 10^{-2}\\,\\text{m} - 7{,}74 \\times 10^{-2}\\,\\text{m} = 1{,}44 \\times 10^{-2}\\,\\text{m} = 1{,}44\\,\\text{cm}$$\n- **Resultado final:**\n  $$\\boxed{\\Delta y_3 = 1{,}44 \\times 10^{-2}\\,\\text{m} = 1{,}44\\,\\text{cm}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT12-01",
+    "ut": 12,
+    "bloque": "3. Óptica",
+    "title": "Difracción por rendija simple: posición de mínimos",
+    "source": "`Guía 12 - Problema 2`",
+    "statement_md": "Una sola ranura de ancho $s = 0{,}1\\,\\text{mm}$ se ilumina con una luz de rayos paralelos de longitud de onda $600\\,\\text{nm}$. En una pantalla que se encuentra a $40\\,\\text{cm}$ se observan las franjas de difracción. ¿A qué distancia se encuentra la tercera franja oscura de la franja brillante central?",
+    "solution_md": "- **Datos (SI):**\n  - Ancho de la ranura: $a = s = 0{,}1\\,\\text{mm} = 1{,}0 \\times 10^{-4}\\,\\text{m}$\n  - Longitud de onda: $\\lambda = 600\\,\\text{nm} = 6{,}00 \\times 10^{-7}\\,\\text{m}$\n  - Distancia a la pantalla: $L = 40\\,\\text{cm} = 0{,}40\\,\\text{m}$\n  - Orden de la franja oscura: $m = 3$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Condición de mínimos de difracción en una rendija: $a\\,\\sin\\theta = m\\,\\lambda \\quad (m = \\pm 1, \\pm 2, \\pm 3, \\dots)$\n  - Posición en pantalla (aproximación de ángulos pequeños, $\\sin\\theta \\approx \\tan\\theta = y/L$): $y_m = \\dfrac{m\\,\\lambda\\,L}{a}$\n- **Desarrollo paso a paso:**\n  1. Verificamos si aplica la aproximación de ángulos pequeños: $\\sin\\theta_3 = \\dfrac{3 \\cdot 6{,}00 \\times 10^{-7}\\,\\text{m}}{1{,}0 \\times 10^{-4}\\,\\text{m}} = 0{,}018 \\ll 1$, por lo que $\\sin\\theta_3 \\approx \\tan\\theta_3$ es muy precisa.\n  2. Calculamos la distancia de la tercera franja oscura ($m = 3$) al centro de la franja brillante central:\n     $$y_3 = \\frac{3 \\cdot (6{,}00 \\times 10^{-7}\\,\\text{m}) \\cdot (0{,}40\\,\\text{m})}{1{,}0 \\times 10^{-4}\\,\\text{m}} = 7{,}20 \\times 10^{-3}\\,\\text{m} = 7{,}20\\,\\text{mm}$$\n     *(Sin aproximación: $y_3 = L\\,\\tan(\\arcsin(0{,}018)) = 7{,}201 \\times 10^{-3}\\,\\text{m}$, diferencia despreciable).*\n- **Resultado final:**\n  $$\\boxed{y_3 = 7{,}20 \\times 10^{-3}\\,\\text{m} = 7{,}20\\,\\text{mm}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT12-02",
+    "ut": 12,
+    "bloque": "3. Óptica",
+    "title": "Red de difracción: cálculo de longitud de onda",
+    "source": "`Guía 12 - Problema 3`",
+    "statement_md": "Una luz roja incide normalmente sobre una rejilla de difracción de $4000\\,\\text{líneas/cm}$, y la imagen de segundo orden ($m=2$) se difracta $34^\\circ$ a partir de la normal. Calcule la longitud de onda de la luz.",
+    "solution_md": "- **Datos (SI):**\n  - Densidad de líneas: $n_r = 4000\\,\\text{líneas/cm} = 4{,}0 \\times 10^{5}\\,\\text{líneas/m}$\n  - Constante de red: $d = \\dfrac{1}{n_r} = \\dfrac{1}{4{,}0 \\times 10^{5}\\,\\text{m}^{-1}} = 2{,}50 \\times 10^{-6}\\,\\text{m}$\n  - Orden del máximo principal: $m = 2$\n  - Ángulo de difracción: $\\theta = 34^\\circ$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Máximos principales de una red de difracción: $d\\,\\sin\\theta = m\\,\\lambda$\n- **Desarrollo paso a paso:**\n  1. Despejamos $\\lambda$ de la ecuación de la red de difracción:\n     $$\\lambda = \\frac{d\\,\\sin\\theta}{m}$$\n  2. Sustituimos los valores en SI:\n     $$\\lambda = \\frac{(2{,}50 \\times 10^{-6}\\,\\text{m}) \\cdot \\sin(34^\\circ)}{2} = \\frac{(2{,}50 \\times 10^{-6}\\,\\text{m})(0{,}55919)}{2} = 6{,}99 \\times 10^{-7}\\,\\text{m} = 699\\,\\text{nm}$$\n- **Resultado final:**\n  $$\\boxed{\\lambda = 6{,}99 \\times 10^{-7}\\,\\text{m} \\approx 699\\,\\text{nm}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT13-01",
+    "ut": 13,
+    "bloque": "3. Óptica",
+    "title": "Polarización por reflexión: Ángulo de Brewster e índice de refracción",
+    "source": "`Guía 13 - Problema 2`",
+    "statement_md": "Un haz paralelo de luz no polarizada en aire incide a un ángulo de $54{,}5^\\circ$ (respecto a la normal) sobre una superficie plana de vidrio. El haz reflejado está linealmente polarizado en su totalidad. a) ¿Cuál es el índice de refracción del vidrio? b) ¿Cuál es el ángulo de refracción del haz transmitido?",
+    "solution_md": "- **Datos (SI):**\n  - Índice de refracción del medio incidente (aire): $n_1 = 1{,}00$\n  - Ángulo de incidencia (ángulo de polarización / Brewster): $\\theta_p = 54{,}5^\\circ$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Ley de Brewster: $\\tan\\theta_p = \\dfrac{n_2}{n_1}$\n  - Condición geométrica en el ángulo de Brewster (rayo reflejado $\\perp$ rayo refractado): $\\theta_p + \\theta_2 = 90^\\circ$\n- **Desarrollo paso a paso:**\n  1. **Parte a):** Como el haz reflejado está $100\\%$ polarizado linealmente, el ángulo de incidencia coincide con el ángulo de Brewster $\\theta_p = 54{,}5^\\circ$. Aplicando la Ley de Brewster con $n_1 = 1{,}00$:\n     $$n_2 = n_1 \\tan\\theta_p = 1{,}00 \\cdot \\tan(54{,}5^\\circ) \\approx 1{,}4019 \\approx 1{,}40$$\n  2. **Parte b):** En el ángulo de Brewster, los rayos reflejado y refractado son perpendiculares entre sí, por lo que:\n     $$\\theta_2 = 90^\\circ - \\theta_p = 90^\\circ - 54{,}5^\\circ = 35{,}5^\\circ$$\n     *(Verificación por Ley de Snell: $\\sin\\theta_2 = \\dfrac{n_1 \\sin\\theta_p}{n_2} = \\dfrac{\\sin 54{,}5^\\circ}{1{,}4019} \\implies \\theta_2 = 35{,}5^\\circ$).*\n- **Resultado final:**\n  $$\\boxed{\\text{a) }n_{\\text{vidrio}} = 1{,}40 \\qquad \\text{b) }\\theta_2 = 35{,}5^\\circ}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT13-02",
+    "ut": 13,
+    "bloque": "3. Óptica",
+    "title": "Pila de tres polarizadores (Ley de Malus)",
+    "source": "`Guía 13 - Problema 8`",
+    "statement_md": "Se tienen tres filtros polarizadores apilados, con el eje de polarización de los filtros segundo y tercero a $23{,}0^\\circ$ y $62{,}0^\\circ$ respecto al del primero. Si incide luz no polarizada en la pila, la luz tiene una intensidad de $75{,}0\\,\\text{W/cm}^2$ después de atravesar la pila. Manteniendo constante la intensidad incidente, ¿cuál es la intensidad de la luz después de pasar a través de la pila si se quita el segundo polarizador?",
+    "solution_md": "- **Datos (SI):**\n  - Ángulo del 2.º polarizador respecto al 1.º: $\\theta_2 = 23{,}0^\\circ$\n  - Ángulo del 3.º polarizador respecto al 1.º: $\\theta_3 = 62{,}0^\\circ$\n  - Intensidad transmitida con los 3 filtros: $I_3 = 75{,}0\\,\\text{W/cm}^2 = 7{,}50 \\times 10^{5}\\,\\text{W/m}^2$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Luz no polarizada a través del primer polarizador: $I_1 = \\dfrac{1}{2} I_0$\n  - Ley de Malus: $I = I_i \\cos^2\\theta$\n  - Tren de 3 polarizadores: $I_3 = \\dfrac{1}{2} I_0 \\cos^2(\\theta_2)\\,\\cos^2(\\theta_3 - \\theta_2)$\n- **Desarrollo paso a paso:**\n  1. Con los tres filtros colocados, la intensidad emergente $I_3$ se relaciona con la intensidad incidente $I_0$ mediante:\n     $$I_3 = \\frac{1}{2} I_0 \\cos^2(23{,}0^\\circ)\\,\\cos^2(62{,}0^\\circ - 23{,}0^\\circ) = \\frac{1}{2} I_0 \\cos^2(23{,}0^\\circ)\\,\\cos^2(39{,}0^\\circ)$$\n     Despejamos $I_0$:\n     $$I_0 = \\frac{2\\,I_3}{\\cos^2(23{,}0^\\circ)\\,\\cos^2(39{,}0^\\circ)} = \\frac{2 \\cdot 75{,}0\\,\\text{W/cm}^2}{(0{,}92050)^2 (0{,}77715)^2} \\approx 293{,}11\\,\\text{W/cm}^2$$\n  2. Si se retira el segundo polarizador, la luz que sale del primero ($I_1 = \\frac{1}{2} I_0$) incide directamente sobre el tercero, cuyo eje está a $\\theta_3 = 62{,}0^\\circ$ respecto al primero:\n     $$I_{\\text{sin 2}} = \\frac{1}{2} I_0 \\cos^2(62{,}0^\\circ) = \\frac{1}{2}(293{,}11\\,\\text{W/cm}^2)(0{,}46947)^2 \\approx 32{,}30\\,\\text{W/cm}^2 = 3{,}23 \\times 10^{5}\\,\\text{W/m}^2$$\n- **Resultado final:**\n  $$\\boxed{I = 32{,}3\\,\\text{W/cm}^2 = 3{,}23 \\times 10^{5}\\,\\text{W/m}^2}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT14-01",
+    "ut": 14,
+    "bloque": "4. Termodinámica",
+    "title": "Calorimetría sensible ($Q = m c \\Delta T$)",
+    "source": "`Guía 14 - Problema 4`",
+    "statement_md": "¿Qué cantidad de calor se debe comunicar a $0{,}25\\,\\text{kg}$ de agua para aumentar su temperatura de $283\\,\\text{K}$ a $293\\,\\text{K}$?",
+    "solution_md": "- **Datos (SI):**\n  - Masa de agua: $m = 0{,}25\\,\\text{kg}$\n  - Temperatura inicial: $T_i = 283\\,\\text{K}$\n  - Temperatura final: $T_f = 293\\,\\text{K}$\n  - Calor específico del agua: $c_{\\text{agua}} = 4186\\,\\text{J/(kg}\\cdot\\text{K)} = 1\\,\\text{cal/(g}\\cdot^\\circ\\text{C)}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Calor sensible sin cambio de fase: $Q = m\\,c\\,\\Delta T = m\\,c\\,(T_f - T_i)$\n- **Desarrollo paso a paso:**\n  1. Calculamos la variación de temperatura:\n     $$\\Delta T = T_f - T_i = 293\\,\\text{K} - 283\\,\\text{K} = 10\\,\\text{K}$$\n  2. Aplicamos la ecuación de calor sensible en el SI:\n     $$Q = (0{,}25\\,\\text{kg})\\left(4186\\,\\frac{\\text{J}}{\\text{kg}\\cdot\\text{K}}\\right)(10\\,\\text{K}) = 10\\,465\\,\\text{J}$$\n     *(En calorías: $Q = \\dfrac{10\\,465\\,\\text{J}}{4{,}186\\,\\text{J/cal}} = 2500\\,\\text{cal} = 2{,}50\\,\\text{kcal}$).*\n- **Resultado final:**\n  $$\\boxed{Q = 10\\,465\\,\\text{J} = 2500\\,\\text{cal}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT14-02",
+    "ut": 14,
+    "bloque": "4. Termodinámica",
+    "title": "Calorimetría con cambios de fase (hielo a agua líquida)",
+    "source": "`Guía 14 - Problema 5`",
+    "statement_md": "¿Qué cantidad de calor se debe comunicar a $0{,}1\\,\\text{kg}$ de hielo a $-10^\\circ\\text{C}$ para convertirlo en agua líquida a $10^\\circ\\text{C}$?",
+    "solution_md": "- **Datos (SI):**\n  - Masa: $m = 0{,}1\\,\\text{kg} = 100\\,\\text{g}$\n  - Temperatura inicial del hielo: $T_i = -10^\\circ\\text{C} = 263{,}15\\,\\text{K}$\n  - Temperatura de fusión: $T_{\\text{fus}} = 0^\\circ\\text{C} = 273{,}15\\,\\text{K}$\n  - Temperatura final del agua: $T_f = 10^\\circ\\text{C} = 283{,}15\\,\\text{K}$\n  - Calor específico del hielo: $c_{\\text{hielo}} \\approx 2090\\,\\text{J/(kg}\\cdot\\text{K)} \\approx 0{,}50\\,\\text{cal/(g}\\cdot^\\circ\\text{C)}$\n  - Calor latente de fusión del agua: $L_f = 3{,}33 \\times 10^{5}\\,\\text{J/kg} = 80\\,\\text{cal/g}$\n  - Calor específico del agua líquida: $c_{\\text{agua}} = 4186\\,\\text{J/(kg}\\cdot\\text{K)} = 1{,}0\\,\\text{cal/(g}\\cdot^\\circ\\text{C)}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Calor sensible: $Q = m\\,c\\,\\Delta T$\n  - Calor latente de fusión: $Q = m\\,L_f$\n- **Desarrollo paso a paso:**\n  1. **Etapa 1 — Calentar el hielo de $-10^\\circ\\text{C}$ a $0^\\circ\\text{C}$ ($\\Delta T_1 = 10\\,\\text{K}$):**\n     $$Q_1 = m\\,c_{\\text{hielo}}\\,\\Delta T_1 = (0{,}1\\,\\text{kg})(2090\\,\\text{J/(kg}\\cdot\\text{K)})(10\\,\\text{K}) = 2090\\,\\text{J} \\quad (500\\,\\text{cal})$$\n  2. **Etapa 2 — Fundir el hielo a $0^\\circ\\text{C}$:**\n     $$Q_2 = m\\,L_f = (0{,}1\\,\\text{kg})(3{,}33 \\times 10^{5}\\,\\text{J/kg}) = 33\\,300\\,\\text{J} \\quad (8000\\,\\text{cal})$$\n  3. **Etapa 3 — Calentar el agua líquida de $0^\\circ\\text{C}$ a $10^\\circ\\text{C}$ ($\\Delta T_3 = 10\\,\\text{K}$):**\n     $$Q_3 = m\\,c_{\\text{agua}}\\,\\Delta T_3 = (0{,}1\\,\\text{kg})(4186\\,\\text{J/(kg}\\cdot\\text{K)})(10\\,\\text{K}) = 4186\\,\\text{J} \\quad (1000\\,\\text{cal})$$\n  4. **Calor total:**\n     $$Q_{\\text{total}} = Q_1 + Q_2 + Q_3 = 2090\\,\\text{J} + 33\\,300\\,\\text{J} + 4186\\,\\text{J} = 39\\,576\\,\\text{J}$$\n     *(Calculado directamente en calorías con $L_f = 80\\,\\text{cal/g}$ y $c_{\\text{hielo}} = 0{,}5\\,\\text{cal/(g}\\cdot^\\circ\\text{C)}$: $Q_{\\text{total}} = 9500\\,\\text{cal} = 39\\,767\\,\\text{J}$).*\n- **Resultado final:**\n  $$\\boxed{Q_{\\text{total}} \\approx 3{,}96 \\times 10^{4}\\,\\text{J} \\quad (9500\\,\\text{cal})}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT14-03",
+    "ut": 14,
+    "bloque": "4. Termodinámica",
+    "title": "Equilibrio térmico en mezcla calorimétrica (monedas de cobre en agua)",
+    "source": "`Guía 14 - Problema 6`",
+    "statement_md": "Se introducen en agua pura hirviendo (a $1\\,\\text{atm}$ de presión) diez monedas de cobre ($c_{\\text{Cu}} = 0{,}092\\,\\text{cal/g}\\cdot^\\circ\\text{C}$) con una masa total de $30\\,\\text{g}$. Después de sacarlas se dejan caer en un calorímetro que contiene $100\\,\\text{g}$ de agua a temperatura ambiente ($25^\\circ\\text{C}$). Calcular la temperatura final de equilibrio (despreciando el equivalente en agua del calorímetro).",
+    "solution_md": "- **Datos (SI):**\n  - Masa total de cobre: $m_{\\text{Cu}} = 30\\,\\text{g} = 0{,}030\\,\\text{kg}$\n  - Calor específico del cobre: $c_{\\text{Cu}} = 0{,}092\\,\\text{cal/(g}\\cdot^\\circ\\text{C)} = 385{,}1\\,\\text{J/(kg}\\cdot\\text{K)}$\n  - Temperatura inicial del cobre (agua hirviendo a $1\\,\\text{atm}$): $T_{\\text{Cu},i} = 100^\\circ\\text{C} = 373{,}15\\,\\text{K}$\n  - Masa de agua en el calorímetro: $m_{\\text{agua}} = 100\\,\\text{g} = 0{,}100\\,\\text{kg}$\n  - Calor específico del agua: $c_{\\text{agua}} = 1{,}0\\,\\text{cal/(g}\\cdot^\\circ\\text{C)} = 4186\\,\\text{J/(kg}\\cdot\\text{K)}$\n  - Temperatura inicial del agua: $T_{\\text{agua},i} = 25^\\circ\\text{C} = 298{,}15\\,\\text{K}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Conservación de la energía en calorímetro adiabático ideal: $\\sum Q_k = 0 \\implies m_{\\text{Cu}}\\,c_{\\text{Cu}}\\,(T_e - T_{\\text{Cu},i}) + m_{\\text{agua}}\\,c_{\\text{agua}}\\,(T_e - T_{\\text{agua},i}) = 0$\n- **Desarrollo paso a paso:**\n  1. Como todos los términos contienen las mismas unidades de calor específico, podemos despejar $T_e$ directamente:\n     $$T_e = \\frac{m_{\\text{Cu}}\\,c_{\\text{Cu}}\\,T_{\\text{Cu},i} + m_{\\text{agua}}\\,c_{\\text{agua}}\\,T_{\\text{agua},i}}{m_{\\text{Cu}}\\,c_{\\text{Cu}} + m_{\\text{agua}}\\,c_{\\text{agua}}}$$\n  2. Sustituimos los valores:\n     $$m_{\\text{Cu}}\\,c_{\\text{Cu}} = (30\\,\\text{g})\\left(0{,}092\\,\\frac{\\text{cal}}{\\text{g}\\cdot^\\circ\\text{C}}\\right) = 2{,}76\\,\\text{cal/}^\\circ\\text{C}$$\n     $$m_{\\text{agua}}\\,c_{\\text{agua}} = (100\\,\\text{g})\\left(1{,}0\\,\\frac{\\text{cal}}{\\text{g}\\cdot^\\circ\\text{C}}\\right) = 100\\,\\text{cal/}^\\circ\\text{C}$$\n     $$T_e = \\frac{(2{,}76)(100^\\circ\\text{C}) + (100)(25^\\circ\\text{C})}{2{,}76 + 100} = \\frac{276 + 2500}{102{,}76}\\,^\\circ\\text{C} = \\frac{2776}{102{,}76}\\,^\\circ\\text{C} \\approx 27{,}01^\\circ\\text{C} = 300{,}16\\,\\text{K}$$\n- **Resultado final:**\n  $$\\boxed{T_e \\approx 27{,}0^\\circ\\text{C} = 300{,}16\\,\\text{K}}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT15-01",
+    "ut": 15,
+    "bloque": "4. Termodinámica",
+    "title": "Primer Principio: expansión a presión constante ($\\Delta U = 0$)",
+    "source": "`Guía 15 - Problema 5`",
+    "statement_md": "En un cierto proceso se suministran a un sistema $50\\,000\\,\\text{cal}$ y simultáneamente el sistema se expande venciendo una presión exterior constante de $7{,}2\\,\\text{kgf/m}^2$ *(en el enunciado original: `7,2kgr/m2`)*. La energía interna del sistema es la misma al comienzo que al final del proceso. Calcúlese el incremento de volumen del sistema.",
+    "solution_md": "- **Datos (SI):**\n  - Calor suministrado al sistema: $Q = +50\\,000\\,\\text{cal} \\times 4{,}186\\,\\frac{\\text{J}}{\\text{cal}} = 209\\,300\\,\\text{J}$\n  - Presión exterior constante: $P = 7{,}2\\,\\text{kgf/m}^2 \\times 9{,}8\\,\\frac{\\text{N}}{\\text{kgf}} = 70{,}56\\,\\text{Pa}$\n  - Variación de energía interna: $\\Delta U = 0$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Primera Ley de la Termodinámica (convención del apunte): $\\Delta U = Q - W$\n  - Trabajo en expansión isobárica ($P = \\text{cte}$): $W = P\\,\\Delta V$\n- **Desarrollo paso a paso:**\n  1. Como la energía interna inicial y final coinciden ($\\Delta U = 0$), por la Primera Ley:\n     $$0 = Q - W \\implies W = Q = 209\\,300\\,\\text{J}$$\n  2. El trabajo realizado contra la presión exterior constante es $W = P\\,\\Delta V$; despejamos $\\Delta V$:\n     $$\\Delta V = \\frac{W}{P} = \\frac{Q}{P} = \\frac{209\\,300\\,\\text{J}}{70{,}56\\,\\text{Pa}} \\approx 2966{,}27\\,\\text{m}^3$$\n     *(Nota: usando el factor alternativo $1\\,\\text{cal} = 4{,}184\\,\\text{J}$ se obtiene $\\Delta V = \\frac{209\\,200}{70{,}56} \\approx 2964{,}85\\,\\text{m}^3 \\approx 2965\\,\\text{m}^3$, que coincide con la opción correcta de `Modelos Ordenados.md` L976).*\n- **Resultado final:**\n  $$\\boxed{\\Delta V \\approx 2966\\,\\text{m}^3 \\quad (\\approx 2965\\,\\text{m}^3\\text{ con }4{,}184\\,\\text{J/cal})}$$",
+    "images": []
+  },
+  {
+    "id": "P-UT15-02",
+    "ut": 15,
+    "bloque": "4. Termodinámica",
+    "title": "Trabajo en expansión combinada (isobárica + isotérmica)",
+    "source": "`Guía 15 - Problema 1`",
+    "statement_md": "Calcular el trabajo efectuado durante un proceso de expansión si la presión varía como $P = P_0$ (constante entre $V_1$ y $V_2$) y luego $P = \\frac{nRT}{V}$ (isotérmico entre $V_2$ y $V_3$).\n\n\n<img class=\"item-img\" src=\"/img/ut15_p02_expansion_pv.png\" alt=\"\" loading=\"lazy\" />\n",
+    "solution_md": "- **Datos (SI):**\n  - Tramo 1 (isobárico): $P = P_0$ constante desde $V_1$ hasta $V_2$\n  - Tramo 2 (isotérmico): $P(V) = \\dfrac{nRT}{V}$ con $T = \\text{cte}$ desde $V_2$ hasta $V_3$\n  - Valores visibles en el diagrama adjunto (etiquetado de ejes en la figura): $V_A = V_C = 8{,}2\\,\\text{m}^3$, $V_B = 16{,}4\\,\\text{m}^3$, $P_A = P_B = 12\\,\\text{N/m}^2$ y $P_C = 8\\,\\text{N/m}^2$ *(nota: en la figura original de la guía las etiquetas $8$ y $12$ aparecen invertidas en el eje vertical y no se muestra $V_3$)*.\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Definición general de trabajo termodinámico: $W = \\int_{V_i}^{V_f} P\\,dV$\n  - Trabajo isobárico: $W_{\\text{isob}} = P_0\\,(V_2 - V_1)$\n  - Trabajo isotérmico de gas ideal: $W_{\\text{isot}} = nRT\\,\\ln\\!\\left(\\dfrac{V_3}{V_2}\\right)$\n- **Desarrollo paso a paso:**\n  1. Dividimos la integral de trabajo en los dos tramos de la expansión:\n     $$W = \\int_{V_1}^{V_2} P_0\\,dV + \\int_{V_2}^{V_3} \\frac{nRT}{V}\\,dV$$\n  2. Evaluamos cada integral:\n     $$W_1 = P_0\\,(V_2 - V_1)$$\n     $$W_2 = nRT\\,\\left[\\ln V\\right]_{V_2}^{V_3} = nRT\\,\\ln\\!\\left(\\frac{V_3}{V_2}\\right)$$\n     *(Además, por continuidad en el punto $V_2$ sobre la isoterma, se cumple $nRT = P_0 V_2$, por lo que $W_2$ también puede escribirse como $P_0 V_2 \\ln(V_3/V_2)$).*\n  3. Sumamos ambos aportes para obtener el trabajo total simbólico. *(Para el tramo isobárico $A \\to B$ mostrado en la figura con $P_0 = 12\\,\\text{N/m}^2$, $V_1 = 8{,}2\\,\\text{m}^3$ y $V_2 = 16{,}4\\,\\text{m}^3$: $W_{AB} = 12\\,(16{,}4 - 8{,}2) = 98{,}4\\,\\text{J}$).*\n- **Resultado final:**\n  $$\\boxed{W = P_0\\,(V_2 - V_1) + nRT\\,\\ln\\!\\left(\\frac{V_3}{V_2}\\right)}$$",
+    "images": [
+      "ut15_p02_expansion_pv.png"
+    ]
+  },
+  {
+    "id": "P-UT15-03",
+    "ut": 15,
+    "bloque": "4. Termodinámica",
+    "title": "Calentamiento de gas ideal a $V$ constante y a $P$ constante",
+    "source": "`Guía 15 - Problema 3`",
+    "statement_md": "Se calienta $1\\,\\text{mol}$ de oxígeno ($c_p = 29{,}4\\,\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$, $c_p = c_v + R$) de $0^\\circ\\text{C}$ a $100^\\circ\\text{C}$. ¿Qué cantidad de calor se le debe suministrar a volumen constante? ¿Y a presión constante $P = 10^5\\,\\text{N/m}^2$? En cada caso calcule el trabajo que se realiza.",
+    "solution_md": "- **Datos (SI):**\n  - Número de moles: $n = 1\\,\\text{mol}$\n  - Capacidad calorífica molar a presión constante: $c_p = 29{,}4\\,\\text{J/(mol}\\cdot\\text{K)}$\n  - Constante universal de los gases: $R = 8{,}314\\,\\text{J/(mol}\\cdot\\text{K)}$\n  - Temperatura inicial: $T_i = 0^\\circ\\text{C} = 273{,}15\\,\\text{K}$\n  - Temperatura final: $T_f = 100^\\circ\\text{C} = 373{,}15\\,\\text{K} \\implies \\Delta T = 100\\,\\text{K}$\n  - Presión constante (segundo caso): $P = 10^5\\,\\text{N/m}^2 = 10^5\\,\\text{Pa}$\n- **Fórmulas clave (sin hoja de fórmulas):**\n  - Relación de Mayer: $c_p - c_v = R \\implies c_v = c_p - R$\n  - Proceso isocórico ($V = \\text{cte}$): $W_V = 0$, $Q_V = \\Delta U = n\\,c_v\\,\\Delta T$\n  - Proceso isobárico ($P = \\text{cte}$): $Q_P = n\\,c_p\\,\\Delta T$, $W_P = P\\,\\Delta V = n\\,R\\,\\Delta T$\n- **Desarrollo paso a paso:**\n  1. Calculamos $c_v$ mediante la relación de Mayer:\n     $$c_v = c_p - R = 29{,}4 - 8{,}314 = 21{,}086\\,\\frac{\\text{J}}{\\text{mol}\\cdot\\text{K}}$$\n  2. **Caso 1 — A volumen constante (isocórico):**\n     Como $\\Delta V = 0$, no hay trabajo de expansión:\n     $$W_V = 0\\,\\text{J}$$\n     $$Q_V = n\\,c_v\\,\\Delta T = (1\\,\\text{mol})\\left(21{,}086\\,\\frac{\\text{J}}{\\text{mol}\\cdot\\text{K}}\\right)(100\\,\\text{K}) = 2108{,}6\\,\\text{J}$$\n  3. **Caso 2 — A presión constante (isobárico):**\n     $$Q_P = n\\,c_p\\,\\Delta T = (1\\,\\text{mol})\\left(29{,}4\\,\\frac{\\text{J}}{\\text{mol}\\cdot\\text{K}}\\right)(100\\,\\text{K}) = 2940\\,\\text{J}$$\n     El trabajo realizado por el gas es $W_P = P\\,\\Delta V = n\\,R\\,\\Delta T$ (independiente del valor numérico de $P$ mientras sea constante):\n     $$W_P = (1\\,\\text{mol})\\left(8{,}314\\,\\frac{\\text{J}}{\\text{mol}\\cdot\\text{K}}\\right)(100\\,\\text{K}) = 831{,}4\\,\\text{J}$$\n     *(Verificación por Primera Ley: $Q_P - W_P = 2940 - 831{,}4 = 2108{,}6\\,\\text{J} = \\Delta U = Q_V$).*\n- **Resultado final:**\n  $$\\boxed{V = \\text{cte}: \\; Q_V = 2108{,}6\\,\\text{J},\\; W_V = 0\\,\\text{J} \\qquad|\\qquad P = \\text{cte}: \\; Q_P = 2940\\,\\text{J},\\; W_P = 831{,}4\\,\\text{J}}$$",
+    "images": []
+  }
+]
