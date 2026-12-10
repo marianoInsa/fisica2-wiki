@@ -473,9 +473,15 @@ function renderSimulacro() {
         })
         .join("");
 
+      const imgsHtml = (q.images || [])
+        .filter((im) => !(q.question_md || "").includes(im))
+        .map((im) => `<img class="item-img" src="/img/${escapeHtml(im)}" alt="Figura ${q.id}" loading="lazy" />`)
+        .join("");
+
       return `<article class="card">
         <div class="item-id">Pregunta ${idx + 1} · UT ${q.ut} · ${q.id}</div>
         <div class="md-body">${renderMarkdown(q.question_md)}</div>
+        ${imgsHtml}
         <div class="mc-options">${opts || `<div class="muted">Pregunta sin opciones de letra: ${escapeHtml(q.correct_text)}</div>`}</div>
         ${
           state.simSubmitted
