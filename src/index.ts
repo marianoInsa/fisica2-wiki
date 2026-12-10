@@ -1,4 +1,4 @@
-type ProgressKind = "practica" | "demo" | "mc";
+type ProgressKind = "teoria" | "practica" | "demo" | "mc";
 type ProgressStatus = "pending" | "review" | "done";
 
 interface ProgressRow {
@@ -15,7 +15,7 @@ interface ProgressPayload {
   status?: unknown;
 }
 
-const VALID_KINDS = new Set<string>(["practica", "demo", "mc"]);
+const VALID_KINDS = new Set<string>(["teoria", "practica", "demo", "mc"]);
 const VALID_STATUSES = new Set<string>(["pending", "review", "done"]);
 
 function json(data: unknown, status = 200): Response {
