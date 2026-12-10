@@ -465,9 +465,9 @@ function renderSimulacro() {
             if ((q.correct || []).includes(o.letra)) cls += " correct";
             else if (chosen === o.letra) cls += " wrong";
           } else if (chosen === o.letra) {
-            cls += " btn-primary";
+            cls += " selected";
           }
-          return `<button class="${cls}" data-sim-q="${q.id}" data-sim-opt="${escapeHtml(o.letra)}">
+          return `<button class="${cls}" aria-pressed="${chosen === o.letra}" data-sim-q="${q.id}" data-sim-opt="${escapeHtml(o.letra)}">
             <strong>${escapeHtml(o.letra)})</strong> ${renderMarkdown(o.texto).replace(/<\/?p>/g, "")}
           </button>`;
         })

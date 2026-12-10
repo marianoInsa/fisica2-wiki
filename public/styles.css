@@ -275,6 +275,13 @@ body {
   font-size: 0.92rem;
 }
 .mc-opt:hover { background: var(--surface-alt); }
+.mc-opt.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
 .mc-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
 .mc-opt.wrong { background: var(--err-soft); border-color: var(--err); }
 
