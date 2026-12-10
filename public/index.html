@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Física 2 — Wiki de Final</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="icon-btn" aria-label="Abrir menú">☰</button>
+      <a href="#dashboard" class="brand">Física 2 <span>Wiki Final</span></a>
+    </div>
+    <div class="topbar-right">
+      <span id="sync-badge" class="badge badge-muted" title="Estado de sincronización">Solo local</span>
+      <button id="pin-btn" class="btn btn-sm">Sync PIN</button>
+      <button id="theme-btn" class="icon-btn" aria-label="Cambiar tema">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="nav-tree"></nav>
+      <div class="sidebar-footer">
+        <button id="export-btn" class="btn btn-sm btn-block">Exportar JSON</button>
+        <label class="btn btn-sm btn-block file-label">
+          Importar JSON
+          <input id="import-input" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </aside>
+    <div id="backdrop" class="backdrop hidden"></div>
+
+    <main id="main" class="main">
+      <div class="loading">Cargando contenidos…</div>
+    </main>
+  </div>
+
+  <div id="pin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="modal-card">
+      <h3 id="pin-title">Sincronización multi-dispositivo (D1)</h3>
+      <p class="muted">Ingresá tu <strong>Sync PIN</strong> una sola vez por dispositivo para guardar tu progreso en la base de datos.</p>
+      <input id="pin-input" type="password" placeholder="PIN de sincronización" autocomplete="off" />
+      <div class="modal-actions">
+        <button id="pin-clear" class="btn btn-sm">Borrar PIN</button>
+        <button id="pin-cancel" class="btn btn-sm">Cancelar</button>
+        <button id="pin-save" class="btn btn-sm btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="/app.js"></script>
+</body>
+</html>
