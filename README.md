@@ -4,10 +4,11 @@ Wiki web minimalista para preparar el examen final de **Física 2** (15 unidades
 
 ## Estructura
 
-- `public/` — Frontend estático (HTML/CSS/JS + KaTeX + datasets JSON en `public/data/` e imágenes en `public/img/`).
+- `content/teoria.json` — Fuente auditada de las 15 unidades de teoría (estilo *Modo Sobrevivir al Final*, sin Fotometría).
+- `public/` — Frontend estático (HTML/CSS/JS + KaTeX + datasets JSON en `public/data/` e imágenes en `public/img/`), incluyendo sección **Teoría**, **Machete de Fórmulas** y pestaña `0. Teoría` por unidad.
 - `src/index.ts` — Cloudflare Worker API (`/api/progress`, `/api/progress/batch`, `/api/health`) con validación de PIN en escrituras.
-- `migrations/0001_init.sql` — Esquema SQLite para Cloudflare D1 (`progress`).
-- `scripts/build_data.py` — Compilador de datos desde notas Markdown y banco Multiple Choice.
+- `migrations/0001_init.sql` y `migrations/0002_add_teoria_kind.sql` — Esquema SQLite para Cloudflare D1 (`progress` con `kind` en `teoria`, `practica`, `demo`, `mc`).
+- `scripts/build_data.py` — Compilador y validador de datos desde `content/teoria.json`, notas Markdown y banco Multiple Choice.
 
 ## Desarrollo local
 

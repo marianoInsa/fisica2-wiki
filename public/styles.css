@@ -306,6 +306,102 @@ body {
 .muted { color: var(--muted); }
 .hidden { display: none !important; }
 
+.teoria-oneliner {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.teoria-section-title {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 1.05rem;
+}
+.teoria-example {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.teoria-tips {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.teoria-tips ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.teoria-tips li { margin: 0.4rem 0; }
+
+.formula-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.formula-name {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+.formula-math {
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  margin-bottom: 0.5rem;
+}
+.formula-intuition {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  font-size: 0.88rem;
+}
+
+.teoria-unit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.86rem;
+  margin-bottom: 0.4rem;
+}
+.teoria-unit-row:hover { border-color: var(--accent); }
+
+.teoria-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.teoria-nav-btn {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.teoria-nav-btn:hover { border-color: var(--accent); }
+
+.machete-item {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.machete-item:first-child { border-top: none; padding-top: 0; }
+
 .md-body p { margin: 0.4rem 0; }
 .md-body ul, .md-body ol { margin: 0.4rem 0; padding-left: 1.3rem; }
 .md-body table { border-collapse: collapse; margin: 0.6rem 0; font-size: 0.86rem; width: 100%; overflow-x: auto; display: block; }

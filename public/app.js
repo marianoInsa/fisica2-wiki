@@ -1,5 +1,6 @@
 const state = {
   meta: null,
+  teoria: null,
   practica: null,
   demo: null,
   mc: null,
@@ -9,6 +10,9 @@ const state = {
   filterStatus: "all",
   filterOrigin: "all",
   search: "",
+  teoriaSearch: "",
+  macheteBlock: "all",
+  macheteSearch: "",
   mcLimit: 30,
   simQuestions: [],
   simAnswers: {},
@@ -188,8 +192,11 @@ function countStats(items) {
 
 function renderSidebar() {
   const hash = location.hash || "#dashboard";
+  const isTeoriaActive = hash === "#teoria" || /^#teoria\/ut-\d+$/.test(hash);
   let html = `
     <a href="#dashboard" class="nav-link ${hash === "#dashboard" ? "active" : ""}">Dashboard</a>
+    <a href="#teoria" class="nav-link ${isTeoriaActive ? "active" : ""}">Teoría</a>
+    <a href="#teoria/machete" class="nav-link ${hash === "#teoria/machete" ? "active" : ""}">Machete de Fórmulas</a>
     <a href="#simulacro" class="nav-link ${hash === "#simulacro" ? "active" : ""}">Simulacro (4 MC)</a>
   `;
   for (const b of state.meta.bloques) {
@@ -217,8 +224,9 @@ function renderStatusButtons(itemId, kind, unit) {
 }
 
 function renderDashboard() {
-  const allItems = [...state.practica, ...state.demo, ...state.mc];
+  const allItems = [...state.teoria, ...state.practica, ...state.demo, ...state.mc];
   const g = countStats(allItems);
+  const t = countStats(state.teoria);
   const p = countStats(state.practica);
   const d = countStats(state.demo);
   const m = countStats(state.mc);
@@ -235,6 +243,8 @@ function renderDashboard() {
     </div>
 
     <div class="grid">
+      <a href="#teoria" class="card" style="text-decoration:none;color:inherit"><strong>0. Teoría</strong><div class="muted">${t.done}/${t.total} (${pct(t)}%)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct(t)}%"></div></div></a>
       <div class="card"><strong>1. Práctica</strong><div class="muted">${p.done}/${p.total} (${pct(p)}%)</div>
         <div class="progress-track"><div class="progress-fill" style="width:${pct(p)}%"></div></div></div>
       <div class="card"><strong>2. Desarrollo</strong><div class="muted">${d.done}/${d.total} (${pct(d)}%)</div>
@@ -262,11 +272,12 @@ function renderDashboard() {
         .map((u) => {
           const uItems = allItems.filter((x) => x.ut === u.ut);
           const us = countStats(uItems);
+          const tDone = getStatus(`T-UT${String(u.ut).padStart(2, "0")}`) === "done";
           return `<a href="#ut-${u.ut}" class="card" style="text-decoration:none;color:inherit">
             <div class="item-id">UT ${u.ut}</div>
             <strong>${escapeHtml(u.name)}</strong>
             <div class="muted" style="font-size:0.82rem;margin-top:0.25rem">
-              ${us.done}/${us.total} (${pct(us)}%) · P:${u.counts.practica} D:${u.counts.demo} MC:${u.counts.mc}
+              ${us.done}/${us.total} (${pct(us)}%) · T:${tDone ? "✓" : "·"} P:${u.counts.practica} D:${u.counts.demo} MC:${u.counts.mc}
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct(us)}%"></div></div>
           </a>`;
@@ -294,27 +305,255 @@ function filterList(items) {
   });
 }
 
+function renderTeoriaArticle(t) {
+  const formulasHtml = (t.formulas || [])
+    .map(
+      (f) => `<div class="formula-card">
+        <div class="formula-name">${escapeHtml(f.name)}</div>
+        <div class="formula-math">$$${escapeHtml(f.latex)}$$</div>
+        <div class="md-body">${renderMarkdown(f.meaning)}</div>
+        <div class="formula-intuition md-body"><strong>En criollo:</strong> ${renderMarkdown(f.intuition).replace(/^<p>|<\/p>$/g, "")}</div>
+      </div>`
+    )
+    .join("");
+
+  return `
+    <article class="card">
+      <div class="item-header">
+        <div>
+          <div class="item-id">${escapeHtml(t.id)} · ${escapeHtml(t.bloque)}</div>
+          <h2 class="item-title">${escapeHtml(t.code)} — ${escapeHtml(t.title)}</h2>
+        </div>
+        ${renderStatusButtons(t.id, "teoria", t.ut)}
+      </div>
+      <div class="card teoria-oneliner md-body">${renderMarkdown(t.one_liner)}</div>
+
+      <h3 class="teoria-section-title">Teoría bajada a tierra</h3>
+      <div class="card md-body">
+        ${(t.theory || []).map((p) => renderMarkdown(p)).join("")}
+      </div>
+
+      <h3 class="teoria-section-title">Ejemplo cotidiano</h3>
+      <div class="card teoria-example md-body">${renderMarkdown(t.example)}</div>
+
+      <h3 class="teoria-section-title">Fórmulas clave</h3>
+      ${formulasHtml}
+
+      <h3 class="teoria-section-title">Preguntas trampa y tips de final</h3>
+      <div class="card teoria-tips md-body">
+        <ul>${(t.tips || []).map((tip) => `<li>${renderMarkdown(tip).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
+      </div>
+    </article>
+  `;
+}
+
+function teoriaMatchesQuery(t, q) {
+  if (!q) return true;
+  const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const needle = norm(q);
+  const hay = norm(
+    [
+      t.code,
+      t.title,
+      t.bloque,
+      t.one_liner,
+      ...(t.theory || []),
+      t.example,
+      ...(t.formulas || []).map((f) => `${f.name} ${f.meaning} ${f.intuition}`),
+      ...(t.tips || []),
+    ].join(" ")
+  );
+  return hay.includes(needle);
+}
+
+function renderTeoriaHome() {
+  const stats = countStats(state.teoria);
+  const pct = stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
+  const q = state.teoriaSearch.trim();
+  const statusLabels = { pending: "Pendiente", review: "Repasar", done: "Dominado" };
+
+  let blocksHtml = "";
+  let matchedCount = 0;
+  for (const b of state.meta.bloques) {
+    const units = b.uts
+      .map((ut) => state.teoria.find((x) => x.ut === ut))
+      .filter((t) => t && teoriaMatchesQuery(t, q));
+    if (!units.length) continue;
+    matchedCount += units.length;
+    const bStats = countStats(units);
+    blocksHtml += `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+          <strong>${escapeHtml(b.name)}</strong>
+          <span class="muted" style="font-size:0.82rem">${bStats.done}/${units.length} listas</span>
+        </div>
+        ${units
+          .map((t) => {
+            const st = getStatus(t.id);
+            const badgeCls = st === "done" ? "badge-ok" : st === "review" ? "badge-warn" : "badge-muted";
+            return `<a href="#teoria/ut-${t.ut}" class="teoria-unit-row">
+              <span><strong>${escapeHtml(t.code)}</strong> · ${escapeHtml(t.title)}</span>
+              <span class="badge ${badgeCls}">${statusLabels[st]}</span>
+            </a>`;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
+  $main.innerHTML = `
+    <h1>Teoría — Modo Sobrevivir al Final</h1>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem">
+        <div>
+          <strong>Camino al 6: ${stats.done} / ${stats.total} unidades (${pct}%)</strong>
+          <div class="muted" style="font-size:0.85rem">Las 15 unidades canónicas resumidas y auditadas (sin Fotometría).</div>
+        </div>
+        <a href="#teoria/machete" class="btn btn-sm btn-primary" style="text-decoration:none">Machete de Fórmulas</a>
+      </div>
+      <div class="progress-track" style="margin-top:0.65rem"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+
+    <input id="teoria-search" class="search-input" type="search" placeholder="Buscar tema, fórmula, tip en teoría…" value="${escapeHtml(state.teoriaSearch)}" />
+
+    ${matchedCount ? `<div class="grid">${blocksHtml}</div>` : `<div class="card muted">No hay unidades de teoría que coincidan con "${escapeHtml(q)}".</div>`}
+  `;
+  applyMath($main);
+}
+
+function renderTeoriaUnit(utNum) {
+  const order = state.meta.bloques.flatMap((b) => b.uts);
+  const idx = order.indexOf(utNum);
+  const t = state.teoria.find((x) => x.ut === utNum);
+  if (!t || idx === -1) return renderTeoriaHome();
+
+  const prevUt = idx > 0 ? state.teoria.find((x) => x.ut === order[idx - 1]) : null;
+  const nextUt = idx < order.length - 1 ? state.teoria.find((x) => x.ut === order[idx + 1]) : null;
+
+  $main.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.85rem">
+      <a href="#teoria" class="btn btn-sm" style="text-decoration:none">← Volver a Teoría</a>
+      <div style="display:flex;gap:0.4rem">
+        <a href="#teoria/machete" class="btn btn-sm" style="text-decoration:none">Machete</a>
+        <a href="#ut-${utNum}" class="btn btn-sm btn-primary" style="text-decoration:none">Practicar UT ${utNum} →</a>
+      </div>
+    </div>
+
+    ${renderTeoriaArticle(t)}
+
+    <div class="teoria-nav">
+      ${
+        prevUt
+          ? `<a href="#teoria/ut-${prevUt.ut}" class="teoria-nav-btn">
+              <span class="muted" style="font-size:0.78rem">← Unidad anterior</span>
+              <strong>${escapeHtml(prevUt.code)}: ${escapeHtml(prevUt.title)}</strong>
+            </a>`
+          : `<div style="flex:1 1 220px"></div>`
+      }
+      ${
+        nextUt
+          ? `<a href="#teoria/ut-${nextUt.ut}" class="teoria-nav-btn" style="text-align:right">
+              <span class="muted" style="font-size:0.78rem">Siguiente unidad →</span>
+              <strong>${escapeHtml(nextUt.code)}: ${escapeHtml(nextUt.title)}</strong>
+            </a>`
+          : `<a href="#teoria/machete" class="teoria-nav-btn" style="text-align:right;border-color:var(--accent)">
+              <span class="muted" style="font-size:0.78rem">¡Última unidad! →</span>
+              <strong>Abrir Machete de Fórmulas</strong>
+            </a>`
+      }
+    </div>
+  `;
+  applyMath($main);
+}
+
+function renderMachete() {
+  const order = state.meta.bloques.flatMap((b) => b.uts);
+  const q = state.macheteSearch.trim().toLowerCase();
+  const orderedUnits = order
+    .map((ut) => state.teoria.find((x) => x.ut === ut))
+    .filter((t) => t && (state.macheteBlock === "all" || t.bloque === state.macheteBlock))
+    .filter((t) => {
+      if (!q) return true;
+      const hay = [t.code, t.title, ...(t.formulas || []).map((f) => `${f.name} ${f.meaning} ${f.intuition}`)].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+  const filterBtns = [
+    `<button class="btn btn-sm ${state.macheteBlock === "all" ? "btn-primary" : ""}" data-mblock="all">Todos los bloques</button>`,
+    ...state.meta.bloques.map(
+      (b) => `<button class="btn btn-sm ${state.macheteBlock === b.name ? "btn-primary" : ""}" data-mblock="${escapeHtml(b.name)}">${escapeHtml(b.name)}</button>`
+    ),
+  ].join("");
+
+  const listHtml = orderedUnits
+    .map(
+      (t) => `<div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem">
+          <div>
+            <span class="item-id">${escapeHtml(t.bloque)} · ${escapeHtml(t.code)}</span>
+            <h3 class="item-title">${escapeHtml(t.title)}</h3>
+          </div>
+          <div style="display:flex;gap:0.4rem">
+            <a href="#teoria/ut-${t.ut}" class="btn btn-sm" style="text-decoration:none">Ver teoría</a>
+            <a href="#ut-${t.ut}" class="btn btn-sm" style="text-decoration:none">Practicar</a>
+          </div>
+        </div>
+        ${(t.formulas || [])
+          .map(
+            (f) => `<div class="machete-item">
+              <div class="formula-name">${escapeHtml(f.name)}</div>
+              <div class="formula-math">$$${escapeHtml(f.latex)}$$</div>
+              <div class="md-body" style="font-size:0.86rem">${renderMarkdown(f.intuition)}</div>
+            </div>`
+          )
+          .join("")}
+      </div>`
+    )
+    .join("");
+
+  $main.innerHTML = `
+    <h1>Machete de Fórmulas (15 unidades)</h1>
+    <p class="muted" style="margin-top:-0.4rem">Todas las fórmulas esenciales por unidad, filtrables por bloque y traducidas al criollo.</p>
+    <input id="machete-search" class="search-input" type="search" placeholder="Filtrar fórmula o tema…" value="${escapeHtml(state.macheteSearch)}" />
+    <div class="filters">${filterBtns}</div>
+    ${listHtml || `<div class="card muted">No hay fórmulas que coincidan con el filtro actual.</div>`}
+  `;
+  applyMath($main);
+}
+
 function renderUnit(utNum) {
   const uMeta = state.meta.units.find((x) => x.ut === utNum);
   if (!uMeta) return renderDashboard();
 
+  const tItem = state.teoria.find((x) => x.ut === utNum);
   const pList = state.practica.filter((x) => x.ut === utNum);
   const dList = state.demo.filter((x) => x.ut === utNum);
   const mList = state.mc.filter((x) => x.ut === utNum);
 
   const curRaw = state.activeTab === "practica" ? pList : state.activeTab === "demo" ? dList : mList;
-  const filtered = filterList(curRaw);
+  const filtered = state.activeTab === "teoria" ? [] : filterList(curRaw);
 
   let html = `
     <div class="item-id">${escapeHtml(uMeta.bloque)}</div>
     <h1 style="margin-top:0.2rem">UT ${utNum} — ${escapeHtml(uMeta.name)}</h1>
 
     <div class="tabs">
+      <button class="tab-btn ${state.activeTab === "teoria" ? "active" : ""}" data-tab="teoria">0. Teoría</button>
       <button class="tab-btn ${state.activeTab === "practica" ? "active" : ""}" data-tab="practica">1. Práctica (${pList.length})</button>
       <button class="tab-btn ${state.activeTab === "demo" ? "active" : ""}" data-tab="demo">2. Desarrollo (${dList.length})</button>
       <button class="tab-btn ${state.activeTab === "mc" ? "active" : ""}" data-tab="mc">3. Multiple Choice (${mList.length})</button>
     </div>
+  `;
 
+  if (state.activeTab === "teoria") {
+    html += tItem ? renderTeoriaArticle(tItem) : `<div class="card muted">Sin teoría disponible para esta unidad.</div>`;
+    html += `<div style="margin-top:0.5rem"><a href="#teoria/machete" class="btn btn-sm" style="text-decoration:none">Ver Machete completo de fórmulas →</a></div>`;
+    $main.innerHTML = html;
+    applyMath($main);
+    return;
+  }
+
+  html += `
     <input id="search-box" class="search-input" type="search" placeholder="Buscar en esta pestaña…" value="${escapeHtml(state.search)}" />
 
     <div class="filters">
@@ -507,6 +746,10 @@ function route() {
   $backdrop.classList.add("hidden");
 
   if (hash === "#simulacro") return renderSimulacro();
+  if (hash === "#teoria") return renderTeoriaHome();
+  if (hash === "#teoria/machete") return renderMachete();
+  const mt = hash.match(/^#teoria\/ut-(\d+)$/);
+  if (mt) return renderTeoriaUnit(Number(mt[1]));
   const m = hash.match(/^#ut-(\d+)$/);
   if (m) return renderUnit(Number(m[1]));
   return renderDashboard();
@@ -541,6 +784,13 @@ $main.addEventListener("click", (e) => {
   const foBtn = e.target.closest("[data-forigin]");
   if (foBtn) {
     state.filterOrigin = foBtn.dataset.forigin;
+    route();
+    return;
+  }
+
+  const mbBtn = e.target.closest("[data-mblock]");
+  if (mbBtn) {
+    state.macheteBlock = mbBtn.dataset.mblock;
     route();
     return;
   }
@@ -612,11 +862,14 @@ $main.addEventListener("click", (e) => {
 });
 
 $main.addEventListener("input", (e) => {
-  if (e.target.id === "search-box") {
-    state.search = e.target.value;
+  if (e.target.id === "search-box" || e.target.id === "teoria-search" || e.target.id === "machete-search") {
+    const id = e.target.id;
     const pos = e.target.selectionStart;
+    if (id === "search-box") state.search = e.target.value;
+    else if (id === "teoria-search") state.teoriaSearch = e.target.value;
+    else state.macheteSearch = e.target.value;
     route();
-    const box = document.getElementById("search-box");
+    const box = document.getElementById(id);
     if (box) {
       box.focus();
       box.setSelectionRange(pos, pos);
@@ -699,13 +952,15 @@ window.addEventListener("hashchange", route);
 
 (async () => {
   try {
-    const [meta, practica, demo, mc] = await Promise.all([
+    const [meta, teoria, practica, demo, mc] = await Promise.all([
       fetchJson("/data/meta.json"),
+      fetchJson("/data/teoria.json"),
       fetchJson("/data/practica.json"),
       fetchJson("/data/demostraciones.json"),
       fetchJson("/data/mc.json"),
     ]);
     state.meta = meta;
+    state.teoria = teoria;
     state.practica = practica;
     state.demo = demo;
     state.mc = mc;
