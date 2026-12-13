@@ -42,3 +42,18 @@ Wiki web minimalista para preparar el examen final de **Física 2** (15 unidades
    npx wrangler secret put SYNC_PIN -c wrangler.local.jsonc
    npx wrangler deploy -c wrangler.local.jsonc
    ```
+
+### Despliegue automático (CI/CD con GitHub Actions)
+
+El workflow [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) automatiza la validación y el despliegue:
+
+- En cada `pull_request` y `push` a `main`, ejecuta `npm run ci:check` (genera tipos, corre `tsc --noEmit` y valida `wrangler deploy --dry-run` sin requerir secretos).
+- En cada `push` a `main` (o ejecución manual vía `workflow_dispatch`), aplica las migraciones pendientes en D1 (`--remote`) y despliega el Worker junto con `public/`.
+
+Secretos requeridos en **GitHub → Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN` — API Token de Cloudflare con permisos **Account → Workers Scripts → Edit** y **Account → D1 → Edit**.
+- `CLOUDFLARE_ACCOUNT_ID` — ID de la cuenta de Cloudflare.
+- `D1_DATABASE_ID` — UUID de la base de datos `fisica2-wiki-db`.
+
+`SYNC_PIN` continúa administrado directamente como secret del Worker en Cloudflare (validado vía `secrets.required` en `wrangler.example.jsonc`).
