@@ -15,6 +15,7 @@ IMG_MC_SRC = r"D:\CARRERA\FISICA 2\000AAA\_work\img_mc_v2"
 
 WIKI_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEORIA_SRC = os.path.join(WIKI_ROOT, "content", "teoria.json")
+PRACTICA_RES_SRC = os.path.join(WIKI_ROOT, "content", "practica_resolutions.json")
 DATA_DIR = os.path.join(WIKI_ROOT, "public", "data")
 IMG_DST = os.path.join(WIKI_ROOT, "public", "img")
 
@@ -76,7 +77,12 @@ def rewrite_obsidian_images(md_text: str):
     return out, imgs
 
 
-def parse_practica():
+def load_practica_resolutions():
+    data = json.load(open(PRACTICA_RES_SRC, encoding="utf-8"))
+    return {item["id"]: item for item in data}
+
+
+def parse_practica(res_map=None):
     lines = open(P_MD, encoding="utf-8").read().splitlines()
     items = []
     cur = None
@@ -124,7 +130,7 @@ def parse_practica():
         sol_raw = body_clean[idx:].strip()
         stmt_md, imgs = rewrite_obsidian_images(stmt_raw)
         sol_md, sol_imgs = rewrite_obsidian_images(sol_raw)
-        result.append({
+        item_obj = {
             "id": it["id"],
             "ut": it["ut"],
             "bloque": it["bloque"],
@@ -133,7 +139,10 @@ def parse_practica():
             "statement_md": stmt_md,
             "solution_md": sol_md,
             "images": imgs + sol_imgs,
-        })
+        }
+        if res_map and it["id"] in res_map:
+            item_obj["resolution"] = {"sections": res_map[it["id"]]["sections"]}
+        result.append(item_obj)
     return result
 
 
@@ -347,7 +356,8 @@ def main():
     os.makedirs(IMG_DST, exist_ok=True)
 
     teoria = load_teoria()
-    practica = parse_practica()
+    practica_res = load_practica_resolutions()
+    practica = parse_practica(practica_res)
     demos = parse_demos()
     mc_mod = parse_mc_modelos()
     mc_pdf = load_mc_pdfs()
@@ -414,6 +424,32 @@ def main():
         assert "fotometr" not in teoria_blob.lower(), "Fotometria found in teoria"
         assert not re.search(r"<(strong|em|sub|sup|span|br|div|p|code)\b", teoria_blob), "Raw HTML tag found in teoria"
         assert len(practica) == 40, f"Expected 40 practica, got {len(practica)}"
+        assert len(practica_res) == 40, f"Expected 40 practica_resolutions, got {len(practica_res)}"
+        assert set(practica_res.keys()) == {p["id"] for p in practica}, "Practica resolution IDs mismatch"
+        for p in practica:
+            res = p.get("resolution", {})
+            secs = res.get("sections", [])
+            assert len(secs) == 4, f"{p['id']} must have 4 sections, got {len(secs)}"
+            for s_idx, sec in enumerate(secs):
+                sec_sum = sec.get("summary", "").strip()
+                assert sec_sum and "\n" not in sec_sum, f"Invalid section summary in {p['id']} sec {s_idx}"
+                assert not re.search(r"[.!?]\s+[A-ZÁÉÍÓÚÑ]", sec_sum), f"Multi-sentence section summary in {p['id']}: {sec_sum}"
+                steps = sec.get("steps", [])
+                assert len(steps) >= 1, f"{p['id']} sec {s_idx} has no steps"
+                for st_idx, st in enumerate(steps):
+                    st_sum = st.get("summary", "").strip()
+                    assert st_sum and "\n" not in st_sum, f"Invalid step summary in {p['id']} sec {s_idx} step {st_idx}"
+                    assert not re.search(r"[.!?]\s+[A-ZÁÉÍÓÚÑ]", st_sum), f"Multi-sentence step summary in {p['id']}: {st_sum}"
+                    if s_idx == 0 and st_idx == 0:
+                        diag = st.get("diagram", {})
+                        svg = diag.get("svg", "").strip()
+                        cap = diag.get("caption", "").strip()
+                        assert cap, f"Missing diagram caption in {p['id']}"
+                        assert svg.startswith("<svg") and svg.endswith("</svg>"), f"Invalid SVG wrapper in {p['id']}"
+                        assert 'role="img"' in svg and "viewBox=" in svg and "aria-label=" in svg, f"SVG accessibility attrs missing in {p['id']}"
+                        assert "<script" not in svg.lower() and not re.search(r"\bon[a-z]+\s*=", svg, re.I), f"Unsafe SVG content in {p['id']}"
+                    else:
+                        assert st.get("content_md", "").strip(), f"Empty content_md in {p['id']} sec {s_idx} step {st_idx}"
         assert len(demos) == 23, f"Expected 23 demos, got {len(demos)}"
         for dm in demos:
             for field in ("prompt_md", "derivation_md"):
