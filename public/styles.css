@@ -14,6 +14,23 @@
   --err: #b91c1c;
   --err-soft: #fee2e2;
   --radius: 8px;
+  --fbd-bg: #f8fafc;
+  --fbd-border: #cbd5e1;
+  --fbd-axis: #64748b;
+  --fbd-grid: #e2e8f0;
+  --fbd-text: #0f172a;
+  --fbd-muted: #475569;
+  --fbd-force: #dc2626;
+  --fbd-field: #2563eb;
+  --fbd-vel: #0d9488;
+  --fbd-pos: #dc2626;
+  --fbd-neg: #2563eb;
+  --fbd-current: #d97706;
+  --fbd-ray: #7c3aed;
+  --fbd-heat: #ea580c;
+  --fbd-work: #15803d;
+  --fbd-area: rgba(37, 99, 235, 0.14);
+  --fbd-area-alt: rgba(21, 128, 61, 0.14);
 }
 
 [data-theme="dark"] {
@@ -31,6 +48,23 @@
   --warn-soft: #451a03;
   --err: #f87171;
   --err-soft: #450a0a;
+  --fbd-bg: #11161f;
+  --fbd-border: #334155;
+  --fbd-axis: #94a3b8;
+  --fbd-grid: #1e293b;
+  --fbd-text: #f1f5f9;
+  --fbd-muted: #cbd5e1;
+  --fbd-force: #f87171;
+  --fbd-field: #60a5fa;
+  --fbd-vel: #2dd4bf;
+  --fbd-pos: #f87171;
+  --fbd-neg: #60a5fa;
+  --fbd-current: #fbbf24;
+  --fbd-ray: #c084fc;
+  --fbd-heat: #fb923c;
+  --fbd-work: #4ade80;
+  --fbd-area: rgba(96, 165, 250, 0.18);
+  --fbd-area-alt: rgba(74, 222, 128, 0.18);
 }
 
 * { box-sizing: border-box; }
@@ -255,6 +289,109 @@ body {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--border);
+}
+
+.sol-structured {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.sol-section {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.95rem;
+}
+
+.sol-section-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.sol-section-summary {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.sol-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sol-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+}
+
+.sol-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.sol-step-badge {
+  display: inline-block;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sol-step-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.sol-step-body {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.fbd-figure {
+  margin: 0.6rem 0 0;
+  padding: 0.75rem;
+  background: var(--fbd-bg);
+  border: 1px solid var(--fbd-border);
+  border-radius: var(--radius);
+}
+
+.fbd-svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.fbd-caption {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .sol-section,
+  .sol-step,
+  .fbd-figure {
+    border: 1px solid CanvasText;
+  }
 }
 
 .mc-options {

@@ -521,6 +521,40 @@ function renderMachete() {
   applyMath($main);
 }
 
+function renderPracticaSolution(it) {
+  if (!it.resolution || !Array.isArray(it.resolution.sections)) {
+    return `<div class="md-body">${renderMarkdown(it.solution_md)}</div>`;
+  }
+  const sectionsHtml = it.resolution.sections
+    .map((sec) => {
+      const stepsHtml = (sec.steps || [])
+        .map((step) => {
+          const diagramHtml = step.diagram
+            ? `<figure class="fbd-figure">${step.diagram.svg}<figcaption class="fbd-caption">${escapeHtml(step.diagram.caption)}</figcaption></figure>`
+            : "";
+          const bodyHtml = step.content_md
+            ? `<div class="sol-step-body md-body">${renderMarkdown(step.content_md)}</div>`
+            : "";
+          return `<li class="sol-step">
+            <div class="sol-step-head">
+              <span class="sol-step-badge">${escapeHtml(step.label)}</span>
+              <p class="sol-step-summary">${escapeHtml(step.summary)}</p>
+            </div>
+            ${diagramHtml}
+            ${bodyHtml}
+          </li>`;
+        })
+        .join("");
+      return `<section class="sol-section">
+        <h4 class="sol-section-title">${escapeHtml(sec.title)}</h4>
+        <p class="sol-section-summary">${escapeHtml(sec.summary)}</p>
+        <ol class="sol-steps">${stepsHtml}</ol>
+      </section>`;
+    })
+    .join("");
+  return `<div class="sol-structured">${sectionsHtml}</div>`;
+}
+
 function renderUnit(utNum) {
   const uMeta = state.meta.units.find((x) => x.ut === utNum);
   if (!uMeta) return renderDashboard();
@@ -592,8 +626,8 @@ function renderUnit(utNum) {
           </div>
           <div class="item-meta">Fuente: ${escapeHtml(it.source)}</div>
           <div class="md-body">${renderMarkdown(it.statement_md)}</div>
-          <button class="btn btn-sm toggle-sol" style="margin-top:0.5rem">Ver resolución</button>
-          <div class="solution-box hidden md-body">${renderMarkdown(it.solution_md)}</div>
+          <button class="btn btn-sm toggle-sol" aria-expanded="false" data-closed-label="Ver resolución" style="margin-top:0.5rem">Ver resolución</button>
+          <div class="solution-box hidden">${renderPracticaSolution(it)}</div>
         </article>`
       )
       .join("");
@@ -799,7 +833,11 @@ $main.addEventListener("click", (e) => {
   if (solBtn) {
     const box = solBtn.nextElementSibling;
     box.classList.toggle("hidden");
-    solBtn.textContent = box.classList.contains("hidden") ? "Ver resolución" : "Ocultar";
+    const isOpen = !box.classList.contains("hidden");
+    const closedLabel = solBtn.dataset.closedLabel || (solBtn.textContent.includes("desarrollo") ? "Ver desarrollo" : "Ver resolución");
+    solBtn.dataset.closedLabel = closedLabel;
+    solBtn.setAttribute("aria-expanded", String(isOpen));
+    solBtn.textContent = isOpen ? "Ocultar" : closedLabel;
     return;
   }
 
