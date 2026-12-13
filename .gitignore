@@ -2,6 +2,7 @@ node_modules/
 .wrangler/
 .dev.vars
 wrangler.local.jsonc
+wrangler.ci.jsonc
 worker-configuration.d.ts
 *.log
 __pycache__/

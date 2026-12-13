@@ -14,6 +14,9 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "secrets": {
+    "required": ["SYNC_PIN"]
+  },
   "d1_databases": [
     {
       "binding": "DB",

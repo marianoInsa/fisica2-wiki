@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "db:migrate:local": "wrangler d1 migrations apply fisica2-wiki-db --local -c wrangler.local.jsonc",
     "dev": "wrangler dev -c wrangler.local.jsonc",
-    "deploy:dry": "wrangler deploy --dry-run -c wrangler.local.jsonc"
+    "deploy:dry": "wrangler deploy --dry-run -c wrangler.local.jsonc",
+    "ci:check": "wrangler types -c wrangler.example.jsonc && tsc --noEmit && wrangler deploy --dry-run -c wrangler.example.jsonc"
   },
   "devDependencies": {
     "typescript": "^5.7.3",
