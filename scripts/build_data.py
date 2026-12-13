@@ -175,11 +175,20 @@ def parse_demos():
         src_m = re.search(r"^- \*\*Fuente:\*\*\s*(.+)$", body, re.M)
         source = src_m.group(1).strip() if src_m else ""
         body_clean = re.sub(r"^- \*\*Fuente:\*\*.*\n?", "", body, flags=re.M).strip()
-        idx = body_clean.find("- **Punto de partida / Hipótesis:**")
-        if idx == -1:
-            raise ValueError(f"Could not find '- **Punto de partida / Hipótesis:**' in {it['id']}")
-        prompt_raw = body_clean[:idx].strip()
-        deriv_raw = body_clean[idx:].strip()
+        m_dev = re.search(r"(?m)^>\s*\*\*Desarrollo:\*\*\s*\n", body_clean)
+        if m_dev:
+            prompt_raw = body_clean[:m_dev.start()].strip()
+            deriv_block = body_clean[m_dev.end():].strip()
+        else:
+            m_start = re.search(r"(?m)^(?:>\s*)?(?=- \*\*Punto de partida / Hipótesis:\*\*)", body_clean)
+            if not m_start:
+                raise ValueError(f"Could not find '- **Punto de partida / Hipótesis:**' in {it['id']}")
+            prompt_raw = body_clean[:m_start.start()].strip()
+            deriv_block = body_clean[m_start.start():].strip()
+
+        deriv_raw = "\n".join(re.sub(r"^\s*>[ \t]?", "", ln) for ln in deriv_block.splitlines()).strip()
+        if not deriv_raw.startswith("- **Punto de partida / Hipótesis:**"):
+            raise ValueError(f"Unexpected derivation start in {it['id']}")
         prompt_md, imgs = rewrite_obsidian_images(prompt_raw)
         deriv_md, d_imgs = rewrite_obsidian_images(deriv_raw)
         result.append({
@@ -406,6 +415,10 @@ def main():
         assert not re.search(r"<(strong|em|sub|sup|span|br|div|p|code)\b", teoria_blob), "Raw HTML tag found in teoria"
         assert len(practica) == 40, f"Expected 40 practica, got {len(practica)}"
         assert len(demos) == 23, f"Expected 23 demos, got {len(demos)}"
+        for dm in demos:
+            for field in ("prompt_md", "derivation_md"):
+                assert not re.search(r"(?m)^\s*>", dm[field]), f"Blockquote prefix '>' leaked in {dm['id']}.{field}"
+                assert "**Desarrollo:**" not in dm[field], f"Dangling '**Desarrollo:**' leaked in {dm['id']}.{field}"
         assert len(mc_pdf) == 691, f"Expected 691 mc_pdf, got {len(mc_pdf)}"
         assert len(mc_mod) == 87, f"Expected 87 mc_mod, got {len(mc_mod)}"
         assert len(mc_all) == 778, f"Expected 778 mc_all, got {len(mc_all)}"
