@@ -521,6 +521,101 @@ function renderMachete() {
   applyMath($main);
 }
 
+function buildPracticaCopyText(it, unitName) {
+  const statement = String(it.statement_md || "")
+    .replace(/<img\b[^>]*>/gi, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  const images = it.images || [];
+  const imageNote = images.length
+    ? `> Nota: este ejercicio requiere adjuntar al mensaje ${images.length === 1 ? "la siguiente imagen" : "las siguientes imágenes"}: ${images
+        .map((name) => `\`${name}\``)
+        .join(", ")}.`
+    : "";
+
+  let resolution;
+  if (Array.isArray(it.resolution?.sections)) {
+    resolution = it.resolution.sections
+      .map((sec) => {
+        const parts = [`### ${sec.title}`, sec.summary];
+        for (const step of sec.steps || []) {
+          parts.push(step.summary ? `**${step.label}:** ${step.summary}` : `**${step.label}**`);
+          if (step.content_md) parts.push(step.content_md.trim());
+          if (step.diagram?.caption) parts.push(`> Diagrama: ${step.diagram.caption}`);
+        }
+        return parts.filter(Boolean).join("\n\n");
+      })
+      .join("\n\n");
+  } else {
+    resolution = String(it.solution_md || "").trim();
+  }
+
+  return [
+    `# Unidad ${it.ut}${unitName ? ` — ${unitName}` : ""}`,
+    `## Tema: ${it.title}`,
+    `## Enunciado\n${statement}`,
+    imageNote,
+    `## Resolución\n${resolution}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const field = Object.assign(document.createElement("textarea"), { value: text });
+  field.setAttribute("readonly", "");
+  field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand("copy");
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+const copyTimers = new WeakMap();
+let lastCopyMessage = "";
+
+function reportCopy(btn, ok) {
+  const status = btn.nextElementSibling;
+  clearTimeout(copyTimers.get(btn));
+  const message = ok ? "Copiado ✓" : "Error al copiar";
+  status.textContent = "";
+  status.dataset.state = ok ? "ok" : "failed";
+  btn.toggleAttribute("data-copied", ok);
+  btn.toggleAttribute("data-failed", !ok);
+  requestAnimationFrame(() => {
+    let announced = message;
+    if (announced === lastCopyMessage) announced += "\u00A0";
+    lastCopyMessage = announced;
+    status.textContent = announced;
+  });
+  copyTimers.set(
+    btn,
+    setTimeout(() => {
+      status.textContent = "";
+      delete status.dataset.state;
+      btn.removeAttribute("data-copied");
+      btn.removeAttribute("data-failed");
+    }, 2000)
+  );
+}
+
+async function copyPracticaText(btn, text) {
+  if (!text) return;
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    ok = true;
+  } catch {
+    ok = legacyCopy(text);
+  }
+  reportCopy(btn, ok);
+}
+
 function renderPracticaSolution(it) {
   if (!it.resolution || !Array.isArray(it.resolution.sections)) {
     return `<div class="md-body">${renderMarkdown(it.solution_md)}</div>`;
@@ -626,7 +721,11 @@ function renderUnit(utNum) {
           </div>
           <div class="item-meta">Fuente: ${escapeHtml(it.source)}</div>
           <div class="md-body">${renderMarkdown(it.statement_md)}</div>
-          <button class="btn btn-sm toggle-sol" aria-expanded="false" data-closed-label="Ver resolución" style="margin-top:0.5rem">Ver resolución</button>
+          <div class="practice-actions">
+            <button type="button" class="btn btn-sm toggle-sol" aria-expanded="false" data-closed-label="Ver resolución">Ver resolución</button>
+            <button type="button" class="btn btn-sm copy-practica" data-copy-id="${escapeHtml(it.id)}">Copiar</button>
+            <span class="copy-status" role="status"></span>
+          </div>
           <div class="solution-box hidden">${renderPracticaSolution(it)}</div>
         </article>`
       )
@@ -826,6 +925,15 @@ $main.addEventListener("click", (e) => {
   if (mbBtn) {
     state.macheteBlock = mbBtn.dataset.mblock;
     route();
+    return;
+  }
+
+  const copyBtn = e.target.closest(".copy-practica");
+  if (copyBtn) {
+    const item = state.practica.find((x) => x.id === copyBtn.dataset.copyId);
+    if (!item) return;
+    const unitName = state.meta.units.find((u) => u.ut === item.ut)?.name || "";
+    copyPracticaText(copyBtn, buildPracticaCopyText(item, unitName));
     return;
   }
 

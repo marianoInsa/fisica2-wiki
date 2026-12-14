@@ -285,6 +285,22 @@ body {
   border: 1px solid var(--border);
 }
 
+.practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+.copy-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ok);
+  transition: opacity 0.15s;
+}
+.copy-status:empty { opacity: 0; }
+.copy-status[data-state="failed"] { color: var(--err); }
+
 .solution-box {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
