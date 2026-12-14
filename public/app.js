@@ -939,7 +939,7 @@ $main.addEventListener("click", (e) => {
 
   const solBtn = e.target.closest(".toggle-sol");
   if (solBtn) {
-    const box = solBtn.nextElementSibling;
+    const box = solBtn.closest("article").querySelector(".solution-box");
     box.classList.toggle("hidden");
     const isOpen = !box.classList.contains("hidden");
     const closedLabel = solBtn.dataset.closedLabel || (solBtn.textContent.includes("desarrollo") ? "Ver desarrollo" : "Ver resolución");
