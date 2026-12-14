@@ -36,10 +36,15 @@
       </marker>
     </defs>
   </svg>
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-left">
-      <button id="menu-btn" class="icon-btn" aria-label="Abrir menú">☰</button>
+      <button id="menu-btn" class="icon-btn" aria-label="Cerrar menú lateral" aria-controls="sidebar" aria-expanded="true">✕</button>
       <a href="#dashboard" class="brand">Física 2 <span>Wiki Final</span></a>
+    </div>
+    <div id="nav-progress" class="nav-progress" title="Progreso general">
+      <span class="nav-progress-label">Progreso</span>
+      <progress id="nav-progress-bar" class="nav-progress-bar" max="100" value="0" aria-label="Progreso general"></progress>
+      <span id="nav-progress-pct" class="nav-progress-pct">0%</span>
     </div>
     <div class="topbar-right">
       <span id="sync-badge" class="badge badge-muted" title="Estado de sincronización">Solo local</span>

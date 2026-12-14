@@ -24,10 +24,61 @@ const $nav = document.getElementById("nav-tree");
 const $sidebar = document.getElementById("sidebar");
 const $backdrop = document.getElementById("backdrop");
 const $syncBadge = document.getElementById("sync-badge");
+const $topbar = document.getElementById("topbar");
+const $menuBtn = document.getElementById("menu-btn");
+const $navProgress = document.getElementById("nav-progress");
+const $navProgressBar = document.getElementById("nav-progress-bar");
+const $navProgressPct = document.getElementById("nav-progress-pct");
+const mobileNav = window.matchMedia("(max-width: 820px)");
 
 function setSyncBadge(text, cls) {
   $syncBadge.textContent = text;
   $syncBadge.className = `badge ${cls}`;
+}
+
+function syncTopbarHeight() {
+  document.documentElement.style.setProperty("--topbar-h", `${$topbar.getBoundingClientRect().height}px`);
+}
+new ResizeObserver(syncTopbarHeight).observe($topbar);
+syncTopbarHeight();
+
+function syncSidebarToggle() {
+  const open = mobileNav.matches
+    ? $sidebar.classList.contains("open")
+    : !$sidebar.classList.contains("collapsed");
+  $menuBtn.textContent = open ? "✕" : "☰";
+  $menuBtn.setAttribute("aria-label", open ? "Cerrar menú lateral" : "Abrir menú lateral");
+  $menuBtn.setAttribute("aria-expanded", String(open));
+}
+
+function closeMobileSidebar() {
+  $sidebar.classList.remove("open");
+  $backdrop.classList.add("hidden");
+  syncSidebarToggle();
+}
+
+mobileNav.addEventListener("change", () => {
+  $sidebar.classList.remove("open");
+  $backdrop.classList.add("hidden");
+  syncSidebarToggle();
+});
+syncSidebarToggle();
+
+function getAllItems() {
+  return [...state.teoria, ...state.practica, ...state.demo, ...state.mc];
+}
+
+function progressPct(stats) {
+  return stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
+}
+
+function refreshNavProgress() {
+  if (!state.meta) return;
+  const stats = countStats(getAllItems());
+  const pct = progressPct(stats);
+  $navProgressBar.value = pct;
+  $navProgressPct.textContent = `${pct}%`;
+  $navProgress.title = `Progreso general: ${stats.done}/${stats.total} (${pct}%)`;
 }
 
 function loadLocalProgress() {
@@ -40,6 +91,7 @@ function loadLocalProgress() {
 
 function saveLocalProgress() {
   localStorage.setItem("f2_progress", JSON.stringify(state.progress));
+  refreshNavProgress();
 }
 
 async function fetchJson(url) {
@@ -57,6 +109,7 @@ async function syncFromServer() {
     setSyncBadge(state.pin ? "Sincronizado (D1)" : "Solo lectura (sin PIN)", state.pin ? "badge-ok" : "badge-muted");
   } catch {
     state.progress = loadLocalProgress();
+    refreshNavProgress();
     setSyncBadge("Modo local", "badge-warn");
   }
 }
@@ -224,33 +277,32 @@ function renderStatusButtons(itemId, kind, unit) {
 }
 
 function renderDashboard() {
-  const allItems = [...state.teoria, ...state.practica, ...state.demo, ...state.mc];
+  const allItems = getAllItems();
   const g = countStats(allItems);
   const t = countStats(state.teoria);
   const p = countStats(state.practica);
   const d = countStats(state.demo);
   const m = countStats(state.mc);
-  const pct = (s) => (s.total ? Math.round((s.done / s.total) * 100) : 0);
 
   let html = `
     <h1>Progreso General</h1>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Avance total: ${g.done} / ${g.total} (${pct(g)}%)</strong>
+        <strong>Avance total: ${g.done} / ${g.total} (${progressPct(g)}%)</strong>
         <span class="muted">Repasar: ${g.review} · Pendiente: ${g.pending}</span>
       </div>
-      <div class="progress-track"><div class="progress-fill" style="width:${pct(g)}%"></div></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progressPct(g)}%"></div></div>
     </div>
 
     <div class="grid">
-      <a href="#teoria" class="card" style="text-decoration:none;color:inherit"><strong>0. Teoría</strong><div class="muted">${t.done}/${t.total} (${pct(t)}%)</div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct(t)}%"></div></div></a>
-      <div class="card"><strong>1. Práctica</strong><div class="muted">${p.done}/${p.total} (${pct(p)}%)</div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct(p)}%"></div></div></div>
-      <div class="card"><strong>2. Desarrollo</strong><div class="muted">${d.done}/${d.total} (${pct(d)}%)</div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct(d)}%"></div></div></div>
-      <div class="card"><strong>3. Multiple Choice</strong><div class="muted">${m.done}/${m.total} (${pct(m)}%)</div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct(m)}%"></div></div></div>
+      <a href="#teoria" class="card" style="text-decoration:none;color:inherit"><strong>0. Teoría</strong><div class="muted">${t.done}/${t.total} (${progressPct(t)}%)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progressPct(t)}%"></div></div></a>
+      <div class="card"><strong>1. Práctica</strong><div class="muted">${p.done}/${p.total} (${progressPct(p)}%)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progressPct(p)}%"></div></div></div>
+      <div class="card"><strong>2. Desarrollo</strong><div class="muted">${d.done}/${d.total} (${progressPct(d)}%)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progressPct(d)}%"></div></div></div>
+      <div class="card"><strong>3. Multiple Choice</strong><div class="muted">${m.done}/${m.total} (${progressPct(m)}%)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progressPct(m)}%"></div></div></div>
     </div>
 
     <h2>Por Bloque</h2>
@@ -260,8 +312,8 @@ function renderDashboard() {
           const bItems = allItems.filter((x) => x.bloque === b.name);
           const bs = countStats(bItems);
           return `<div class="card"><strong>${escapeHtml(b.name)}</strong>
-            <div class="muted">${bs.done}/${bs.total} (${pct(bs)}%)</div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct(bs)}%"></div></div></div>`;
+            <div class="muted">${bs.done}/${bs.total} (${progressPct(bs)}%)</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${progressPct(bs)}%"></div></div></div>`;
         })
         .join("")}
     </div>
@@ -277,9 +329,9 @@ function renderDashboard() {
             <div class="item-id">UT ${u.ut}</div>
             <strong>${escapeHtml(u.name)}</strong>
             <div class="muted" style="font-size:0.82rem;margin-top:0.25rem">
-              ${us.done}/${us.total} (${pct(us)}%) · T:${tDone ? "✓" : "·"} P:${u.counts.practica} D:${u.counts.demo} MC:${u.counts.mc}
+              ${us.done}/${us.total} (${progressPct(us)}%) · T:${tDone ? "✓" : "·"} P:${u.counts.practica} D:${u.counts.demo} MC:${u.counts.mc}
             </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct(us)}%"></div></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${progressPct(us)}%"></div></div>
           </a>`;
         })
         .join("")}
@@ -875,8 +927,8 @@ function renderSimulacro() {
 function route() {
   const hash = location.hash || "#dashboard";
   renderSidebar();
-  $sidebar.classList.remove("open");
-  $backdrop.classList.add("hidden");
+  refreshNavProgress();
+  closeMobileSidebar();
 
   if (hash === "#simulacro") return renderSimulacro();
   if (hash === "#teoria") return renderTeoriaHome();
@@ -1024,14 +1076,17 @@ $main.addEventListener("input", (e) => {
 });
 
 // Topbar & Sidebar controls
-document.getElementById("menu-btn").addEventListener("click", () => {
-  $sidebar.classList.toggle("open");
-  $backdrop.classList.toggle("hidden");
+$menuBtn.addEventListener("click", () => {
+  if (mobileNav.matches) {
+    const open = !$sidebar.classList.contains("open");
+    $sidebar.classList.toggle("open", open);
+    $backdrop.classList.toggle("hidden", !open);
+  } else {
+    $sidebar.classList.toggle("collapsed");
+  }
+  syncSidebarToggle();
 });
-$backdrop.addEventListener("click", () => {
-  $sidebar.classList.remove("open");
-  $backdrop.classList.add("hidden");
-});
+$backdrop.addEventListener("click", closeMobileSidebar);
 
 const savedTheme = localStorage.getItem("f2_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 document.documentElement.dataset.theme = savedTheme;
