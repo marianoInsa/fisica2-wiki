@@ -16,8 +16,13 @@ IMG_MC_SRC = r"D:\CARRERA\FISICA 2\000AAA\_work\img_mc_v2"
 WIKI_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEORIA_SRC = os.path.join(WIKI_ROOT, "content", "teoria.json")
 PRACTICA_RES_SRC = os.path.join(WIKI_ROOT, "content", "practica_resolutions.json")
+DEMOS_EXTRA_SRC = os.path.join(WIKI_ROOT, "content", "demos_extra.json")
+PRACTICA_EXTRA_SRC = os.path.join(WIKI_ROOT, "content", "practica_extra.json")
+MC_EXTRA_SRC = os.path.join(WIKI_ROOT, "content", "mc_extra.json")
+EXAMENES_SRC = os.path.join(WIKI_ROOT, "content", "examenes_reales.json")
 DATA_DIR = os.path.join(WIKI_ROOT, "public", "data")
 IMG_DST = os.path.join(WIKI_ROOT, "public", "img")
+ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 BLOQUES = [
     {"id": 1, "name": "1. Electricidad", "uts": [1, 2, 3, 4, 9]},
@@ -345,6 +350,65 @@ def load_teoria():
     return sorted(data, key=lambda x: x["ut"])
 
 
+def load_optional_json(path: str):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def validate_svg_diagram(diag: dict, label: str):
+    svg = (diag.get("svg") or "").strip()
+    cap = (diag.get("caption") or "").strip()
+    assert cap, f"Missing diagram caption in {label}"
+    assert svg.startswith("<svg") and svg.endswith("</svg>"), f"Invalid SVG wrapper in {label}"
+    assert 'role="img"' in svg and "viewBox=" in svg and "aria-label=" in svg, f"SVG accessibility attrs missing in {label}"
+    assert "<script" not in svg.lower() and not re.search(r"\bon[a-z]+\s*=", svg, re.I), f"Unsafe SVG content in {label}"
+
+
+def load_demos_extra():
+    out = []
+    for item in load_optional_json(DEMOS_EXTRA_SRC):
+        ut = item["ut"]
+        out.append({
+            **item,
+            "bloque": item.get("bloque") or UT_TO_BLOQUE[ut],
+            "images": item.get("images", []),
+        })
+    return out
+
+
+def load_practica_extra():
+    out = []
+    for item in load_optional_json(PRACTICA_EXTRA_SRC):
+        ut = item["ut"]
+        out.append({
+            **item,
+            "bloque": item.get("bloque") or UT_TO_BLOQUE[ut],
+            "images": item.get("images", []),
+        })
+    return out
+
+
+def load_mc_extra():
+    out = []
+    for item in load_optional_json(MC_EXTRA_SRC):
+        ut = item["ut"]
+        out.append({
+            **item,
+            "bloque": item.get("bloque") or UT_TO_BLOQUE[ut],
+            "origin": item.get("origin", "modelos"),
+            "correct_text": item.get("correct_text", ""),
+            "nota_moodle": item.get("nota_moodle"),
+            "images": item.get("images", []),
+        })
+    return out
+
+
+def load_examenes_reales():
+    return load_optional_json(EXAMENES_SRC)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -357,11 +421,17 @@ def main():
 
     teoria = load_teoria()
     practica_res = load_practica_resolutions()
-    practica = parse_practica(practica_res)
-    demos = parse_demos()
+    practica_base = parse_practica(practica_res)
+    practica_extra = load_practica_extra()
+    practica = practica_base + practica_extra
+    demos_base = parse_demos()
+    demos_extra = load_demos_extra()
+    demos = demos_base + demos_extra
     mc_mod = parse_mc_modelos()
     mc_pdf = load_mc_pdfs()
-    mc_all = mc_pdf + mc_mod
+    mc_extra = load_mc_extra()
+    mc_all = mc_pdf + mc_mod + mc_extra
+    examenes = load_examenes_reales()
 
     units_meta = []
     for ut in range(1, 16):
@@ -387,6 +457,8 @@ def main():
             "mc": len(mc_all),
             "mc_pdf": len(mc_pdf),
             "mc_modelos": len(mc_mod),
+            "mc_extra": len(mc_extra),
+            "examenes": len(examenes),
             "all": len(teoria) + len(practica) + len(demos) + len(mc_all),
         },
     }
@@ -401,6 +473,8 @@ def main():
         json.dump(demos, f, ensure_ascii=False, indent=2)
     with open(os.path.join(DATA_DIR, "mc.json"), "w", encoding="utf-8") as f:
         json.dump(mc_all, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(DATA_DIR, "examenes_reales.json"), "w", encoding="utf-8") as f:
+        json.dump(examenes, f, ensure_ascii=False, indent=2)
 
     print("Compiled:", json.dumps(meta["totals"], ensure_ascii=False))
 
@@ -423,9 +497,10 @@ def main():
         teoria_blob = json.dumps(teoria, ensure_ascii=False)
         assert "fotometr" not in teoria_blob.lower(), "Fotometria found in teoria"
         assert not re.search(r"<(strong|em|sub|sup|span|br|div|p|code)\b", teoria_blob), "Raw HTML tag found in teoria"
-        assert len(practica) == 40, f"Expected 40 practica, got {len(practica)}"
+        assert len(practica_base) == 40, f"Expected 40 practica_base, got {len(practica_base)}"
         assert len(practica_res) == 40, f"Expected 40 practica_resolutions, got {len(practica_res)}"
-        assert set(practica_res.keys()) == {p["id"] for p in practica}, "Practica resolution IDs mismatch"
+        assert set(practica_res.keys()) == {p["id"] for p in practica_base}, "Practica resolution IDs mismatch"
+        assert len(practica) == 40 + len(practica_extra), f"Unexpected practica count: {len(practica)}"
         for p in practica:
             res = p.get("resolution", {})
             secs = res.get("sections", [])
@@ -441,23 +516,34 @@ def main():
                     assert st_sum and "\n" not in st_sum, f"Invalid step summary in {p['id']} sec {s_idx} step {st_idx}"
                     assert not re.search(r"[.!?]\s+[A-ZÁÉÍÓÚÑ]", st_sum), f"Multi-sentence step summary in {p['id']}: {st_sum}"
                     if s_idx == 0 and st_idx == 0:
-                        diag = st.get("diagram", {})
-                        svg = diag.get("svg", "").strip()
-                        cap = diag.get("caption", "").strip()
-                        assert cap, f"Missing diagram caption in {p['id']}"
-                        assert svg.startswith("<svg") and svg.endswith("</svg>"), f"Invalid SVG wrapper in {p['id']}"
-                        assert 'role="img"' in svg and "viewBox=" in svg and "aria-label=" in svg, f"SVG accessibility attrs missing in {p['id']}"
-                        assert "<script" not in svg.lower() and not re.search(r"\bon[a-z]+\s*=", svg, re.I), f"Unsafe SVG content in {p['id']}"
+                        validate_svg_diagram(st.get("diagram", {}), p["id"])
                     else:
                         assert st.get("content_md", "").strip(), f"Empty content_md in {p['id']} sec {s_idx} step {st_idx}"
-        assert len(demos) == 23, f"Expected 23 demos, got {len(demos)}"
+        assert len(demos_base) == 23, f"Expected 23 demos_base, got {len(demos_base)}"
+        assert len(demos) == 23 + len(demos_extra), f"Unexpected demos count: {len(demos)}"
         for dm in demos:
+            assert (dm.get("title") or "").strip(), f"Empty title in {dm['id']}"
+            assert (dm.get("source") or "").strip(), f"Empty source in {dm['id']}"
+            assert (dm.get("prompt_md") or "").strip(), f"Empty prompt_md in {dm['id']}"
+            assert (dm.get("derivation_md") or "").strip(), f"Empty derivation_md in {dm['id']}"
+            assert dm["derivation_md"].startswith("- **Punto de partida / Hipótesis:**"), f"Unexpected derivation start in {dm['id']}"
             for field in ("prompt_md", "derivation_md"):
                 assert not re.search(r"(?m)^\s*>", dm[field]), f"Blockquote prefix '>' leaked in {dm['id']}.{field}"
                 assert "**Desarrollo:**" not in dm[field], f"Dangling '**Desarrollo:**' leaked in {dm['id']}.{field}"
         assert len(mc_pdf) == 691, f"Expected 691 mc_pdf, got {len(mc_pdf)}"
         assert len(mc_mod) == 87, f"Expected 87 mc_mod, got {len(mc_mod)}"
-        assert len(mc_all) == 778, f"Expected 778 mc_all, got {len(mc_all)}"
+        assert len(mc_all) == 691 + 87 + len(mc_extra), f"Unexpected mc_all count: {len(mc_all)}"
+        all_ids = []
+        for col in (teoria, practica, demos, mc_all):
+            for item in col:
+                iid = item["id"]
+                assert ID_RE.match(iid), f"Invalid item id: {iid}"
+                ut = item["ut"]
+                assert ut in range(1, 16), f"Invalid ut {ut} in {iid}"
+                assert item["bloque"] == UT_TO_BLOQUE[ut], f"Bloque mismatch in {iid}: {item['bloque']}"
+                all_ids.append(iid)
+        assert len(all_ids) == len(set(all_ids)), "Duplicate item IDs across datasets"
+        all_id_set = set(all_ids)
         for col in (practica, demos, mc_all):
             for item in col:
                 for im in item.get("images", []):
@@ -468,6 +554,9 @@ def main():
         actual_imgs = set(os.listdir(IMG_DST))
         assert referenced_imgs == actual_imgs, f"Orphan/missing imgs diff: {actual_imgs ^ referenced_imgs}"
         for q in mc_all:
+            assert q.get("origin") in ("pdf", "modelos"), f"Invalid origin in {q['id']}: {q.get('origin')}"
+            assert (q.get("question_md") or "").strip(), f"Empty question_md in {q['id']}"
+            assert (q.get("justification") or "").strip(), f"Empty justification in {q['id']}"
             opts = q.get("options", [])
             corr = q.get("correct", [])
             assert len(opts) >= 2, f"{q['id']} has < 2 options: {opts}"
@@ -476,10 +565,32 @@ def main():
             assert len(letters) == len(set(letters)), f"{q['id']} has duplicate option letters: {letters}"
             for c in corr:
                 assert c in letters, f"{q['id']} correct '{c}' not in {letters}"
-        for fn in ("meta.json", "teoria.json", "practica.json", "demostraciones.json", "mc.json"):
+        exam_ids = []
+        for ex in examenes:
+            ex_id = ex.get("id", "")
+            assert ID_RE.match(ex_id), f"Invalid exam id: {ex_id}"
+            exam_ids.append(ex_id)
+            assert (ex.get("title") or "").strip(), f"Empty exam title in {ex_id}"
+            assert (ex.get("date") or "").strip(), f"Empty exam date in {ex_id}"
+            assert ex.get("duration_min", 0) > 0, f"Invalid duration_min in {ex_id}"
+            assert ex.get("total_points", 0) > 0, f"Invalid total_points in {ex_id}"
+            ex_items = ex.get("items", [])
+            assert len(ex_items) >= 1, f"Empty items in {ex_id}"
+            assert abs(sum(it.get("points", 0) for it in ex_items) - ex["total_points"]) < 1e-6, f"Points sum mismatch in {ex_id}"
+            for idx_it, it in enumerate(ex_items, 1):
+                assert it.get("ut") in range(1, 16), f"Invalid ut in {ex_id} item {idx_it}"
+                assert (it.get("title") or "").strip(), f"Empty title in {ex_id} item {idx_it}"
+                assert (it.get("prompt_md") or "").strip(), f"Empty prompt_md in {ex_id} item {idx_it}"
+                assert (it.get("solution_md") or "").strip(), f"Empty solution_md in {ex_id} item {idx_it}"
+                if it.get("ref_id"):
+                    assert it["ref_id"] in all_id_set, f"Unknown ref_id {it['ref_id']} in {ex_id}"
+                if it.get("diagram"):
+                    validate_svg_diagram(it["diagram"], f"{ex_id} item {idx_it}")
+        assert len(exam_ids) == len(set(exam_ids)), "Duplicate exam IDs in examenes_reales"
+        for fn in ("meta.json", "teoria.json", "practica.json", "demostraciones.json", "mc.json", "examenes_reales.json"):
             txt = open(os.path.join(DATA_DIR, fn), encoding="utf-8").read().lower()
             assert "fotometría" not in txt and "candela" not in txt, f"Fotometria found in {fn}"
-        print("CHECK PASSED: 856 items, all images present, 0 Fotometria.")
+        print(f"CHECK PASSED: {meta['totals']['all']} items ({len(examenes)} examenes), all images present, 0 Fotometria.")
 
 
 if __name__ == "__main__":
