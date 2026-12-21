@@ -8,10 +8,10 @@
     "one_liner": "Estudia cargas eléctricas **quietas**, cómo se atraen o repelen entre sí, y el campo eléctrico $\\vec{E}$ que generan en el espacio.",
     "theory": [
       "**Carga eléctrica:** Hay dos tipos: positiva ($+$) y negativa ($-$). Regla de oro: *iguales se repelen, opuestas se atraen*. La carga **se conserva** (no se crea ni destruye, solo se transfiere; en sólidos los cuerpos se cargan ganando o cediendo electrones) y está **cuantizada** ($q = \\pm N e$, con $e = 1{,}602\\times 10^{-19}\\text{ C}$).",
-      "**Conductores vs. Aislantes:** En un *conductor* (metales) hay electrones libres que se mueven fácilmente; en equilibrio electrostático toda la carga neta se ubica en la superficie exterior y en el interior macizo (o cavidad sin cargas internas) el campo eléctrico es $\\vec{E} = \\vec{0}$. En un *aislante* los electrones están ligados y la carga puede distribuirse en todo el volumen (por ejemplo, en una esfera aislante uniforme $E_{\\text{int}} \\neq 0$).",
+      "**Conductores vs. Aislantes:** En un *conductor* (metales) hay electrones libres que se mueven fácilmente; en equilibrio electrostático toda la carga neta se ubica en la superficie exterior, en el interior macizo (o cavidad sin cargas internas) el campo eléctrico es $\\vec{E} = \\vec{0}$, y justo afuera el campo es **siempre perpendicular a la superficie** ($E = \\sigma/\\varepsilon_0$). En un *aislante* los electrones están ligados y la carga puede distribuirse en todo el volumen (por ejemplo, en una esfera aislante uniforme $E_{\\text{int}} \\neq 0$).",
       "**Ley de Coulomb y 3ª Ley de Newton:** Cuantifica la fuerza entre dos cargas puntuales. Cumple siempre el principio de acción y reacción: $\\vec{F}_{12} = -\\vec{F}_{21}$ (tienen igual módulo sin importar si $|q_1| \\neq |q_2|$). Cuando hay varias cargas, la fuerza neta o el campo neto se obtienen por **superposición vectorial**.",
-      "**Campo eléctrico ($\\vec{E}$) y movimiento de cargas:** Es la fuerza por unidad de carga de prueba: $\\vec{E} = \\vec{F}/q$. Las líneas de campo salen de cargas $+$ y entran en cargas $-$. Si $q > 0$, la fuerza $\\vec{F} = q\\vec{E}$ tiene el mismo sentido que $\\vec{E}$; si $q < 0$ (electrón), $\\vec{F}$ y $\\vec{a} = q\\vec{E}/m$ apuntan en **sentido opuesto** a $\\vec{E}$.",
-      "**Flujo eléctrico y Ley de Gauss:** Para una superficie abierta cualquiera, el flujo es $\\Phi_E = \\iint \\vec{E}\\cdot d\\vec{A}$ (para $\\vec{E}$ uniforme y plano, $E A \\cos\\theta$). La **Ley de Gauss** aplica solo a superficies **cerradas**: $\\Phi_E = \\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0$. Permite hallar $\\vec{E}$ rápido cuando hay simetría (esferas, hilos/cilindros infinitos y planos infinitos).",
+      "**Campo eléctrico ($\\vec{E}$) y líneas de campo:** Es la fuerza por unidad de carga de prueba: $\\vec{E} = \\vec{F}/q$. Las líneas de campo son tangentes a $\\vec{E}$ en cada punto, su densidad es proporcional a $|\\vec{E}|$, **nunca se cortan**, nacen en cargas $+$ y mueren en cargas $-$ (o en el infinito). Si $q > 0$, la fuerza $\\vec{F} = q\\vec{E}$ tiene el mismo sentido que $\\vec{E}$; si $q < 0$ (electrón), $\\vec{F}$ y $\\vec{a} = q\\vec{E}/m$ apuntan en **sentido opuesto** a $\\vec{E}$.",
+      "**Flujo eléctrico y Ley de Gauss:** Para una superficie abierta cualquiera, el flujo es $\\Phi_E = \\iint \\vec{E}\\cdot d\\vec{A}$ (para $\\vec{E}$ uniforme y plano, $E A \\cos\\theta$). La **Ley de Gauss** aplica solo a superficies **cerradas**: $\\Phi_E = \\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0$. Permite hallar $\\vec{E}$ rápido cuando hay simetría (esferas, hilos/cilindros infinitos y planos infinitos). Aplicando el **Teorema de la Divergencia**, se obtiene la **forma diferencial de Gauss**: $\\nabla\\cdot\\vec{E} = \\rho/\\varepsilon_0$.",
       "**Dipolo eléctrico:** Dos cargas $+q$ y $-q$ separadas una distancia $d$ forman un momento dipolar $\\vec{p} = q\\vec{d}$ (de $-q$ a $+q$). En un campo uniforme sufre un torque $\\vec{\\tau} = \\vec{p}\\times\\vec{E}$ (máximo a $90^\\circ$) y tiene energía potencial $U = -\\vec{p}\\cdot\\vec{E}$."
     ],
     "example": "Cuando te bajás del auto en un día seco y te da una patada al tocar la puerta, transferiste electrones por frotamiento. Pensá el **campo eléctrico** como el olor a asado que sale de una parrilla: está en el aire aunque nadie se acerque; cuando ponés una carga de prueba, sentís la fuerza según el signo de esa carga.",
@@ -30,8 +30,8 @@
       },
       {
         "name": "Flujo eléctrico y Ley de Gauss",
-        "latex": "\\Phi_E = \\iint \\vec{E}\\cdot d\\vec{A}, \\qquad \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}",
-        "meaning": "$\\Phi_E$ en $\\text{N}\\cdot\\text{m}^2/\\text{C}$. En Gauss la superficie debe ser **cerrada** y $Q_{\\text{enc}}$ es la carga neta adentro.",
+        "latex": "\\Phi_E = \\iint \\vec{E}\\cdot d\\vec{A}, \\qquad \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}, \\qquad \\nabla\\cdot\\vec{E} = \\frac{\\rho}{\\varepsilon_0}",
+        "meaning": "$\\Phi_E$ en $\\text{N}\\cdot\\text{m}^2/\\text{C}$. En Gauss la superficie debe ser **cerrada** y $Q_{\\text{enc}}$ es la carga neta adentro. La forma diferencial ($\\nabla\\cdot\\vec{E} = \\rho/\\varepsilon_0$) se deduce con el **Teorema de la Divergencia**.",
         "intuition": "Si achicás una esfera gaussiana a la mitad ($r \\to r/2$) manteniendo la misma $Q_{\\text{enc}}$, el flujo $\\Phi_E$ no cambia, pero el campo $E$ se cuadruplica."
       },
       {
@@ -39,12 +39,19 @@
         "latex": "E_{\\text{hilo}} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}, \\quad E_{\\text{plano}} = \\frac{\\sigma}{2\\varepsilon_0}, \\quad E_{\\text{esf.aisl.}}(r<R) = \\frac{\\rho r}{3\\varepsilon_0} = \\frac{k_e Q r}{R^3}",
         "meaning": "Entre dos placas paralelas opuestas $E = \\sigma/\\varepsilon_0$. Dipolo: $\\tau = pE\\sin\\theta$, $U = -\\vec{p}\\cdot\\vec{E}$.",
         "intuition": "En una esfera aislante uniforme el campo crece linealmente desde $0$ en el centro hasta la superficie; en una conductora adentro vale $0$ y salta a $\\sigma/\\varepsilon_0$ afuera."
+      },
+      {
+        "name": "Distribuciones continuas: hilo finito, anillo y disco",
+        "latex": "E_{\\text{hilo finito}}(y) = \\frac{k_e \\lambda L}{y\\sqrt{(L/2)^2 + y^2}}, \\quad E_{\\text{anillo}}(x) = \\frac{k_e Q x}{(x^2+a^2)^{3/2}}, \\quad E_{\\text{disco}}(x) = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{x^2+R^2}}\\right)",
+        "meaning": "Hilo de longitud $L$ a distancia $y$ equidistante de los extremos (si $L \\to \\infty$ recupera $E = \\frac{2k_e\\lambda}{y} = \\frac{\\lambda}{2\\pi\\varepsilon_0 y}$). Forma cartesiana (formulero): $E_x = \\frac{1}{4\\pi\\varepsilon_0}\\sum_i \\frac{Q_i(x-x_i)}{[(x-x_i)^2+(y-y_i)^2+(z-z_i)^2]^{3/2}}$.",
+        "intuition": "En el centro del anillo ($x=0$) el campo es nulo por simetría; si el disco es muy grande ($R \\to \\infty$), se reduce al plano infinito $\\sigma/(2\\varepsilon_0)$."
       }
     ],
     "tips": [
       "**Trampa de signo:** Si un electrón entra en la dirección de $\\vec{E}$, su aceleración $\\vec{a} = q\\vec{E}/m$ va en sentido **opuesto** a $\\vec{E}$ (frena o se desvía hacia el potencial mayor).",
       "**Conductor vs. Aislante:** Dentro de una esfera **conductora** en equilibrio $E = 0$; dentro de una esfera **aislante** uniformemente cargada $E = k_e Q r / R^3 \\neq 0$ (crece lineal con $r$).",
-      "**Punto de campo nulo:** Para dos cargas del **mismo signo**, el punto donde $\\vec{E}=0$ está entre ellas (más cerca de la menor en módulo); para **signos opuestos**, está afuera del segmento, del lado de la menor en módulo."
+      "**Punto de campo nulo:** Para dos cargas del **mismo signo**, el punto donde $\\vec{E}=0$ está entre ellas (más cerca de la menor en módulo); para **signos opuestos**, está afuera del segmento, del lado de la menor en módulo.",
+      "**Gauss diferencial (MC frecuente):** Para pasar de la Ley de Gauss integral a diferencial ($\\nabla\\cdot\\vec{E} = \\rho/\\varepsilon_0$) se emplea el **Teorema de la Divergencia** (no Stokes ni el rotor)."
     ]
   },
   {
@@ -58,7 +65,7 @@
       "**Campo electrostático conservativo:** El trabajo para mover una carga de $A$ a $B$ no depende del camino, solo de los extremos. En lenguaje formal, la circulación cerrada es nula ($\\oint \\vec{E}\\cdot d\\vec{l} = 0$) y el rotacional vale cero ($\\nabla\\times\\vec{E} = \\vec{0}$, válido **solo en electrostática**, no para campos inducidos por $d\\Phi_B/dt$).",
       "**Trabajo del campo vs. agente externo:** El trabajo hecho **por el campo eléctrico** es $W_{\\text{campo}, A\\to B} = -\\Delta U = -q(V_B - V_A)$. El trabajo que debe hacer un **agente externo** (llevando la carga sin cambiar su energía cinética) es el opuesto: $W_{\\text{ext}, A\\to B} = +\\Delta U = +q(V_B - V_A)$.",
       "**Potencial eléctrico ($V$):** Es la energía potencial por unidad de carga ($V = U/q$, en $\\text{V} = \\text{J/C}$). Es un **escalar** y en las fórmulas **SÍ se incluyen los signos** de todas las cargas. Por convención se toma $V(\\infty)=0$, excepto en distribuciones infinitas (como un plano o hilo infinito) donde $V(\\infty)$ diverge y solo tienen sentido las **diferencias de potencial** $\\Delta V$.",
-      "**Superficies equipotenciales y relación con $\\vec{E}$:** En una equipotencial todos los puntos tienen el mismo $V$: siempre son **perpendiculares** a las líneas de $\\vec{E}$, nunca se intersecan entre sí, y mover una carga sobre ellas requiere $W = 0$. El campo apunta hacia donde $V$ disminuye más rápido ($\\vec{E} = -\\nabla V$).",
+      "**Superficies equipotenciales y relación con $\\vec{E}$:** En una equipotencial todos los puntos tienen el mismo $V$: siempre son **perpendiculares** a las líneas de $\\vec{E}$, nunca se intersecan entre sí, y mover una carga sobre ellas requiere $W = 0$. El campo apunta hacia donde $V$ disminuye más rápido ($\\vec{E} = -\\nabla V$). Al combinar esta relación con Gauss diferencial surgen las **ecuaciones de Poisson** ($\\nabla^2 V = -\\rho/\\varepsilon_0$) y **de Laplace** ($\\nabla^2 V = 0$ en regiones libres de carga).",
       "**Conservación de la energía y efecto de las puntas:** Sin fuerzas externas, $\\Delta K + q\\Delta V = 0$: una carga $+q$ se acelera hacia menor $V$, mientras que una $-q$ se acelera hacia mayor $V$ ($1\\text{ eV} = 1{,}602\\times 10^{-19}\\text{ J}$). Si conectás dos esferas conductoras con un cable quedan al mismo potencial ($V_1=V_2$), por lo que la más chica concentra mayor campo y densidad de carga ($\\sigma_1/\\sigma_2 = R_2/R_1$)."
     ],
     "example": "Pensá el **potencial eléctrico $V$** como la *altura de una montaña*. Una carga positiva suelta rueda sola cuesta abajo (hacia menor $V$); subirla a mano cuesta trabajo externo positivo. Las **superficies equipotenciales** son senderos horizontales a la misma altura: caminar por ahí no cambia tu altura (trabajo $= 0$).",
@@ -78,13 +85,14 @@
       {
         "name": "Potenciales clásicos (esfera, anillo, plano, hilo)",
         "latex": "V_{\\text{esf.cond}}(r\\le R) = \\frac{k_e Q}{R}, \\quad V_{\\text{anillo}}(x) = \\frac{k_e Q}{\\sqrt{x^2+R^2}}, \\quad \\Delta V_{\\text{hilo}} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{r_A}{r_B}\\right)",
-        "meaning": "Plano infinito: $\\Delta V_{AB} = -\\frac{\\sigma}{2\\varepsilon_0}(x_B - x_A)$. Esfera aislante ($r\\le R$): $V(r) = \\frac{k_e Q}{2R}\\left(3 - \\frac{r^2}{R^2}\\right)$.",
+        "meaning": "Plano infinito (formulero): $\\Delta V_{\\sigma AB} = \\frac{\\sigma}{2\\varepsilon_0}(x_A - x_B)$. Hilo infinito: $\\Delta V_{AB} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(r_A/r_B)$ ($r_A \\ge r_B$). Dipolo lejano: $V = \\frac{k_e p\\cos\\theta}{r^2}$. Esfera aislante ($r\\le R$): $V(r) = \\frac{k_e Q}{2R}(3 - r^2/R^2)$. Poisson/Laplace: $\\nabla^2 V = -\\rho/\\varepsilon_0$ ($0$ si $\\rho=0$).",
         "intuition": "Adentro de una esfera conductora $\\vec{E}=0$, pero $V$ NO es cero: queda constante e igual al de la superficie."
       }
     ],
     "tips": [
       "**Pregunta fija:** $V = 0$ en un punto **NO implica** $\\vec{E} = 0$ (ejemplo: justo en el medio de un dipolo $+q, -q$, el potencial es $0$ pero el campo apunta fuerte hacia $-q$). Y viceversa: $\\vec{E}=0$ implica $V = \\text{cte}$, no necesariamente $0$.",
-      "**Plano infinito:** Si te piden el potencial absoluto en $P$ tomando $V(\\infty)=0$, el resultado diverge (es infinito); solo se puede calcular $\\Delta V$ entre dos puntos."
+      "**Plano infinito:** Si te piden el potencial absoluto en $P$ tomando $V(\\infty)=0$, el resultado diverge (es infinito); solo se puede calcular $\\Delta V$ entre dos puntos.",
+      "**Carga negativa en $\\vec{E}$ uniforme (Final 2026):** Al liberarse, una carga negativa se mueve en sentido opuesto a $\\vec{E}$, es decir, hacia puntos de **mayor potencial eléctrico** ($\\Delta V > 0$) y **menor energía potencial eléctrica** ($\\Delta U < 0$)."
     ]
   },
   {
@@ -96,10 +104,10 @@
     "one_liner": "Cómo almacenar energía en un campo eléctrico usando capacitores y cómo cambia todo al introducir un dieléctrico (con o sin batería).",
     "theory": [
       "**Capacitor y Capacidad ($C$):** Dos conductores enfrentados con cargas $+Q$ y $-Q$. La capacidad $C = Q/\\Delta V$ (en Farads, $\\text{F}$) **depende solo de la geometría y del material** entre las placas, nunca de $Q$ ni de $V$.",
-      "**Asociación de capacitores:** En **paralelo** comparten el mismo $\\Delta V$ y se suman directo ($C_{\\text{eq}} = C_1 + C_2$, dando la máxima capacidad y energía a $V$ fijo). En **serie** comparten la misma carga $Q$ y se suman las inversas ($1/C_{\\text{eq}} = 1/C_1 + 1/C_2$, quedando $C_{\\text{eq}}$ menor que la más chica).",
+      "**Asociación de capacitores:** En **paralelo** comparten el mismo $\\Delta V$ y se suman directo ($C_{\\text{eq}} = C_1 + C_2$, dando la máxima capacidad y energía a $V$ fijo). En **serie** comparten la misma carga $Q$ y se suman las inversas ($1/C_{\\text{eq}} = 1/C_1 + 1/C_2$, quedando $C_{\\text{eq}}$ menor que la más chica). Método práctico: identificar nodos y ramas, reducir primero los capacitores en serie dentro de cada rama y luego asociar en paralelo los que comparten dos nodos.",
       "**Dieléctricos ($\\kappa = \\varepsilon_r$) — ¡Batería conectada vs. desconectada!:** Un aislante entre placas se polariza oponiéndose parcialmente al campo de las cargas libres, multiplicando la capacidad ($C = \\kappa C_0$). Pero lo que pasa con $E$, $V$, $Q$ y $U$ depende de la conexión:\n- **Batería desconectada ($Q = \\text{cte}$):** baja el campo ($E = E_0/\\kappa$), baja el voltaje ($V = V_0/\\kappa$) y **disminuye la energía** ($U = U_0/\\kappa$).\n- **Batería conectada ($V = \\text{cte}$):** el campo $E = V/d$ **se mantiene constante** ($E = E_0$), la batería entrega más carga ($Q = \\kappa Q_0$) y **aumenta la energía** ($U = \\kappa U_0$).",
       "**Dieléctricos parciales:** Si el espacio entre placas se divide en capas a lo largo de $d$ (en **serie** con el aire u otro dieléctrico), se suman las inversas; si se divide en bloques a lo largo del área $A$ (en **paralelo**), se suman directo (el paralelo da siempre mayor $C_{\\text{eq}}$).",
-      "**Vectores $\\vec{P}$ y $\\vec{D}$, y rigidez dieléctrica:** La polarización $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$ (con $\\kappa = 1 + \\chi_e$) decrece linealmente si baja $\\vec{E}$ en medios lineales. El desplazamiento eléctrico $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon\\vec{E}$ permite aplicar Gauss mirando solo cargas libres: $\\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}$. La *rigidez dieléctrica* es el $E_{\\text{máx}}$ antes de la ruptura (chispa)."
+      "**Vectores $\\vec{P}$ y $\\vec{D}$, polarización y rigidez dieléctrica:** Un dieléctrico puede ser **polar** (dipolos permanentes, como el agua, que se orientan parcialmente con $\\vec{E}$) o **no polar** (dipolos inducidos por el campo externo). En ambos casos aparecen en las caras del dieléctrico **cargas ligadas de polarización ($\\sigma_p$) de signo opuesto** a la placa adyacente, reduciendo el campo interno. La polarización $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$ (con $\\kappa = 1 + \\chi_e$) decrece linealmente si baja $\\vec{E}$ en medios lineales. El desplazamiento eléctrico $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon\\vec{E}$ permite aplicar Gauss mirando solo cargas libres: $\\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}$. La *rigidez dieléctrica* es el $E_{\\text{máx}}$ antes de la ruptura (chispa)."
     ],
     "example": "Un capacitor es como un tanque de agua a presión: la capacidad $C$ es el tamaño del tanque. Si metés un dieléctrico con la **canilla cerrada** (batería desconectada), la presión $V$ baja; si la **canilla queda abierta** (batería conectada a $V$ fijo), entra más carga $Q$ al tanque.",
     "formulas": [
@@ -117,14 +125,16 @@
       },
       {
         "name": "Dieléctricos: vectores D, P y Gauss libre",
-        "latex": "\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon\\vec{E}, \\quad \\vec{P} = \\chi_e\\varepsilon_0\\vec{E}, \\quad \\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}",
-        "meaning": "Densidad superficial de carga ligada (de polarización): $\\sigma_p = (1 - 1/\\kappa)\\sigma_f$.",
+        "latex": "\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon\\vec{E}, \\quad \\vec{P} = \\chi_e\\varepsilon_0\\vec{E}, \\quad \\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}, \\quad \\oint \\vec{P}\\cdot d\\vec{S} = -Q_p",
+        "meaning": "$\\varepsilon = \\varepsilon_0\\varepsilon_r$ y $\\chi_e = \\varepsilon_r - 1$. Densidad superficial de carga ligada (de polarización): $\\sigma_p = (1 - 1/\\kappa)\\sigma_f$.",
         "intuition": "$\\vec{D}$ ignora las cargas ligadas del aislante y solo cuenta las cargas libres que pusiste en las placas."
       }
     ],
     "tips": [
       "**¡Ojo con serie vs. paralelo!:** Los capacitores se combinan **al revés** que las resistencias: en paralelo se suman directo ($C_{\\text{eq}} = \\sum C_i$); en serie se suman las inversas.",
-      "**Trampa clásica de variación de $d$:** Si duplicás la distancia $d$ con la batería **conectada** ($V=\\text{cte}$), entonces $C$ cae a la mitad, $E = V/d$ cae a la mitad y $Q$ cae a la mitad."
+      "**Trampa clásica de variación de $d$:** Si duplicás la distancia $d$ con la batería **conectada** ($V=\\text{cte}$), entonces $C$ cae a la mitad, $E = V/d$ cae a la mitad y $Q$ cae a la mitad.",
+      "**Gráfico $\\Delta V$ vs. $q$:** Como $\\Delta V = q/C$, la **pendiente** de la recta es $1/C$ (no $C$), y el área bajo la curva es la energía $U = \\frac{1}{2}q\\Delta V$.",
+      "**Capacitor descargado:** Si se inserta un dieléctrico en un condensador **descargado** ($\\vec{E}=0$), el dieléctrico **no se polariza**."
     ]
   },
   {
@@ -135,19 +145,19 @@
     "bloque": "1. Electricidad",
     "one_liner": "Cargas en movimiento por conductores: corriente, velocidad de arrastre, Ley de Ohm, Kirchhoff y transitorios en circuitos RC.",
     "theory": [
-      "**Corriente ($I$) y velocidad de arrastre ($v_d$):** La corriente instantánea es $I = dQ/dt$ (en Amperes, $\\text{A} = \\text{C/s}$). Microscópicamente $I = \\int \\vec{J}\\cdot d\\vec{A}$ y $\\vec{J} = n q \\vec{v}_d$ (para $J$ uniforme: $I = n|q|v_d A$), donde $v_d$ es muy lenta (fracción de $\\text{mm/s}$).",
-      "**Ley de Ohm y temperatura:** Macroscópicamente $V = I R$ (con $R = \\rho L/A$); microscópicamente $\\vec{J} = \\sigma\\vec{E}$ (con $\\sigma = 1/\\rho$). En metales, la resistividad y la resistencia crecen con la temperatura: $R(T) = R_0[1 + \\alpha(T - T_0)]$.",
+      "**Corriente ($I$), velocidad de arrastre ($v_d$) y continuidad:** La corriente instantánea es $I = dQ/dt$ (en Amperes, $\\text{A} = \\text{C/s}$). Microscópicamente $I = \\int \\vec{J}\\cdot d\\vec{A}$ y $\\vec{J} = n q \\vec{v}_d$ (para $J$ uniforme: $I = n|q|v_d A$), donde $v_d$ es muy lenta (fracción de $\\text{mm/s}$) y el número de portadores por unidad de volumen en metales se estima como $N = \\frac{\\delta}{P_{\\text{mol}}}N_A$. La **ecuación de continuidad** expresa la conservación local de la carga: $\\nabla\\cdot\\vec{J} = -\\partial\\rho/\\partial t$.",
+      "**Ley de Ohm, modelo clásico y temperatura:** Macroscópicamente $V = I R$ (con $R = \\rho L/A$); microscópicamente $\\vec{J} = \\sigma\\vec{E}$ o $\\vec{E} = \\rho\\vec{J}$ (con $\\sigma = 1/\\rho$). En el **modelo clásico del conductor**, los choques con la red frenan a los portadores (tiempo medio de relajación $\\tau$, velocidad límite proporcional a $E$; en modelo con fuerza viscosa $-kv$, $v_{\\text{lím}} = qE/k$). En metales, la resistividad y resistencia crecen con la temperatura: $R(T) = R_0[1 + \\alpha(T - T_0)]$; en cambio, en **semiconductores $\\alpha < 0$** (su resistencia **disminuye** al aumentar $T$ porque se liberan más portadores).",
       "**Asociación y Potencia (Ley de Joule):** En **serie** igual $I$, $R_{\\text{eq}} = R_1 + R_2$; en **paralelo** igual $V$, $1/R_{\\text{eq}} = 1/R_1 + 1/R_2$. La potencia disipada en una resistencia es $P = V I = I^2 R = V^2/R$ (calor $U = I^2 R t$).",
       "**Fem ($\\mathcal{E}$) y batería real:** Una fuente real tiene resistencia interna $r$. Si **entrega corriente** (descarga), su tensión en bornes es $V_{ab} = \\mathcal{E} - I r$; si **recibe corriente** (se está cargando), es $V_{ab} = \\mathcal{E} + I r$. En circuito simple, $I = \\mathcal{E}/(R+r)$ e $I_{\\text{cc}} = \\mathcal{E}/r$.",
-      "**Leyes de Kirchhoff:** 1) *Nodos:* $\\sum I_{\\text{entran}} = \\sum I_{\\text{salen}}$ (conservación de carga). 2) *Mallas:* $\\sum \\Delta V = 0$ (conservación de energía; exige que no haya flujo magnético variable $d\\Phi_B/dt = 0$). Al recorrer en el sentido de la corriente, una resistencia cae $-I R$; de $-$ a $+$ en una fem sube $+\\mathcal{E}$.",
+      "**Leyes de Kirchhoff:** 1) *Nodos:* $\\sum I_{\\text{entran}} = \\sum I_{\\text{salen}}$ (conservación de carga). 2) *Mallas:* $\\sum \\Delta V = 0$ (conservación de energía; exige que no haya flujo magnético variable $d\\Phi_B/dt = 0$). Convención del formulero al recorrer la malla: atravesar una resistencia $R$ a favor de $I$ aporta $-I R$ (en contra $+I R$); pasar de $-$ a $+$ en una fuente aporta $+\\mathcal{E}$ (de $+$ a $-$ aporta $-\\mathcal{E}$).",
       "**Circuito RC (carga y descarga):** Carga y corriente varían exponencialmente con constante de tiempo $\\tau = R C$. En $t = 0^+$ un capacitor descargado se comporta como **cortocircuito** ($V_C = 0$); en $t \\to \\infty$ se comporta como **circuito abierto** ($I = 0$)."
     ],
     "example": "Imaginá una cañería: la **fem ($\\mathcal{E}$)** es la bomba, la **corriente ($I$)** es el caudal, la **resistencia ($R$)** es un estrechamiento que calienta el caño (Ley de Joule). En un circuito **RC**, llenar el tanque (capacitor) es rápido al principio y se va frenando exponencialmente hasta quedar lleno.",
     "formulas": [
       {
         "name": "Corriente, Ohm y variación térmica",
-        "latex": "I = \\frac{dQ}{dt} = n|q|v_d A, \\quad V = IR, \\quad R = \\rho\\frac{L}{A}, \\quad R(T) = R_0[1+\\alpha(T-T_0)]",
-        "meaning": "Densidad de corriente: $\\vec{J} = \\sigma\\vec{E}$ con $\\sigma = 1/\\rho$. En campo uniforme en cable: $E = V/L$.",
+        "latex": "I = \\frac{dQ}{dt} = n|q|v_d A, \\quad V = IR, \\quad R = \\rho\\frac{L}{A}, \\quad R(T) = R_0[1+\\alpha(T-T_0)], \\quad \\vec{E} = \\rho\\vec{J}, \\quad \\nabla\\cdot\\vec{J} = -\\frac{\\partial\\rho}{\\partial t}",
+        "meaning": "Densidad de corriente: $\\vec{J} = \\sigma\\vec{E}$ con $\\sigma = 1/\\rho$. En campo uniforme en cable: $E = V/L$. Portadores (formulero): $N = \\frac{\\delta}{P_{\\text{mol}}}N_A$; en semiconductores $\\alpha < 0$.",
         "intuition": "Cable más largo = más $R$; cable más grueso = menos $R$; más caliente (en metales) = más $R$."
       },
       {
@@ -165,7 +175,8 @@
     ],
     "tips": [
       "**Regla rápida de RC:** Para hallar la corriente inicial ($t = 0^+$), reemplazá el capacitor descargado por un cable recto (cortocircuito). Para el estado final ($t \\to \\infty$), abrilo como una llave abierta.",
-      "**Ojo con mA en gráficos $V$ vs. $I$:** La pendiente de $V = \\mathcal{E} - I r$ da $-r$. Si el eje de corriente está en $\\text{mA}$, pasá a Amperes antes de dividir para obtener Ohms."
+      "**Ojo con mA en gráficos $V$ vs. $I$:** La pendiente de $V = \\mathcal{E} - I r$ da $-r$. Si el eje de corriente está en $\\text{mA}$, pasá a Amperes antes de dividir para obtener Ohms.",
+      "**Máxima energía entregada:** Para maximizar el porcentaje de energía que una batería entrega a un equipo externo, su resistencia interna $r$ debe ser **tan baja como sea posible**."
     ]
   },
   {
@@ -180,7 +191,7 @@
       "**Fuerza de Lorentz completa:** Sobre una carga $q$ actúan el campo eléctrico y el magnético: $\\vec{F} = q(\\vec{E} + \\vec{v}\\times\\vec{B})$. La parte magnética es $\\vec{F}_m = q\\vec{v}\\times\\vec{B}$, de módulo $F_m = |q| v B \\sin\\theta$ (es cero si $v=0$ o si $\\vec{v} \\parallel \\vec{B}$). La regla de la mano derecha da el sentido directo para $q>0$, y **se invierte si $q<0$**.",
       "**Trabajo nulo y movimiento circular/helicoidal:** Como $\\vec{F}_m \\perp \\vec{v}$, **el campo magnético estático NO hace trabajo** ($W=0$), no cambia la rapidez ni la energía cinética. Si $\\vec{v} \\perp \\vec{B}$ describe un círculo; si entra oblicuo, describe una hélice usando $v_\\perp = v\\sin\\theta$. El período y frecuencia de ciclotrón **no dependen de $v$ ni de $R$**.",
       "**Selector de velocidades y espectrómetro de masas:** Con $\\vec{E} \\perp \\vec{B}$ cruzados, pasan sin desviarse solo las cargas con $v = E/B$ (sin importar $m$ ni $q$). Luego en otro campo $B'$, el radio de giro $R = \\frac{m v}{|q| B'}$ separa isótopos proporcionalmente a su masa.",
-      "**Cables, torque magnético y Efecto Hall:** Un tramo recto en $\\vec{B}$ uniforme sufre $\\vec{F} = I\\vec{L}\\times\\vec{B}$ (sobre cualquier espira cerrada en $\\vec{B}$ uniforme, $\\vec{F}_{\\text{neta}} = \\vec{0}$). Una bobina de momento dipolar $\\vec{\\mu} = N I \\vec{A}$ siente torque $\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}$ ($\\theta$ entre la **normal** al plano y $\\vec{B}$) y energía $U = -\\vec{\\mu}\\cdot\\vec{B}$. Al pasar corriente por una placa conductora o **semiconductora** en $\\vec{B}$, aparece un voltaje transversal (**Efecto Hall**) cuyo signo revela el signo de los portadores."
+      "**Cables, torque magnético y Efecto Hall:** Un tramo recto en $\\vec{B}$ uniforme sufre $\\vec{F} = I\\vec{L}\\times\\vec{B}$ (sobre cualquier espira cerrada en $\\vec{B}$ uniforme, $\\vec{F}_{\\text{neta}} = \\vec{0}$ porque $\\oint d\\vec{l} = \\vec{0}$). Una bobina de momento dipolar $\\vec{\\mu} = N I \\vec{A}$ siente torque $\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}$ ($\\theta$ entre la **normal** al plano y $\\vec{B}$) y energía $U = -\\vec{\\mu}\\cdot\\vec{B}$. Al pasar corriente por una placa conductora o **semiconductora** en $\\vec{B}$, aparece un voltaje transversal (**Efecto Hall**) cuyo signo revela el signo de los portadores."
     ],
     "example": "Patinando sobre hielo, alguien te tira con una soga desde un poste central siempre de costado: no te hace ir más rápido ni más lento, solo te dobla la trayectoria en círculo. Eso hace $\\vec{B}$ con una carga móvil.",
     "formulas": [
@@ -193,13 +204,13 @@
       {
         "name": "Movimiento circular/helicoidal y Ciclotrón",
         "latex": "R = \\frac{m v_\\perp}{|q| B}, \\qquad T = \\frac{2\\pi m}{|q| B}, \\qquad f = \\frac{|q| B}{2\\pi m}, \\qquad v_{\\text{sel}} = \\frac{E}{B}",
-        "meaning": "En movimiento helicoidal $v_\\perp = v\\sin\\theta$ y paso $p = v_\\parallel T$.",
+        "meaning": "En movimiento helicoidal $v_\\perp = v\\sin\\theta$ y paso $p = v_\\parallel T$. Relaciones del formulero: $T = 2\\pi/\\omega = 1/f$ y fuerza centrípeta $F_c = mv^2/R$.",
         "intuition": "Si duplicás la velocidad $v$, el radio $R$ se duplica, pero la partícula tarda exactamente el mismo tiempo $T$ en dar una vuelta."
       },
       {
         "name": "Cable, torque en espira y Efecto Hall",
-        "latex": "\\vec{F} = I\\vec{L}\\times\\vec{B}, \\quad \\tau = NIAB\\sin\\theta, \\quad |V_H| = \\frac{I B}{n |q| t} = |R_H|\\frac{IB}{t}, \\quad R_H = \\frac{1}{nq}",
-        "meaning": "$t$ es el espesor de la placa paralelo a $\\vec{B}$ ($V_H$ **no depende del ancho** $w$). $\\theta$ en $\\tau$ es el ángulo entre la **normal** de la espira y $\\vec{B}$.",
+        "latex": "d\\vec{F} = I\\,d\\vec{l}\\times\\vec{B}, \\quad \\vec{F} = I\\vec{L}\\times\\vec{B}, \\quad \\tau = NIAB\\sin\\theta, \\quad |V_H| = \\frac{I B}{n |q| t} = |R_H|\\frac{IB}{t}, \\quad R_H = \\frac{1}{nq}",
+        "meaning": "$t$ es el espesor de la placa paralelo a $\\vec{B}$ ($V_H$ **no depende del ancho** $w$). Forma del formulero: $V_H = R_H B d I / A$ (como $A = d\\cdot t$, equivale a $R_H I B / t$) y momento dipolar $\\vec{\\mu} = I\\vec{A}$. $\\theta$ en $\\tau$ es el ángulo entre la **normal** de la espira y $\\vec{B}$.",
         "intuition": "Para igual corriente $I$, portadores $+$ y $-$ se desvían hacia el **mismo borde**, pero dejan signos de voltaje Hall opuestos."
       }
     ],
@@ -218,8 +229,9 @@
     "theory": [
       "**Biot-Savart vs. Ley de Ampère:** Toda corriente crea $\\vec{B}$ (Oersted). La **Ley de Biot-Savart** sirve siempre (espiras, arcos, tramos finitos); los tramos rectos alineados con el punto $P$ dan $d\\vec{l}\\times\\hat{r} = \\vec{0}$ y no aportan. La **Ley de Ampère** ($\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}$) es el atajo para **alta simetría**: cable recto infinito, cilindro macizo, solenoide largo, toroide y lámina infinita.",
       "**Cable recto largo y cilindro macizo:** Un cable recto crea líneas circulares (pulgar en $I$, dedos en $\\vec{B}$). En un **cable cilíndrico macizo** de radio $R$ con corriente uniforme, $B$ crece linealmente desde $0$ en el centro hasta ser **máximo en la superficie ($r = R$)**, y afuera cae como $1/r$.",
-      "**Espira circular, solenoide y toroide:** En el centro de una espira de $N$ vueltas vale $B = \\frac{\\mu_0 N I}{2 R}$ (¡sin $\\pi$ en el denominador!). En un **solenoide largo ideal** el campo interior es uniforme ($B = \\mu_0 n I$) y afuera es prácticamente nulo. En un **toroide** el campo es puramente tangencial, queda confinado adentro ($B = \\frac{\\mu_0 N I}{2\\pi r}$) y afuera vale $0$.",
-      "**Fuerza entre dos conductores paralelos:** Corrientes paralelas en el **mismo sentido se atraen**; en **sentido opuesto se repelen**. Esta fuerza sirve para definir el Ampere."
+      "**Espira circular, solenoide y toroide:** En el centro de una espira de $N$ vueltas vale $B = \\frac{\\mu_0 N I}{2 R}$ (¡sin $\\pi$ en el denominador!), y a lo largo de su eje vale $B_x = \\frac{\\mu_0 I R^2}{2(R^2+x^2)^{3/2}}$ (la espira se comporta como un imán cuyo polo Norte es la cara por donde sale $\\vec{B}$). En un **solenoide largo ideal** el campo interior es uniforme ($B = \\mu_0 n I$) y afuera es prácticamente nulo. En un **toroide** el campo es puramente tangencial, queda confinado adentro ($B = \\frac{\\mu_0 N I}{2\\pi r}$) y afuera vale $0$.",
+      "**Fuerza entre dos conductores paralelos:** Corrientes paralelas en el **mismo sentido se atraen**; en **sentido opuesto se repelen**. Esta fuerza define al Ampere internacional: $1\\text{ A}$ genera $F/L = 2\\times 10^{-7}\\text{ N/m}$ entre dos conductores rectos infinitos paralelos separados $1\\text{ m}$ en el vacío.",
+      "**Ley de Gauss magnética y Corriente de desplazamiento:** Como las líneas de $\\vec{B}$ son siempre cerradas (sin monopolos), $\\oint \\vec{B}\\cdot d\\vec{A} = 0$. Además, la Ley de Ampère original rige solo para **corrientes estacionarias**; en un capacitor que se carga o descarga (no estacionario), se completa con la **corriente de desplazamiento** $I_d = \\varepsilon_0\\,d\\Phi_E/dt$ (desarrollada en UT 10)."
     ],
     "example": "Un **solenoide** es un túnel de alambre que concentra todas las líneas magnéticas adentro como un electroimán que podés prender y apagar. En un **toroide** (forma de dona), cerrás el túnel sobre sí mismo para que no se escape nada de campo hacia afuera.",
     "formulas": [
@@ -237,14 +249,15 @@
       },
       {
         "name": "Arco, espira circular, solenoide y toroide",
-        "latex": "B_{\\text{arco}} = \\frac{\\mu_0 I \\theta}{4\\pi R}, \\quad B_{\\text{centro espira}} = \\frac{\\mu_0 N I}{2R}, \\quad B_{\\text{sol}} = \\mu_0 n I, \\quad B_{\\text{tor}} = \\frac{\\mu_0 N I}{2\\pi r}",
-        "meaning": "Eje de espira: $B_x = \\frac{\\mu_0 N I R^2}{2(x^2+R^2)^{3/2}}$. Segmento finito: $B = \\frac{\\mu_0 I}{4\\pi a}(\\sin\\theta_1 + \\sin\\theta_2)$.",
+        "latex": "B_{\\text{eje}} = \\frac{\\mu_0 I R^2}{2(R^2+x^2)^{3/2}}, \\quad B_{\\text{centro espira}} = \\frac{\\mu_0 N I}{2R}, \\quad B_{\\text{sol}} = \\mu_0 n I, \\quad B_{\\text{tor}} = \\frac{\\mu_0 N I}{2\\pi r}",
+        "meaning": "Arco circular: $B_{\\text{arco}} = \\frac{\\mu_0 I\\theta}{4\\pi R}$. Segmento finito: $B = \\frac{\\mu_0 I}{4\\pi a}(\\sin\\theta_1 + \\sin\\theta_2)$.",
         "intuition": "Ojo: el centro de la espira lleva $2R$ abajo (sin $\\pi$), mientras que el cable recto y el toroide llevan $2\\pi r$."
       }
     ],
     "tips": [
       "**Fijo de final:** En un conductor cilíndrico macizo con corriente uniforme, $B$ es **máximo en la superficie ($r = R$)** y $0$ en el eje.",
-      "**No confundir:** Cargas del mismo signo se repelen, pero **corrientes paralelas en el mismo sentido se atraen**."
+      "**No confundir:** Cargas del mismo signo se repelen, pero **corrientes paralelas en el mismo sentido se atraen**.",
+      "**Superposición espira + hilo recto (Final 2026):** Para anular $\\vec{B}$ en el centro de una espira ($B_{\\text{esp}} = \\frac{\\mu_0 I_1}{2R}$) con un hilo infinito ($B_{\\text{hilo}} = \\frac{\\mu_0 I_2}{2\\pi d}$), igualá módulos ($d = \\frac{I_2 R}{\\pi I_1}$) y colocá el hilo en el **mismo plano** de la espira, con sentido de $I_2$ tal que $\\vec{B}_{\\text{hilo}}$ sea antiparalelo a $\\vec{B}_{\\text{esp}}$."
     ]
   },
   {
@@ -256,17 +269,17 @@
     "one_liner": "Si cambia el **flujo magnético** $\\Phi_B$ en el tiempo, se induce una **fem** $\\varepsilon$ (y circula corriente si el circuito está cerrado).",
     "theory": [
       "**Flujo magnético ($\\Phi_B$):** Para campo uniforme y espira plana, $\\Phi_B = B A \\cos\\theta$ (en Webers, $\\text{Wb}$; $\\theta$ entre $\\vec{B}$ y la normal). En general, $\\Phi_B = \\iint \\vec{B}\\cdot d\\vec{A}$.",
-      "**Ley de Faraday y Ley de Lenz:** Se induce fem **si y solo si varía el flujo $\\Phi_B$ en el tiempo** ($\\varepsilon = -N\\,d\\Phi_B/dt$). Aunque $\\vec{B}$ sea constante y estático, **sí hay fem** si cambia el área $A$ (barra móvil sobre rieles) o si la espira gira (generador). La **Ley de Lenz** (el signo menos) dice que la corriente inducida crea un $\\vec{B}_{\\text{ind}}$ que **se opone al cambio de flujo** (si $\\Phi_B$ crece, se opone a $\\vec{B}_{\\text{ext}}$; si $\\Phi_B$ disminuye, lo refuerza).",
-      "**fem de movimiento y Generadores:** Una barra de largo $L$ moviéndose a velocidad $v$ perpendicular a $\\vec{B}$ induce $\\varepsilon = B L v$ (si cierra un circuito de resistencia $R$, sufre una fuerza magnética de frenado $F_m = \\frac{B^2 L^2 v}{R}$ tal que $P_{\\text{mec}} = P_{\\text{elec}}$). Una bobina girando a $\\omega$ genera tensión alterna $\\varepsilon(t) = N B A \\omega \\sin(\\omega t)$.",
+      "**Ley de Faraday y Ley de Lenz:** En la inducción distinguimos al **inductor** (fuente del flujo variable) y al **inducido** (circuito donde aparece la fem/corriente). Se induce fem **si y solo si varía el flujo $\\Phi_B$ en el tiempo** ($\\varepsilon = -N\\,d\\Phi_B/dt$), ya sea porque varía $B$ ($dB/dt$), el área $S$ ($dS/dt$) o el ángulo $\\theta$ ($d\\theta/dt$). La **Ley de Lenz** (el signo menos) dice que la corriente inducida crea un $\\vec{B}_{\\text{ind}}$ que **se opone al cambio de flujo** (si $\\Phi_B$ crece, se opone a $\\vec{B}_{\\text{ext}}$; si $\\Phi_B$ disminuye, lo refuerza).",
+      "**fem de movimiento (circuito abierto vs. cerrado) y Generadores:** En una barra aislada de largo $L$ moviéndose a velocidad $v$ perpendicular a $\\vec{B}$ (**circuito abierto**), las cargas se acumulan en los extremos hasta alcanzar equilibrio ($qE = qvB$) e inducen $|\\varepsilon| = B L v$ sin corriente. Si cierra un **circuito con resistencia $R$**, circula $I = BLv/R$ y sufre una fuerza magnética de frenado $F_m = \\frac{B^2 L^2 v}{R}$ (que iguala a la $F_{\\text{ext}}$ necesaria para mantener $v$ constante, con $P_{\\text{mec}} = P_{\\text{elec}}$). Una bobina girando a $\\omega$ genera tensión alterna $\\varepsilon(t) = N B A \\omega \\sin(\\omega t)$.",
       "**Campo eléctrico inducido no conservativo:** Un flujo variable genera un $\\vec{E}_{\\text{ind}}$ cuyas líneas son cerradas: $\\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt} \\neq 0$, por lo que **no es conservativo** (no se puede definir un potencial $V$).",
-      "**Autoinducción ($L$), Inductancia mutua ($M$) y Circuito RL:** Un inductor se opone a cambios bruscos de su propia corriente ($\\varepsilon_L = -L\\,dI/dt$, en Henrys $\\text{H}$); entre dos bobinas acopladas, $\\varepsilon_2 = -M\\,dI_1/dt$. En un circuito RL la corriente varía exponencialmente con $\\tau = L/R$: en $t = 0^+$ la bobina se opone como **circuito abierto** ($I = 0$) y en $t \\to \\infty$ como **cortocircuito** ($V_L = 0$). La energía se guarda en el campo magnético."
+      "**Autoinducción ($L$), Inductancia mutua ($M$) y Circuito RL:** Un inductor se opone a cambios bruscos de su propia corriente ($\\varepsilon_L = -L\\,dI/dt$, en Henrys $\\text{H}$); entre dos bobinas acopladas, $\\varepsilon_2 = -M\\,dI_1/dt$. En serie se suman directo ($L_{\\text{eq}} = \\sum L_i$) y en paralelo se suman las inversas ($1/L_{\\text{eq}} = \\sum 1/L_i$). En un circuito RL la corriente varía exponencialmente con $\\tau = L/R$: en $t = 0^+$ la bobina se opone como **circuito abierto** ($I = 0$) y en $t \\to \\infty$ como **cortocircuito** ($V_L = 0$). La energía se guarda en el campo magnético."
     ],
     "example": "Un cargador inalámbrico o una cocina de inducción generan un campo magnético que cambia muy rápido; eso induce una fem en la bobina de tu celular o en la base de la olla sin cables de contacto. Y si empujás un imán hacia una espira, la espira te frena (Lenz) para que la energía eléctrica salga de tu trabajo mecánico.",
     "formulas": [
       {
         "name": "Flujo magnético y Ley de Faraday–Lenz",
-        "latex": "\\Phi_B = BA\\cos\\theta, \\qquad \\varepsilon = -N\\frac{d\\Phi_B}{dt}, \\qquad |\\varepsilon_{\\text{prom}}| = N\\frac{|\\Delta\\Phi_B|}{\\Delta t}",
-        "meaning": "$\\varepsilon$ en Volts. Si el circuito está abierto hay fem inducida ($\\varepsilon \\neq 0$) pero corriente nula ($I=0$).",
+        "latex": "\\Phi_B = BA\\cos\\theta, \\quad \\varepsilon = -N\\frac{d\\Phi_B}{dt} = -N\\left[\\frac{dB}{dt}S\\cos\\theta + B\\frac{dS}{dt}\\cos\\theta - BS\\frac{d\\theta}{dt}\\sin\\theta\\right]",
+        "meaning": "$\\varepsilon$ en Volts; $|\\varepsilon_{\\text{prom}}| = N\\frac{|\\Delta\\Phi_B|}{\\Delta t}$. Si el circuito está abierto hay fem inducida ($\\varepsilon \\neq 0$) pero corriente nula ($I=0$).",
         "intuition": "Solo importa el **cambio** de flujo: un imán quieto adentro de una bobina quieta da $\\varepsilon = 0$."
       },
       {
@@ -278,13 +291,14 @@
       {
         "name": "Inductancia, Circuito RL y Energía magnética",
         "latex": "L = \\frac{N\\Phi_B}{I} = \\mu_0 n^2 A l, \\quad \\varepsilon_L = -L\\frac{dI}{dt}, \\quad \\tau = \\frac{L}{R}, \\quad U_B = \\frac{1}{2}LI^2, \\quad u_B = \\frac{B^2}{2\\mu_0}",
-        "meaning": "Conexión RL: $I(t) = \\frac{\\mathcal{E}}{R}(1-e^{-t/\\tau})$. Desconexión: $I(t) = I_0 e^{-t/\\tau}$. Mutua: $\\varepsilon_2 = -M\\,dI_1/dt$.",
+        "meaning": "Conexión RL: $I(t) = \\frac{\\mathcal{E}}{R}(1-e^{-t/\\tau})$. Desconexión: $I(t) = I_0 e^{-t/\\tau}$. Mutua: $\\varepsilon_2 = -M\\,dI_1/dt$. Asociación: $L_{\\text{serie}} = \\sum L_i$, $\\frac{1}{L_{\\text{par}}} = \\sum \\frac{1}{L_i}$. Fuerza externa en varilla cerrada: $F_{\\text{ext}} = \\frac{B^2 L^2 v}{R}$.",
         "intuition": "La inductancia $L$ es la inercia eléctrica del circuito (el análogo magnético de la masa o del capacitor en RC, pero con $0^+$ y $\\infty$ invertidos)."
       }
     ],
     "tips": [
       "**Trampa de Lenz:** Si un campo magnético externo que apunta hacia adentro **disminuye**, el campo inducido apunta **hacia adentro** para intentar sostenerlo (se opone a la caída, no al campo).",
-      "**Trampa de $\\vec{B}$ constante:** ¿Puede haber fem inducida con $\\vec{B}$ constante? **SÍ**, moviendo una barra, deformando el área o rotando la espira."
+      "**Trampa de $\\vec{B}$ constante:** ¿Puede haber fem inducida con $\\vec{B}$ constante? **SÍ**, moviendo una barra, deformando el área o rotando la espira.",
+      "**Imán acercándose a espira (Final 2026):** Si acercás el **polo Norte** de frente a una espira en el plano del papel, el flujo entrante aumenta; por Lenz la espira genera $\\vec{B}_{\\text{ind}}$ saliente (polo Norte enfrentado) $\\implies$ corriente inducida **antihoraria**."
     ]
   },
   {
@@ -296,9 +310,9 @@
     "one_liner": "Cómo responden los materiales al campo magnético ($\\vec{H}, \\vec{M}, \\vec{B}$): diamagnéticos, paramagnéticos y ferromagnéticos (histéresis).",
     "theory": [
       "**Vectores $\\vec{H}$, $\\vec{M}$ y $\\vec{B}$:** La **excitación magnética $\\vec{H}$** ($\\text{A/m}$) depende **solo de las corrientes libres** ($\\oint \\vec{H}\\cdot d\\vec{l} = I_{f,\\text{enc}}$). La **imantación $\\vec{M} = d\\vec{\\mu}/dV$** ($\\text{A/m}$) mide el momento dipolar por unidad de volumen del material. El campo total siempre es $\\vec{B} = \\mu_0(\\vec{H} + \\vec{M})$, donde $\\vec{B}_M = \\mu_0\\vec{M}$ es el aporte exclusivo de la magnetización.",
-      "**Medios lineales vs. no lineales:** En **diamagnéticos y paramagnéticos** (medios lineales), $\\vec{M} = \\chi_m \\vec{H}$ y vale $\\vec{B} = \\mu \\vec{H}$ con $\\mu_r = 1 + \\chi_m$ constante. En **ferromagnéticos** la relación $B(H)$ es **no lineal e irreversible** (histéresis), por lo que $\\mu_r$ **no es constante**.",
+      "**Medios lineales vs. no lineales e isotrópicos:** En **diamagnéticos y paramagnéticos** (medios lineales), $\\vec{M} = \\chi_m \\vec{H}$ y vale $\\vec{B} = \\mu \\vec{H}$ con $\\mu_r = 1 + \\chi_m$ constante; en medios **isotrópicos** $\\chi_m$ es un escalar ($\\vec{M} \\parallel \\vec{H}$), mientras que en **anisotrópicos** (cristales) es un tensor. En **ferromagnéticos** la relación $B(H)$ es **no lineal e irreversible** (histéresis), por lo que $\\mu_r$ **no es constante**.",
       "**Los 3 tipos de materiales:**\n- **Diamagnéticos** (cobre, agua, bismuto): sus átomos **no tienen dipolos permanentes**; el campo externo induce dipolos **opuestos** a $\\vec{B}$ ($\\chi_m < 0$, $\\mu_r < 1$, ligeramente repelidos).\n- **Paramagnéticos** (aluminio, oxígeno): tienen dipolos permanentes que se alinean débilmente a favor ($\\chi_m > 0$, $\\mu_r > 1$, cumplen Ley de Curie $\\chi_m = C/T$).\n- **Ferromagnéticos** (hierro, níquel, cobalto): poseen **dominios magnéticos** que se alinean fuertemente a favor ($\\mu_r \\gg 1$).",
-      "**Saturación, Histéresis y Temperatura de Curie:** Al subir $H$, todos los dominios se alinean y el material alcanza la **saturación**. Al quitar $H$, queda una magnetización residual (**remanencia $B_r$**); para anularla hace falta aplicar un campo inverso (**campo coercitivo $H_c$**). El área del lazo $B\\text{-}H$ es la energía disipada por ciclo por unidad de volumen ($\\oint H\\,dB$). Por encima de la **temperatura de Curie ($T_C$)**, el ferromagnético pierde sus dominios y se vuelve paramagnético."
+      "**Saturación, Histéresis, Curie y Anillo de Rowland:** Al subir $H$, todos los dominios se alinean y el material alcanza la **saturación**. Al quitar $H$, queda una magnetización residual (**remanencia $B_r$**); para anularla hace falta aplicar un campo inverso (**campo coercitivo $H_c$**). El área del lazo $B\\text{-}H$ es la energía disipada por ciclo por unidad de volumen ($\\oint H\\,dB$). La curva $B(H)$ se mide experimentalmente en un **Anillo de Rowland** (toroide ferromagnético con bobina primaria y secundaria conectada a un galvanómetro). Por encima de la **temperatura de Curie ($T_C$)**, el ferromagnético pierde sus dominios y se vuelve paramagnético."
     ],
     "example": "Imaginá una tribuna desordenada. En un **paramagnético**, apenas unas personas miran al escenario cuando suena el parlante ($H$). En un **ferromagnético**, toda la tribuna gira de golpe (saturación) y aunque apaguen el parlante muchos siguen mirando allá (**remanencia / histéresis**). En un **diamagnético**, nadie tenía interés previo, pero al encender el parlante todos miran un poquito hacia el lado contrario.",
     "formulas": [
@@ -311,7 +325,7 @@
       {
         "name": "Medios lineales (dia y paramagnéticos)",
         "latex": "\\vec{M} = \\chi_m\\vec{H}, \\qquad \\vec{B} = \\mu\\vec{H}, \\qquad \\mu = \\mu_r\\mu_0, \\qquad \\mu_r = 1 + \\chi_m",
-        "meaning": "$\\chi_m < 0$ en diamagnéticos (entonces $\\vec{M}$ es opuesta a $\\vec{H}$); $\\chi_m > 0$ en paramagnéticos. En los apuntes $\\mu_r$ también se nota $\\kappa_m$.",
+        "meaning": "$\\chi_m < 0$ en diamagnéticos (entonces $\\vec{M}$ es opuesta a $\\vec{H}$); $\\chi_m > 0$ en paramagnéticos. En el formulero oficial la susceptibilidad suele anotarse $\\psi_m$ en lugar de $\\chi_m$: $\\vec{M} = \\psi_m\\vec{H}$ y $\\mu = \\mu_0(1+\\psi_m)$.",
         "intuition": "No uses $\\mu_r = \\text{cte}$ para ferromagnéticos: ahí $\\mu$ cambia en cada punto de la curva de histéresis."
       },
       {
@@ -345,12 +359,12 @@
       {
         "name": "Valores eficaces, Reactancias e Impedancia (RLC serie)",
         "latex": "V_{\\text{ef}} = \\frac{V_0}{\\sqrt{2}}, \\quad X_L = \\omega L, \\quad X_C = \\frac{1}{\\omega C}, \\quad Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad I_{\\text{ef}} = \\frac{V_{\\text{ef}}}{Z}",
-        "meaning": "Tensiones parciales: $V_R = I R$, $V_L = I X_L$, $V_C = I X_C$, con $V = \\sqrt{V_R^2 + (V_L - V_C)^2}$. Desfase: $\\tan\\varphi = \\frac{X_L - X_C}{R}$.",
+        "meaning": "Tensiones parciales: $V_R = I R$, $V_L = I X_L$, $V_C = I X_C$, con $V = \\sqrt{V_R^2 + (V_L - V_C)^2}$. Desfase: $\\tan\\varphi = \\frac{X_L - X_C}{R}$. Notación compleja (formulero): $Z = R + (X_L - X_C)j$, $Z_0 = \\sqrt{R^2 + (X_L - X_C)^2}$, corriente instantánea $i(t) = \\frac{V_0}{Z_0}\\cos(2\\pi f t - \\varphi)$.",
         "intuition": "$Z$ cumple el papel de la resistencia total en alterna, y depende de la frecuencia $\\omega = 2\\pi f$."
       },
       {
         "name": "Potencias y Resonancia en RLC serie",
-        "latex": "P = V_{\\text{ef}} I_{\\text{ef}}\\cos\\varphi = I_{\\text{ef}}^2 R, \\quad Q = V_{\\text{ef}} I_{\\text{ef}}\\sin\\varphi, \\quad S = V_{\\text{ef}} I_{\\text{ef}}, \\quad \\omega_0 = 2\\pi f_0 = \\frac{1}{\\sqrt{LC}}",
+        "latex": "P_{\\text{act}} = V_{\\text{ef}} I_{\\text{ef}}\\cos\\varphi = I_{\\text{ef}}^2 R, \\quad P_{\\text{reac}} = I_{\\text{ef}}^2(X_L - X_C) = V_{\\text{ef}} I_{\\text{ef}}\\sin\\varphi, \\quad S = V_{\\text{ef}} I_{\\text{ef}}, \\quad \\omega_0 = 2\\pi f_0 = \\frac{1}{\\sqrt{LC}}",
         "meaning": "Factor de potencia: $\\cos\\varphi = \\frac{R}{Z} = \\frac{V_R}{V}$. Factor de calidad: $Q_{\\text{cal}} = \\frac{\\omega_0 L}{R}$, ancho de banda $\\Delta\\omega = \\frac{R}{L}$.",
         "intuition": "En resonancia $X_L = X_C$ $\\implies$ $\\vec{V}_L + \\vec{V}_C = \\vec{0}$, $Z = R$, $\\varphi = 0^\\circ$ y $\\cos\\varphi = 1$."
       },
@@ -363,7 +377,8 @@
     ],
     "tips": [
       "**¡Trampa clásica!:** En resonancia $\\varphi = 0^\\circ$, por lo tanto el **factor de potencia es $\\cos\\varphi = 1$** (no $0$).",
-      "**Sobretensión en $L$ y $C$:** En un RLC serie (incluso en resonancia), $V_L$ y $V_C$ pueden ser **mayores que la tensión de la fuente** $V$ porque entre sí están desfasadas $180^\\circ$ y se restan."
+      "**Sobretensión en $L$ y $C$:** En un RLC serie (incluso en resonancia), $V_L$ y $V_C$ pueden ser **mayores que la tensión de la fuente** $V$ porque entre sí están desfasadas $180^\\circ$ y se restan.",
+      "**Inductor puro al duplicar $f$ (3er Parcial 2025):** Como $X_L = 2\\pi f L$, si la frecuencia se duplica a voltaje constante, $X_L$ se duplica y la corriente eficaz $I_{\\text{ef}}$ **cae a la mitad**."
     ]
   },
   {
@@ -376,7 +391,7 @@
     "theory": [
       "**Corriente de desplazamiento ($I_d$):** Entre las placas de un capacitor que se **carga o descarga** no hay corriente de conducción ($I_c = 0$ en el vacío), pero sí un campo eléctrico variable que produce el mismo campo magnético que una corriente real. Maxwell completó la Ley de Ampère sumando $I_d = \\varepsilon_0\\,d\\Phi_E/dt$ ($J_d = \\varepsilon_0\\,\\partial E/\\partial t$).",
       "**Las 4 Ecuaciones de Maxwell:**\n1. *Gauss eléctrico:* las cargas generan $\\vec{E}$ ($\\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0$).\n2. *Gauss magnético:* no existen monopolos ($\\oint \\vec{B}\\cdot d\\vec{A} = 0$).\n3. *Faraday:* un flujo magnético variable induce $\\vec{E}$ ($\\oint \\vec{E}\\cdot d\\vec{l} = -d\\Phi_B/dt$).\n4. *Ampère–Maxwell:* corrientes o flujos eléctricos variables generan $\\vec{B}$ ($\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0(I_{\\text{enc}} + \\varepsilon_0\\,d\\Phi_E/dt)$).",
-      "**Ondas electromagnéticas en el vacío y en medios:** De las ecuaciones en el vacío nace la ecuación de onda $\\nabla^2\\vec{E} = \\mu_0\\varepsilon_0\\frac{\\partial^2\\vec{E}}{\\partial t^2}$, cuya velocidad es $c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx 3\\times 10^8\\text{ m/s}$. En un medio material viajan más lento: $v = \\frac{1}{\\sqrt{\\mu\\varepsilon}} = \\frac{c}{n}$.",
+      "**Ondas electromagnéticas, espectro y transversalidad:** De las ecuaciones en el vacío nace la ecuación de onda $\\nabla^2\\vec{E} = \\mu_0\\varepsilon_0\\frac{\\partial^2\\vec{E}}{\\partial t^2}$, cuya velocidad es $c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx 3\\times 10^8\\text{ m/s}$ (en un medio material $v = \\frac{1}{\\sqrt{\\mu\\varepsilon}} = \\frac{c}{n}$). De las Leyes de Gauss en el vacío ($\\nabla\\cdot\\vec{E}=0$, $\\nabla\\cdot\\vec{B}=0$) se deduce que $\\vec{E}$ y $\\vec{B}$ son **perpendiculares a la dirección de propagación $\\vec{k}$** (ondas transversales). El **espectro electromagnético** ordena estas ondas por frecuencia/longitud de onda: radio, microondas ($f \\sim 10^{10}\\text{ Hz} \\implies \\lambda \\sim \\text{cm}$), infrarrojo, visible ($400\\text{–}700\\text{ nm}$), UV, rayos X y gamma.",
       "**Estructura transversal, Poynting y presión de radiación:** $\\vec{E}$ y $\\vec{B}$ oscilan **en fase**, perpendiculares entre sí y perpendiculares a la dirección de propagación $\\hat{k} = \\hat{E}\\times\\hat{B}$. En el vacío $E/B = c$ (tanto instantáneos como amplitudes $E_0/B_0$ y eficaces). El **Vector de Poynting $\\vec{S}$** indica dirección y flujo instantáneo de potencia por área; su promedio es la intensidad $I$. Además, la luz transporta momento lineal y ejerce **presión de radiación**."
     ],
     "example": "El Wi-Fi, la radio, los rayos X y la luz visible son la misma **onda electromagnética** a distinta frecuencia (el visible va de $400\\text{ a }700\\text{ nm}$). Una antena acelera cargas, genera $\\vec{E}$ y $\\vec{B}$ variables que se retroalimentan mutuamente y viajan por el vacío a $300.000\\text{ km/s}$.",
@@ -389,20 +404,22 @@
       },
       {
         "name": "Onda plana armónica y velocidad de la luz",
-        "latex": "c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E}{B} = \\lambda f, \\qquad E(x,t) = E_0\\cos(kx - \\omega t), \\qquad k = \\frac{2\\pi}{\\lambda} = \\frac{\\omega}{c}",
+        "latex": "c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E}{B} = \\lambda f, \\quad E(x,t) = E_0\\cos(kx - \\omega t), \\quad k = \\frac{2\\pi}{\\lambda} = \\frac{\\omega}{c}, \\quad \\vec{B} = \\frac{1}{\\omega}\\vec{k}\\times\\vec{E}",
         "meaning": "En un medio de índice $n$: $v = c/n$. La dirección de avance siempre cumple $\\hat{k} = \\hat{E}\\times\\hat{B}$.",
         "intuition": "Aunque $\\vec{E}$ y $\\vec{B}$ están en fase, no valen lo mismo: en el SI $E = c B$."
       },
       {
         "name": "Vector de Poynting, Intensidad, Energía y Presión de radiación",
         "latex": "\\vec{S} = \\frac{1}{\\mu_0}(\\vec{E}\\times\\vec{B}), \\quad I = \\langle S\\rangle = \\frac{E_0 B_0}{2\\mu_0} = \\frac{E_0^2}{2\\mu_0 c} = c\\langle u\\rangle, \\quad P_{\\text{rad}} = \\frac{I}{c} \\text{ (abs.)}, \\quad P_{\\text{rad}} = \\frac{2I}{c} \\text{ (refl.)}",
-        "meaning": "Equipartición de energía: $\\langle u_E\\rangle = \\langle u_B\\rangle = \\frac{1}{2}\\langle u\\rangle$. Fuente puntual: $I = \\frac{P_{\\text{prom}}}{4\\pi r^2}$. Fuerza: $F_{\\text{rad}} = P_{\\text{rad}} A$.",
+        "meaning": "Forma instantánea (formulero): $\\vec{S}(x,t) = \\frac{E_0^2}{\\mu_0 c}\\cos^2(kx - \\omega t)\\hat{u}$. Amplitud $S_0 = \\frac{E_0^2}{\\mu_0 c}$; análisis dimensional con $[E_0]=\\text{N/C}$, $[\\mu_0]=\\text{T}\\cdot\\text{m/A}=\\text{N/A}^2$, $[c]=\\text{m/s}$ y $\\text{C}=\\text{A}\\cdot\\text{s}$ $\\implies [S_0] = \\frac{\\text{N}\\cdot\\text{m}}{\\text{s}\\cdot\\text{m}^2} = \\text{W/m}^2$. Equipartición: $\\langle u_E\\rangle = \\langle u_B\\rangle = \\frac{1}{2}\\langle u\\rangle$. Fuente puntual: $I = \\frac{P_{\\text{prom}}}{4\\pi r^2}$. Fuerza: $F_{\\text{rad}} = P_{\\text{rad}} A$.",
         "intuition": "Un espejo que refleja el 100% recibe el **doble** de presión de radiación ($2I/c$) que una superficie negra que absorbe todo ($I/c$)."
       }
     ],
     "tips": [
       "**Sentido de propagación:** Para saber hacia dónde viaja la onda, aplicá la mano derecha de $\\vec{E}$ hacia $\\vec{B}$ ($\\hat{k} = \\hat{E}\\times\\hat{B}$).",
-      "**Capacitor en CA o transitorio:** Entre las placas **no** hay corriente de conducción ($I_c = 0$), pero **sí** hay corriente de desplazamiento ($I_d \\neq 0$)."
+      "**Capacitor en CA o transitorio:** Entre las placas **no** hay corriente de conducción ($I_c = 0$), pero **sí** hay corriente de desplazamiento ($I_d \\neq 0$).",
+      "**Análisis dimensional de Poynting (Final 2026 y 3er Parcial 2025):** Usá $1\\text{ T} = \\text{N}/(\\text{A}\\cdot\\text{m})$, $\\mu_0 = \\text{T}\\cdot\\text{m/A} = \\text{N/A}^2$ y $\\text{C} = \\text{A}\\cdot\\text{s}$ para probar $[S_0] = \\text{W/m}^2$ (potencia por unidad de área).",
+      "**Perpendicularidad desde Gauss (3er Parcial 2025):** De la Ley de Gauss en el vacío se deduce que $\\vec{E}$ (y $\\vec{B}$) son **perpendiculares a la dirección de propagación** de la onda."
     ]
   },
   {
@@ -424,7 +441,7 @@
       {
         "name": "Doble rendija de Young (posiciones e intensidad)",
         "latex": "d\\sin\\theta = m\\lambda \\text{ (máx)}, \\quad d\\sin\\theta = \\left(m+\\frac{1}{2}\\right)\\lambda \\text{ (mín)}, \\quad y_{\\text{máx}} = \\frac{m\\lambda L}{d}, \\quad \\Delta y = \\frac{\\lambda L}{d}",
-        "meaning": "$m = 0, \\pm 1, \\pm 2\\dots$ Para ángulos pequeños ($L \\gg d$), $\\sin\\theta \\approx \\tan\\theta = y/L$. Intensidad: $I = I_{\\text{máx}}\\cos^2\\left(\\frac{\\pi d\\sin\\theta}{\\lambda}\\right)$.",
+        "meaning": "$m = 0, \\pm 1, \\pm 2\\dots$ Para ángulos pequeños ($L \\gg d$), $\\sin\\theta \\approx \\tan\\theta = y/L$. Intensidad (formulero): $I = I_{\\text{máx}}\\cos^2\\left(\\frac{\\pi d}{\\lambda L}y\\right) = I_{\\text{máx}}\\cos^2\\left(\\frac{\\pi d\\sin\\theta}{\\lambda}\\right)$.",
         "intuition": "En el centro ($m=0$) siempre hay máximo brillante si las fuentes están en fase. La distancia entre franjas $\\Delta y$ crece si usás luz más roja (mayor $\\lambda$) o acercás las rendijas (menor $d$)."
       },
       {
@@ -442,7 +459,8 @@
     ],
     "tips": [
       "**Coherencia vs. Monocromaticidad:** Dos linternas comunes no muestran interferencia porque no son ni coherentes ni monocromáticas; en examen no confundas *misma $\\lambda$* (monocromática) con *desfase constante* (coherente).",
-      "**Película delgada:** Nunca metas $\\lambda_0$ con $2t$ sin multiplicar por $n$: el camino óptico siempre es $2nt$."
+      "**Película delgada:** Nunca metas $\\lambda_0$ con $2t$ sin multiplicar por $n$: el camino óptico siempre es $2nt$.",
+      "**Rendijas macroscópicas y luz solar (3er Parcial 2025):** Con rendijas de milímetros ($d \\gg \\lambda$) iluminadas por luz solar (incoherente y policromática), no se observa interferencia ni difracción: en la pantalla solo aparecen **dos puntos/manchas brillantes**."
     ]
   },
   {
@@ -462,8 +480,8 @@
     "formulas": [
       {
         "name": "Una rendija (Fraunhofer): mínimos, ancho central e intensidad",
-        "latex": "a\\sin\\theta = m\\lambda \\ (m = \\pm 1, \\pm 2\\dots), \\quad y_m = \\frac{m\\lambda L}{a}, \\quad \\Delta y_{\\text{central}} = \\frac{2\\lambda L}{a}, \\quad I = I_0\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2",
-        "meaning": "Aquí $\\beta = \\frac{\\pi a\\sin\\theta}{\\lambda}$. **Ojo:** $m = 0$ NO es mínimo, ahí está el máximo central (ancho angular $2\\theta_1 \\approx 2\\lambda/a\\text{ rad}$).",
+        "latex": "a\\sin\\theta = m\\lambda \\ (m = \\pm 1, \\pm 2\\dots), \\quad y_m = \\frac{m\\lambda L}{a}, \\quad \\Delta y_{\\text{central}} = \\frac{2\\lambda L}{a}, \\quad I = I_0\\left[\\frac{\\sin(\\beta/2)}{\\beta/2}\\right]^2",
+        "meaning": "En el formulero $\\beta = \\frac{2\\pi}{\\lambda}a\\sin\\theta$ (por eso va $\\beta/2$). Doble rendija real (interferencia + difracción): $I = I_0\\cos^2(\\phi/2)\\left[\\frac{\\sin(\\beta/2)}{\\beta/2}\\right]^2$ con $\\phi = \\frac{2\\pi d}{\\lambda}\\sin\\theta$. **Ojo:** $m = 0$ NO es mínimo, ahí está el máximo central (ancho angular $2\\theta_1 \\approx 2\\lambda/a\\text{ rad}$).",
         "intuition": "Cuanto más angosta es la rendija (menor $a$), más se abre la mancha de difracción en la pantalla."
       },
       {
@@ -481,7 +499,8 @@
     ],
     "tips": [
       "**¡No confundir!:** $a\\sin\\theta = m\\lambda$ en **una rendija** da **mínimos oscuros** ($m \\neq 0$); en **doble rendija o red**, $d\\sin\\theta = m\\lambda$ da **máximos brillantes**.",
-      "**Radianes en Rayleigh:** Nunca pongas $\\theta_{\\text{mín}} = 1{,}22\\lambda/D$ directo en grados; el resultado sale en **radianes**."
+      "**Radianes en Rayleigh:** Nunca pongas $\\theta_{\\text{mín}} = 1{,}22\\lambda/D$ directo en grados; el resultado sale en **radianes**.",
+      "**Doble rendija real (3er Parcial 2025):** Las franjas brillantes pierden intensidad al alejarse del centro porque el patrón de interferencia queda **modulado por la envolvente de difracción** de cada rendija individual."
     ]
   },
   {
@@ -493,7 +512,7 @@
     "one_liner": "Prueba que la luz es una onda **transversal**; estudia cómo se orienta el campo eléctrico al filtrar, reflejar o atravesar cristales.",
     "theory": [
       "**Onda transversal y estados de polarización:** Solo las ondas **transversales** se pueden polarizar (el sonido en el aire es longitudinal y **no se polariza**). Según el desfase $\\delta$ entre dos componentes perpendiculares de igual amplitud, la luz puede ser **lineal** ($\\delta = 0^\\circ$ o $180^\\circ$), **circular** ($\\delta = \\pm 90^\\circ$) o **elíptica** (otros casos o amplitudes distintas).",
-      "**Dicroísmo y Ley de Malus:** Un polarizador dicroico ideal (Polaroid) absorbe una dirección y deja pasar la paralela a su eje. Frente a **luz natural** $I_0$, siempre deja pasar la mitad ($I_1 = I_0/2$) y la entrega $100\\%$ linealmente polarizada. Si esa luz linealmente polarizada entra a un segundo filtro (analizador) girado un ángulo $\\theta$, rige la **Ley de Malus** ($I = I_1\\cos^2\\theta$). Si ponés un filtro intermedio a $45^\\circ$ entre dos cruzados a $90^\\circ$, vuelve a pasar luz ($I_3 = I_0/8$).",
+      "**Dicroísmo y Ley de Malus:** Un polarizador dicroico ideal (Polaroid) absorbe la componente paralela a sus **cadenas largas de hidrocarburos**, por lo que su dirección de **transmisión máxima es perpendicular** a dichas cadenas. Frente a **luz natural** $I_0$, siempre deja pasar la mitad ($I_1 = I_0/2$) y la entrega $100\\%$ linealmente polarizada. Si esa luz linealmente polarizada entra a un segundo filtro (analizador) girado un ángulo $\\theta$, rige la **Ley de Malus** ($I = I_1\\cos^2\\theta$). Si ponés un filtro intermedio a $45^\\circ$ entre dos cruzados a $90^\\circ$, vuelve a pasar luz ($I_3 = I_0/8$).",
       "**Polarización por reflexión (Ángulo de Brewster) y dispersión:** Al reflejarse en una interfaz ($n_1 \\to n_2$), la luz queda parcialmente polarizada **perpendicularmente al plano de incidencia** (horizontal solo si la superficie es horizontal). Al **ángulo de Brewster $\\theta_B$** (medido **respecto a la normal**), el rayo reflejado y el refractado quedan a $90^\\circ$ ($\\theta_B + \\theta_2 = 90^\\circ$): el reflejo sale $100\\%$ polarizado perpendicular al plano de incidencia (si la luz ya venía polarizada paralela al plano de incidencia, no se refleja nada) y el refractado queda parcialmente polarizado. También la *dispersión (scattering)* polariza la luz a $90^\\circ$.",
       "**Birrefringencia y Actividad óptica:** Algunos cristales (calcita) dividen un rayo en ordinario ($o$, cumple Snell) y extraordinario ($e$), polarizados a $90^\\circ$ entre sí (base de láminas retardadoras $\\lambda/4$ que convierten lineal a $45^\\circ$ en circular, y $\\lambda/2$ que rotan el plano en $2\\theta$). Sustancias ópticamente activas (azúcar) rotan el plano de polarización según la **Ley de Biot**."
     ],
@@ -520,7 +539,8 @@
     ],
     "tips": [
       "**Trampa de Brewster:** $\\theta_B$ siempre se mide desde la **normal**. Si el ángulo con el suelo/agua es $35{,}5^\\circ$, entonces $\\theta_B = 90^\\circ - 35{,}5^\\circ = 54{,}5^\\circ$.",
-      "**Dos filtros cruzados + tercero en el medio:** Cruzados a $90^\\circ$ no pasa nada ($0$), pero si intercalás uno a $45^\\circ$ vuelve a pasar $1/8$ de la luz natural incidente."
+      "**Dos filtros cruzados + tercero en el medio:** Cruzados a $90^\\circ$ no pasa nada ($0$), pero si intercalás uno a $45^\\circ$ vuelve a pasar $1/8$ de la luz natural incidente.",
+      "**Polaroid y posición del 3er filtro (3er Parcial 2025):** El eje de transmisión del Polaroid es **perpendicular** a las cadenas de hidrocarburos. Además, si ponés el filtro a $45^\\circ$ **después** de dos cruzados a $90^\\circ$ (en vez de intercalarlo en el medio), la luz que sale es **cero**."
     ]
   },
   {
@@ -560,7 +580,8 @@
     ],
     "tips": [
       "**Error mortal:** Meter grados Celsius en $PV=nRT$ o en radiación $T^4$. Pasá a **Kelvin** antes de operar.",
-      "**Cambio de fase incompleto:** Si mezclás mucho hielo con poca agua tibia y el calor disponible no alcanza a derretir todo el hielo, la temperatura final de equilibrio queda clavada en **$0\\,^\\circ\\text{C}$** con mezcla agua+hielo."
+      "**Cambio de fase incompleto:** Si mezclás mucho hielo con poca agua tibia y el calor disponible no alcanza a derretir todo el hielo, la temperatura final de equilibrio queda clavada en **$0\\,^\\circ\\text{C}$** con mezcla agua+hielo.",
+      "**Calorimetría rápida en calorías (Final 2026):** Con agua en litros recordá $1\\text{ L} = 1000\\text{ g}$ y $c_{\\text{agua}} = 1\\text{ cal/(g}\\cdot\\text{K)}$; si todas las masas están en gramos y $c$ en $\\text{cal/(g}\\cdot\\text{K)}$, operá directo en $^\\circ\\text{C}$ porque $\\Delta T(\\text{K}) = \\Delta T(^\\circ\\text{C})$ y las calorías se cancelan en $\\sum m_i c_i (T_e - T_i) = 0$."
     ]
   },
   {
