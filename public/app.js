@@ -4,6 +4,7 @@ const state = {
   practica: null,
   demo: null,
   mc: null,
+  examenes: [],
   progress: {}, // { item_id: { kind, unit, status, updated_at } }
   pin: localStorage.getItem("f2_sync_pin") || "",
   activeTab: "practica",
@@ -14,6 +15,11 @@ const state = {
   macheteBlock: "all",
   macheteSearch: "",
   mcLimit: 30,
+  simMode: "final",
+  finalExam: null,
+  timerSeconds: 3600,
+  timerRunning: false,
+  timerInterval: null,
   simQuestions: [],
   simAnswers: {},
   simSubmitted: false,
@@ -30,6 +36,107 @@ const $navProgress = document.getElementById("nav-progress");
 const $navProgressBar = document.getElementById("nav-progress-bar");
 const $navProgressPct = document.getElementById("nav-progress-pct");
 const mobileNav = window.matchMedia("(max-width: 820px)");
+const EXAM_DATE_ISO = "2027-02-18";
+const ROADMAP_WEEKS = [
+  {
+    id: "w1",
+    start: "2026-12-21",
+    end: "2026-12-27",
+    label: "Semana 1 · 21/12 – 27/12",
+    title: "Electrostática y Potencial",
+    uts: [1, 2],
+    focus: "Coulomb, Gauss integral/diferencial, hilo finito (Final 2026), esfera conductora/aislante y ΔV.",
+  },
+  {
+    id: "w2",
+    start: "2026-12-28",
+    end: "2027-01-03",
+    label: "Semana 2 · 28/12 – 03/01",
+    title: "Capacitores y Electrodinámica",
+    uts: [3, 4],
+    focus: "Capacitor plano/cilíndrico/esférico, dieléctricos (con/sin batería), Kirchhoff, Ley de Joule y RC.",
+  },
+  {
+    id: "w3",
+    start: "2027-01-04",
+    end: "2027-01-10",
+    label: "Semana 3 · 04/01 – 10/01",
+    title: "Fuerzas y Fuentes Magnéticas",
+    uts: [5, 6],
+    focus: "Lorentz, ciclotrón, Hall, Biot-Savart (hilo/espira), espira+hilo (Final 2026) y Ampère.",
+  },
+  {
+    id: "w4",
+    start: "2027-01-11",
+    end: "2027-01-17",
+    label: "Semana 4 · 11/01 – 17/01",
+    title: "Faraday-Lenz y Medios Magnéticos",
+    uts: [7, 8],
+    focus: "Lenz con imán (Final 2026), espira rotatoria, varilla abierta/cerrada, L y B = μ₀(H + M).",
+  },
+  {
+    id: "w5",
+    start: "2027-01-18",
+    end: "2027-01-24",
+    label: "Semana 5 · 18/01 – 24/01",
+    title: "Corriente Alterna y Maxwell",
+    uts: [9, 10],
+    focus: "Valor eficaz, desfase 90°, RLC serie/resonancia, 4 ecuaciones de Maxwell y Poynting + análisis dimensional.",
+  },
+  {
+    id: "w6",
+    start: "2027-01-25",
+    end: "2027-01-31",
+    label: "Semana 6 · 25/01 – 31/01",
+    title: "Óptica Física Completa",
+    uts: [11, 12, 13],
+    focus: "Young (posiciones lineales), películas delgadas 2nt, difracción/Rayleigh, Malus y Brewster.",
+  },
+  {
+    id: "w7",
+    start: "2027-02-01",
+    end: "2027-02-07",
+    label: "Semana 7 · 01/02 – 07/02",
+    title: "Termodinámica y Cierre de Brechas",
+    uts: [14, 15],
+    focus: "Calorimetría (Final 2026), cambios de fase, 1er Principio, Carnot, COP, entropía y limpieza de 'Repasar'.",
+  },
+  {
+    id: "w8",
+    start: "2027-02-08",
+    end: "2027-02-18",
+    label: "Semana 8 · 08/02 – 18/02",
+    title: "Sprint Final a Libro Cerrado",
+    uts: [],
+    isSprint: true,
+    focus: "Simulacros cronometrados de 60 min (≥ 6/10), memorizar Machete de Fórmulas y rehacer Final 16/04/2026 sin apuntes.",
+  },
+];
+
+function parseLocalIsoDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function getExamCountdown() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const exam = parseLocalIsoDate(EXAM_DATE_ISO);
+  const daysLeft = Math.round((exam - today) / 86400000);
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  let label;
+  if (daysLeft > 1) label = `Faltan ${daysLeft} días`;
+  else if (daysLeft === 1) label = "¡Mañana es el final!";
+  else if (daysLeft === 0) label = "¡Hoy es el final!";
+  else label = `Examen rendido hace ${Math.abs(daysLeft)} día${Math.abs(daysLeft) === 1 ? "" : "s"}`;
+  return { daysLeft, label, isPast: daysLeft < 0, todayIso };
+}
+
+function getCurrentRoadmapWeek(todayIso) {
+  const found = ROADMAP_WEEKS.find((w) => todayIso >= w.start && todayIso <= w.end);
+  if (found) return found;
+  return todayIso < ROADMAP_WEEKS[0].start ? ROADMAP_WEEKS[0] : ROADMAP_WEEKS[ROADMAP_WEEKS.length - 1];
+}
 
 function setSyncBadge(text, cls) {
   $syncBadge.textContent = text;
@@ -248,9 +355,10 @@ function renderSidebar() {
   const isTeoriaActive = hash === "#teoria" || /^#teoria\/ut-\d+$/.test(hash);
   let html = `
     <a href="#dashboard" class="nav-link ${hash === "#dashboard" ? "active" : ""}">Dashboard</a>
+    <a href="#roadmap" class="nav-link ${hash === "#roadmap" ? "active" : ""}">Roadmap 18/02/2027</a>
     <a href="#teoria" class="nav-link ${isTeoriaActive ? "active" : ""}">Teoría</a>
     <a href="#teoria/machete" class="nav-link ${hash === "#teoria/machete" ? "active" : ""}">Machete de Fórmulas</a>
-    <a href="#simulacro" class="nav-link ${hash === "#simulacro" ? "active" : ""}">Simulacro (4 MC)</a>
+    <a href="#simulacro" class="nav-link ${hash === "#simulacro" ? "active" : ""}">Simulacro de Final</a>
   `;
   for (const b of state.meta.bloques) {
     html += `<div class="nav-group"><div class="nav-group-title">${escapeHtml(b.name)}</div>`;
@@ -283,9 +391,25 @@ function renderDashboard() {
   const p = countStats(state.practica);
   const d = countStats(state.demo);
   const m = countStats(state.mc);
+  const cd = getExamCountdown();
+  const curWeek = getCurrentRoadmapWeek(cd.todayIso);
 
   let html = `
     <h1>Progreso General</h1>
+    <div class="card roadmap-hero">
+      <div class="item-header" style="margin-bottom:0.35rem">
+        <div>
+          <div class="item-id">Meta Final · 18/02/2027 · ${escapeHtml(curWeek.label)}</div>
+          <strong>${escapeHtml(curWeek.title)}</strong>
+        </div>
+        <span class="badge ${cd.daysLeft <= 10 ? "badge-warn" : "badge-ok"}">${escapeHtml(cd.label)}</span>
+      </div>
+      <div class="muted" style="font-size:0.86rem;margin-bottom:0.6rem">${escapeHtml(curWeek.focus)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+        <a href="#roadmap" class="btn btn-sm btn-primary" style="text-decoration:none">Ver Roadmap completo</a>
+        <a href="#simulacro" class="btn btn-sm" style="text-decoration:none">Simulacro Final (10 pts)</a>
+      </div>
+    </div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <strong>Avance total: ${g.done} / ${g.total} (${progressPct(g)}%)</strong>
@@ -847,19 +971,301 @@ function renderMcCard(it) {
   </article>`;
 }
 
-function generateSimulacro(onlyPending) {
-  const pool = onlyPending ? state.mc.filter((x) => getStatus(x.id) !== "done") : state.mc;
-  const copy = [...pool];
+function shuffleCopy(arr) {
+  const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
+  return copy;
+}
+
+function stopSimTimer() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+  state.timerRunning = false;
+}
+
+function formatTimer(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+function timerBadgeClass(sec) {
+  if (sec <= 0) return "badge-err";
+  if (sec <= 600) return "badge-warn";
+  return "badge-ok";
+}
+
+function updateTimerDom() {
+  const el = document.getElementById("sim-timer-display");
+  if (el) {
+    el.textContent = formatTimer(state.timerSeconds);
+    el.className = `badge sim-timer ${timerBadgeClass(state.timerSeconds)}`;
+  }
+  const btn = document.getElementById("sim-timer-toggle");
+  if (btn) btn.textContent = state.timerRunning ? "Pausar" : "Iniciar";
+}
+
+function toggleSimTimer() {
+  if (state.timerRunning) {
+    stopSimTimer();
+    updateTimerDom();
+    return;
+  }
+  if (state.timerSeconds <= 0) state.timerSeconds = 3600;
+  state.timerRunning = true;
+  state.timerInterval = setInterval(() => {
+    state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+    if (state.timerSeconds === 0) stopSimTimer();
+    updateTimerDom();
+  }, 1000);
+  updateTimerDom();
+}
+
+function generateFinalSimulacro(onlyPending) {
+  const pickPool = (arr) => {
+    if (!onlyPending) return arr;
+    const pend = arr.filter((x) => getStatus(x.id) !== "done");
+    return pend.length ? pend : arr;
+  };
+
+  const demoPool = shuffleCopy(pickPool(state.demo));
+  const demo = demoPool[0] || state.demo[0];
+
+  const pracPool = shuffleCopy(pickPool(state.practica));
+  const p1 = pracPool[0] || state.practica[0];
+  let p2 = pracPool.find((x) => x.id !== p1.id && x.bloque !== p1.bloque);
+  if (!p2) p2 = state.practica.find((x) => x.id !== p1.id && x.bloque !== p1.bloque) || pracPool[1] || state.practica[1];
+
+  const mcPool = shuffleCopy(pickPool(state.mc));
+  const mcs = [];
+  const usedUts = new Set();
+  for (const q of mcPool) {
+    if (mcs.length >= 4) break;
+    if (!usedUts.has(q.ut)) {
+      mcs.push(q);
+      usedUts.add(q.ut);
+    }
+  }
+  for (const q of mcPool) {
+    if (mcs.length >= 4) break;
+    if (!mcs.some((m) => m.id === q.id)) mcs.push(q);
+  }
+
+  stopSimTimer();
+  state.timerSeconds = 3600;
+  state.finalExam = {
+    demo,
+    practicas: [p1, p2].filter(Boolean),
+    mcs,
+    mcAnswers: {},
+    selfScores: {},
+    submitted: false,
+  };
+}
+
+function calcFinalScore(ex) {
+  let mcPts = 0;
+  for (const q of ex.mcs) {
+    if ((q.correct || []).includes(ex.mcAnswers[q.id])) mcPts++;
+  }
+  let openPts = ex.selfScores[ex.demo.id] || 0;
+  for (const p of ex.practicas) openPts += ex.selfScores[p.id] || 0;
+  return { mcPts, openPts, total: mcPts + openPts };
+}
+
+function renderSelfGradeControls(itemId, currentPts) {
+  return `<div class="sim-self-grade">
+    <span class="muted">Autoevaluación (pts):</span>
+    ${[0, 1, 2]
+      .map(
+        (pts) =>
+          `<button type="button" class="btn btn-sm ${currentPts === pts ? "btn-primary" : ""}" data-self-id="${escapeHtml(itemId)}" data-self-pts="${pts}">${pts} pt${pts === 1 ? "" : "s"}</button>`
+      )
+      .join("")}
+  </div>`;
+}
+
+function renderFinalSimulacro() {
+  if (!state.finalExam) generateFinalSimulacro(false);
+  const ex = state.finalExam;
+  const score = calcFinalScore(ex);
+
+  let html = `
+    <div class="card sim-toolbar">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center">
+        <button id="final-new-all" class="btn btn-sm btn-primary">Nuevo Final (todos)</button>
+        <button id="final-new-pend" class="btn btn-sm">Nuevo Final (no dominados)</button>
+      </div>
+      <div class="sim-timer-group">
+        <span id="sim-timer-display" class="badge sim-timer ${timerBadgeClass(state.timerSeconds)}">${formatTimer(state.timerSeconds)}</span>
+        <button id="sim-timer-toggle" class="btn btn-sm">${state.timerRunning ? "Pausar" : "Iniciar"}</button>
+        <button id="sim-timer-reset" class="btn btn-sm">Reiniciar 60:00</button>
+      </div>
+      ${
+        ex.submitted
+          ? `<div class="sim-verdict">
+              <span class="badge ${score.total >= 6 ? "badge-ok" : "badge-err"}" style="font-size:0.92rem">
+                Puntaje: ${score.total} / 10 — ${score.total >= 6 ? "APROBADO" : "A REPASAR"}
+              </span>
+              <span class="muted" style="font-size:0.82rem">MC: ${score.mcPts}/4 · Desarrollo+Práctica: ${score.openPts}/6</span>
+            </div>`
+          : `<div class="muted" style="font-size:0.82rem;flex-basis:100%">Formato real: 1 Desarrollo (2 pts) + 2 Práctica de bloques distintos (4 pts) + 4 Multiple Choice (4 pts). Se aprueba con 6/10 en ≤ 60 min.</div>`
+      }
+    </div>
+  `;
+
+  if (ex.demo) {
+    const d = ex.demo;
+    html += `
+      <article class="card">
+        <div class="item-header">
+          <div>
+            <div class="item-id">Consigna 1 · Desarrollo (2 pts) · UT ${d.ut} · ${escapeHtml(d.id)}</div>
+            <h3 class="item-title">${escapeHtml(d.title)}</h3>
+          </div>
+          ${ex.submitted ? renderStatusButtons(d.id, "demo", d.ut) : ""}
+        </div>
+        <div class="md-body">${renderMarkdown(d.prompt_md)}</div>
+        ${
+          ex.submitted
+            ? `${renderSelfGradeControls(d.id, ex.selfScores[d.id])}
+               <div class="solution-box md-body">${renderMarkdown(d.derivation_md)}</div>`
+            : ""
+        }
+      </article>
+    `;
+  }
+
+  ex.practicas.forEach((p, idx) => {
+    html += `
+      <article class="card">
+        <div class="item-header">
+          <div>
+            <div class="item-id">Consigna ${idx + 2} · Práctica (2 pts) · UT ${p.ut} (${escapeHtml(p.bloque)}) · ${escapeHtml(p.id)}</div>
+            <h3 class="item-title">${escapeHtml(p.title)}</h3>
+          </div>
+          ${ex.submitted ? renderStatusButtons(p.id, "practica", p.ut) : ""}
+        </div>
+        <div class="md-body">${renderMarkdown(p.statement_md)}</div>
+        ${
+          ex.submitted
+            ? `${renderSelfGradeControls(p.id, ex.selfScores[p.id])}
+               <div class="solution-box">${renderPracticaSolution(p)}</div>`
+            : ""
+        }
+      </article>
+    `;
+  });
+
+  ex.mcs.forEach((q, idx) => {
+    const chosen = ex.mcAnswers[q.id];
+    const opts = (q.options || [])
+      .map((o) => {
+        let cls = "mc-opt";
+        if (ex.submitted) {
+          if ((q.correct || []).includes(o.letra)) cls += " correct";
+          else if (chosen === o.letra) cls += " wrong";
+        } else if (chosen === o.letra) {
+          cls += " selected";
+        }
+        return `<button class="${cls}" aria-pressed="${chosen === o.letra}" data-final-mc="${escapeHtml(q.id)}" data-final-opt="${escapeHtml(o.letra)}">
+          <strong>${escapeHtml(o.letra)})</strong> ${renderMarkdown(o.texto).replace(/<\/?p>/g, "")}
+        </button>`;
+      })
+      .join("");
+
+    const imgsHtml = (q.images || [])
+      .filter((im) => !(q.question_md || "").includes(im))
+      .map((im) => `<img class="item-img" src="/img/${escapeHtml(im)}" alt="Figura ${q.id}" loading="lazy" />`)
+      .join("");
+
+    html += `
+      <article class="card">
+        <div class="item-header">
+          <div class="item-id">Consigna ${idx + 4} · Multiple Choice (1 pt) · UT ${q.ut} · ${escapeHtml(q.id)}</div>
+          ${ex.submitted ? renderStatusButtons(q.id, "mc", q.ut) : ""}
+        </div>
+        <div class="md-body">${renderMarkdown(q.question_md)}</div>
+        ${imgsHtml}
+        <div class="mc-options">${opts || `<div class="muted">Pregunta sin opciones de letra: ${escapeHtml(q.correct_text)}</div>`}</div>
+        ${
+          ex.submitted
+            ? `<div class="just-box md-body"><strong>Correcta:</strong> ${escapeHtml((q.correct || []).join(", ") || q.correct_text)}<br/>${renderMarkdown(q.justification)}</div>`
+            : ""
+        }
+      </article>
+    `;
+  });
+
+  if (!ex.submitted) {
+    html += `<button id="final-submit" class="btn btn-primary btn-block">Corregir y revelar soluciones</button>`;
+  }
+  return html;
+}
+
+function renderExamenesReales() {
+  if (!state.examenes.length) {
+    return `<div class="card muted">No hay exámenes reales cargados todavía.</div>`;
+  }
+  const typeLabel = { demo: "Desarrollo", practica: "Práctica", mc: "Multiple Choice" };
+  return state.examenes
+    .map(
+      (ex) => `
+      <div class="card">
+        <div class="item-header">
+          <div>
+            <div class="item-id">${escapeHtml(ex.date)} · ${ex.duration_min} min · ${ex.total_points} pts (aprueba con ${ex.pass_points})</div>
+            <h2 class="item-title">${escapeHtml(ex.title)}</h2>
+          </div>
+          <div style="display:flex;gap:0.4rem">
+            <button type="button" id="reales-open-all" class="btn btn-sm">Expandir todo</button>
+            <button type="button" id="reales-close-all" class="btn btn-sm">Ocultar todo</button>
+          </div>
+        </div>
+        <p class="muted" style="margin:0.25rem 0 0">${escapeHtml(ex.summary || "")}</p>
+      </div>
+      ${ex.items
+        .map(
+          (it) => `<article class="card">
+            <div class="exam-item-meta">
+              <span class="badge badge-muted">Consigna ${it.num} · ${it.points} pt${it.points === 1 ? "" : "s"}</span>
+              <span class="badge badge-muted">${typeLabel[it.type] || it.type}</span>
+              <a href="#ut-${it.ut}" class="btn btn-sm" style="text-decoration:none">Ir a UT ${it.ut}</a>
+            </div>
+            <h3 class="item-title">${escapeHtml(it.title)}</h3>
+            <div class="md-body" style="margin-top:0.45rem">${renderMarkdown(it.prompt_md)}</div>
+            ${
+              it.diagram
+                ? `<figure class="fbd-figure">${it.diagram.svg}<figcaption class="fbd-caption">${escapeHtml(it.diagram.caption)}</figcaption></figure>`
+                : ""
+            }
+            <div class="practice-actions">
+              <button type="button" class="btn btn-sm toggle-sol" aria-expanded="false" data-closed-label="Ver resolución">Ver resolución</button>
+            </div>
+            <div class="solution-box hidden md-body">${renderMarkdown(it.solution_md)}</div>
+          </article>`
+        )
+        .join("")}
+    `
+    )
+    .join("");
+}
+
+function generateSimulacro(onlyPending) {
+  const pool = onlyPending ? state.mc.filter((x) => getStatus(x.id) !== "done") : state.mc;
+  const copy = shuffleCopy(pool);
   state.simQuestions = copy.slice(0, 4);
   state.simAnswers = {};
   state.simSubmitted = false;
 }
 
-function renderSimulacro() {
+function renderMc4Simulacro() {
   if (!state.simQuestions.length) generateSimulacro(false);
   let score = 0;
   if (state.simSubmitted) {
@@ -869,7 +1275,6 @@ function renderSimulacro() {
   }
 
   let html = `
-    <h1>Simulacro de Final (4 Multiple Choice)</h1>
     <div class="card" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between">
       <div>
         <button id="sim-new-all" class="btn btn-sm btn-primary">Nuevo (todas)</button>
@@ -919,17 +1324,134 @@ function renderSimulacro() {
   if (!state.simSubmitted) {
     html += `<button id="sim-submit" class="btn btn-primary btn-block">Corregir simulacro</button>`;
   }
+  return html;
+}
 
-  $main.innerHTML = html;
+function renderSimulacro() {
+  const modeTabs = `
+    <h1>Simulacro de Final</h1>
+    <div class="tabs">
+      <button type="button" class="tab-btn ${state.simMode === "final" ? "active" : ""}" data-sim-mode="final">Examen Final (10 pts · 60 min)</button>
+      <button type="button" class="tab-btn ${state.simMode === "reales" ? "active" : ""}" data-sim-mode="reales">Exámenes Reales (${state.examenes.length})</button>
+      <button type="button" class="tab-btn ${state.simMode === "mc4" ? "active" : ""}" data-sim-mode="mc4">Rápido (4 MC)</button>
+    </div>
+  `;
+
+  let body = "";
+  if (state.simMode === "final") body = renderFinalSimulacro();
+  else if (state.simMode === "reales") body = renderExamenesReales();
+  else body = renderMc4Simulacro();
+
+  $main.innerHTML = modeTabs + body;
   applyMath($main);
+}
+
+function renderRoadmap() {
+  const cd = getExamCountdown();
+  const curWeek = getCurrentRoadmapWeek(cd.todayIso);
+  const coreItems = [...state.teoria, ...state.practica, ...state.demo];
+  const coreStats = countStats(coreItems);
+  const mcStats = countStats(state.mc);
+  const allStats = countStats(getAllItems());
+
+  const weeksHtml = ROADMAP_WEEKS.map((w) => {
+    const isCurrent = w.id === curWeek.id;
+    if (w.isSprint) {
+      const tStats = countStats(state.teoria);
+      const pStats = countStats(state.practica);
+      const dStats = countStats(state.demo);
+      return `<article class="card roadmap-week ${isCurrent ? "current" : ""}">
+        <div class="item-header">
+          <div>
+            <div class="item-id">${escapeHtml(w.label)}</div>
+            <h3 class="item-title">${escapeHtml(w.title)}</h3>
+          </div>
+          <span class="badge ${isCurrent ? "badge-ok" : "badge-muted"}">${isCurrent ? "Semana actual" : "Recta final"}</span>
+        </div>
+        <p class="muted" style="margin:0.2rem 0 0.6rem;font-size:0.88rem">${escapeHtml(w.focus)}</p>
+        <div class="roadmap-metrics">
+          <span>Teoría: <strong>${tStats.done}/${tStats.total}</strong></span>
+          <span>Práctica: <strong>${pStats.done}/${pStats.total}</strong></span>
+          <span>Desarrollo: <strong>${dStats.done}/${dStats.total}</strong></span>
+          <span>Repasar pendientes: <strong>${allStats.review}</strong></span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progressPct(coreStats)}%"></div></div>
+        <div class="roadmap-chips">
+          <a href="#simulacro" class="roadmap-chip">Simulacro Final (10 pts · 60 min)</a>
+          <a href="#teoria/machete" class="roadmap-chip">Machete a libro cerrado</a>
+          <a href="#dashboard" class="roadmap-chip">Ver tablero general</a>
+        </div>
+      </article>`;
+    }
+
+    const utSet = new Set(w.uts);
+    const wCore = coreItems.filter((x) => utSet.has(x.ut));
+    const wMc = state.mc.filter((x) => utSet.has(x.ut));
+    const cs = countStats(wCore);
+    const ms = countStats(wMc);
+    const corePct = progressPct(cs);
+    const badgeCls = isCurrent ? "badge-ok" : corePct === 100 ? "badge-ok" : "badge-muted";
+    const badgeText = isCurrent ? "Semana actual" : corePct === 100 ? "Core listo" : "Pendiente";
+
+    const chips = w.uts
+      .map(
+        (ut) =>
+          `<a href="#teoria/ut-${ut}" class="roadmap-chip">Teoría UT ${ut}</a><a href="#ut-${ut}" class="roadmap-chip">UT ${ut} · Práctica/Demos/MC</a>`
+      )
+      .join("");
+
+    return `<article class="card roadmap-week ${isCurrent ? "current" : ""}">
+      <div class="item-header">
+        <div>
+          <div class="item-id">${escapeHtml(w.label)}</div>
+          <h3 class="item-title">${escapeHtml(w.title)}</h3>
+        </div>
+        <span class="badge ${badgeCls}">${badgeText}</span>
+      </div>
+      <p class="muted" style="margin:0.2rem 0 0.6rem;font-size:0.88rem">${escapeHtml(w.focus)}</p>
+      <div class="roadmap-metrics">
+        <span>Core (T+P+D): <strong>${cs.done}/${cs.total} (${corePct}%)</strong></span>
+        <span>MC: <strong>${ms.done}/${ms.total} (${progressPct(ms)}%)</strong></span>
+        <span>Repasar: <strong>${cs.review + ms.review}</strong></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${corePct}%"></div></div>
+      <div class="roadmap-chips">${chips}</div>
+    </article>`;
+  }).join("");
+
+  $main.innerHTML = `
+    <h1>Roadmap al Final — 18/02/2027</h1>
+    <div class="card roadmap-hero">
+      <div class="item-header" style="margin-bottom:0.4rem">
+        <div>
+          <div class="item-id">Objetivo: Aprobar (≥ 6/10) · 8 semanas</div>
+          <strong>${escapeHtml(cd.label)} · ${escapeHtml(curWeek.label)}</strong>
+        </div>
+        <span class="badge ${cd.daysLeft <= 10 ? "badge-warn" : "badge-ok"}" style="font-size:0.9rem">${escapeHtml(cd.label)}</span>
+      </div>
+      <div class="roadmap-metrics">
+        <span>Core (Teoría+Práctica+Demos): <strong>${coreStats.done}/${coreStats.total} (${progressPct(coreStats)}%)</strong></span>
+        <span>Multiple Choice: <strong>${mcStats.done}/${mcStats.total} (${progressPct(mcStats)}%)</strong></span>
+        <span>En Repasar: <strong>${allStats.review}</strong></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progressPct(coreStats)}%"></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.65rem">
+        <a href="#simulacro" class="btn btn-sm btn-primary" style="text-decoration:none">Simulacro Final (10 pts)</a>
+        <a href="#teoria/machete" class="btn btn-sm" style="text-decoration:none">Machete de Fórmulas</a>
+      </div>
+    </div>
+    ${weeksHtml}
+  `;
 }
 
 function route() {
   const hash = location.hash || "#dashboard";
+  if (hash !== "#simulacro") stopSimTimer();
   renderSidebar();
   refreshNavProgress();
   closeMobileSidebar();
 
+  if (hash === "#roadmap") return renderRoadmap();
   if (hash === "#simulacro") return renderSimulacro();
   if (hash === "#teoria") return renderTeoriaHome();
   if (hash === "#teoria/machete") return renderMachete();
@@ -951,7 +1473,7 @@ $main.addEventListener("click", (e) => {
     return;
   }
 
-  const tabBtn = e.target.closest(".tab-btn");
+  const tabBtn = e.target.closest(".tab-btn[data-tab]");
   if (tabBtn) {
     state.activeTab = tabBtn.dataset.tab;
     state.mcLimit = 30;
@@ -1036,6 +1558,62 @@ $main.addEventListener("click", (e) => {
   }
 
   // Simulacro events
+  const simModeBtn = e.target.closest("[data-sim-mode]");
+  if (simModeBtn) {
+    state.simMode = simModeBtn.dataset.simMode;
+    if (state.simMode !== "final") stopSimTimer();
+    renderSimulacro();
+    return;
+  }
+  if (e.target.id === "sim-timer-toggle") {
+    toggleSimTimer();
+    return;
+  }
+  if (e.target.id === "sim-timer-reset") {
+    stopSimTimer();
+    state.timerSeconds = 3600;
+    updateTimerDom();
+    return;
+  }
+  if (e.target.id === "final-new-all") {
+    generateFinalSimulacro(false);
+    renderSimulacro();
+    return;
+  }
+  if (e.target.id === "final-new-pend") {
+    generateFinalSimulacro(true);
+    renderSimulacro();
+    return;
+  }
+  if (e.target.id === "final-submit" && state.finalExam) {
+    stopSimTimer();
+    state.finalExam.submitted = true;
+    renderSimulacro();
+    return;
+  }
+  const finalMcOpt = e.target.closest("[data-final-mc]");
+  if (finalMcOpt && state.finalExam && !state.finalExam.submitted) {
+    state.finalExam.mcAnswers[finalMcOpt.dataset.finalMc] = finalMcOpt.dataset.finalOpt;
+    renderSimulacro();
+    return;
+  }
+  const selfBtn = e.target.closest("[data-self-id]");
+  if (selfBtn && state.finalExam) {
+    state.finalExam.selfScores[selfBtn.dataset.selfId] = Number(selfBtn.dataset.selfPts);
+    renderSimulacro();
+    return;
+  }
+  if (e.target.id === "reales-open-all" || e.target.id === "reales-close-all") {
+    const open = e.target.id === "reales-open-all";
+    $main.querySelectorAll(".solution-box").forEach((box) => box.classList.toggle("hidden", !open));
+    $main.querySelectorAll(".toggle-sol").forEach((btn) => {
+      const closedLabel = btn.dataset.closedLabel || "Ver resolución";
+      btn.dataset.closedLabel = closedLabel;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Ocultar" : closedLabel;
+    });
+    return;
+  }
   const simOpt = e.target.closest("[data-sim-q]");
   if (simOpt && !state.simSubmitted) {
     state.simAnswers[simOpt.dataset.simQ] = simOpt.dataset.simOpt;
@@ -1153,18 +1731,20 @@ window.addEventListener("hashchange", route);
 
 (async () => {
   try {
-    const [meta, teoria, practica, demo, mc] = await Promise.all([
+    const [meta, teoria, practica, demo, mc, examenes] = await Promise.all([
       fetchJson("/data/meta.json"),
       fetchJson("/data/teoria.json"),
       fetchJson("/data/practica.json"),
       fetchJson("/data/demostraciones.json"),
       fetchJson("/data/mc.json"),
+      fetchJson("/data/examenes_reales.json").catch(() => []),
     ]);
     state.meta = meta;
     state.teoria = teoria;
     state.practica = practica;
     state.demo = demo;
     state.mc = mc;
+    state.examenes = examenes;
     await syncFromServer();
     route();
   } catch (err) {

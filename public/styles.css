@@ -710,3 +710,92 @@ body {
   }
   .sidebar.open { transform: translateX(0); }
 }
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sim-timer-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sim-timer {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem 0.6rem;
+}
+
+.sim-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex-basis: 100%;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+}
+
+.sim-self-grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.exam-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.roadmap-hero {
+  border-left: 4px solid var(--accent);
+}
+
+.roadmap-week.current {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.roadmap-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.roadmap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.roadmap-chip {
+  display: inline-block;
+  padding: 0.24rem 0.58rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.roadmap-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
