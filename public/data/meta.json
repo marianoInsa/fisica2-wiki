@@ -47,8 +47,8 @@
       "bloque": "1. Electricidad",
       "counts": {
         "teoria": 1,
-        "practica": 4,
-        "demo": 2,
+        "practica": 7,
+        "demo": 5,
         "mc": 133
       }
     },
@@ -58,9 +58,9 @@
       "bloque": "1. Electricidad",
       "counts": {
         "teoria": 1,
-        "practica": 3,
-        "demo": 2,
-        "mc": 49
+        "practica": 4,
+        "demo": 3,
+        "mc": 51
       }
     },
     {
@@ -69,9 +69,9 @@
       "bloque": "1. Electricidad",
       "counts": {
         "teoria": 1,
-        "practica": 3,
-        "demo": 2,
-        "mc": 53
+        "practica": 4,
+        "demo": 4,
+        "mc": 57
       }
     },
     {
@@ -80,9 +80,9 @@
       "bloque": "1. Electricidad",
       "counts": {
         "teoria": 1,
-        "practica": 3,
-        "demo": 2,
-        "mc": 50
+        "practica": 4,
+        "demo": 4,
+        "mc": 56
       }
     },
     {
@@ -91,9 +91,9 @@
       "bloque": "2. Magnetismo",
       "counts": {
         "teoria": 1,
-        "practica": 3,
-        "demo": 2,
-        "mc": 42
+        "practica": 4,
+        "demo": 3,
+        "mc": 45
       }
     },
     {
@@ -102,9 +102,9 @@
       "bloque": "2. Magnetismo",
       "counts": {
         "teoria": 1,
-        "practica": 3,
-        "demo": 2,
-        "mc": 53
+        "practica": 7,
+        "demo": 5,
+        "mc": 55
       }
     },
     {
@@ -113,9 +113,9 @@
       "bloque": "2. Magnetismo",
       "counts": {
         "teoria": 1,
-        "practica": 3,
-        "demo": 1,
-        "mc": 45
+        "practica": 5,
+        "demo": 5,
+        "mc": 50
       }
     },
     {
@@ -124,9 +124,9 @@
       "bloque": "2. Magnetismo",
       "counts": {
         "teoria": 1,
-        "practica": 2,
-        "demo": 1,
-        "mc": 35
+        "practica": 3,
+        "demo": 2,
+        "mc": 38
       }
     },
     {
@@ -135,9 +135,9 @@
       "bloque": "1. Electricidad",
       "counts": {
         "teoria": 1,
-        "practica": 2,
-        "demo": 2,
-        "mc": 47
+        "practica": 3,
+        "demo": 3,
+        "mc": 50
       }
     },
     {
@@ -146,9 +146,9 @@
       "bloque": "2. Magnetismo",
       "counts": {
         "teoria": 1,
-        "practica": 2,
-        "demo": 1,
-        "mc": 45
+        "practica": 3,
+        "demo": 2,
+        "mc": 47
       }
     },
     {
@@ -157,9 +157,9 @@
       "bloque": "3. Óptica",
       "counts": {
         "teoria": 1,
-        "practica": 2,
-        "demo": 1,
-        "mc": 45
+        "practica": 3,
+        "demo": 2,
+        "mc": 47
       }
     },
     {
@@ -168,9 +168,9 @@
       "bloque": "3. Óptica",
       "counts": {
         "teoria": 1,
-        "practica": 2,
+        "practica": 3,
         "demo": 1,
-        "mc": 43
+        "mc": 44
       }
     },
     {
@@ -179,9 +179,9 @@
       "bloque": "3. Óptica",
       "counts": {
         "teoria": 1,
-        "practica": 2,
+        "practica": 3,
         "demo": 1,
-        "mc": 44
+        "mc": 46
       }
     },
     {
@@ -190,7 +190,7 @@
       "bloque": "4. Termodinámica",
       "counts": {
         "teoria": 1,
-        "practica": 3,
+        "practica": 4,
         "demo": 1,
         "mc": 51
       }
@@ -209,11 +209,13 @@
   ],
   "totals": {
     "teoria": 15,
-    "practica": 40,
-    "demo": 23,
-    "mc": 778,
+    "practica": 60,
+    "demo": 43,
+    "mc": 813,
     "mc_pdf": 691,
     "mc_modelos": 87,
-    "all": 856
+    "mc_extra": 35,
+    "examenes": 1,
+    "all": 931
   }
 }

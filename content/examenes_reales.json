@@ -1,0 +1,94 @@
+[
+  {
+    "id": "EX-FINAL-2026-04-16",
+    "title": "Examen Final Real de Física II — 16/04/2026",
+    "date": "2026-04-16",
+    "kind": "final",
+    "duration_min": 60,
+    "total_points": 10,
+    "pass_points": 6,
+    "summary": "Formato oficial exacto del examen final de Física II (10 puntos, 60 minutos): 1 deducción (2 pts), 2 problemas prácticos cortos (4 pts), 3 multiple choice (3 pts) y 1 análisis dimensional (1 pt).",
+    "items": [
+      {
+        "num": 1,
+        "points": 2,
+        "type": "demo",
+        "ut": 1,
+        "ref_id": "D-UT01-03",
+        "title": "Campo eléctrico de un hilo finito cargado en su mediatriz",
+        "prompt_md": "Hallar la expresión del campo eléctrico de un hilo cargado con densidad uniforme de carga $\\lambda$ y longitud $L$ en un punto a una distancia $y$ respecto del centro del hilo y que equidiste de los extremos.",
+        "solution_md": "- Por simetría, las componentes horizontales $dE_x$ se cancelan y solo sobrevive $E_y$:\n$$dE_y = k_e\\frac{\\lambda\\,dx}{x^2+y^2}\\frac{y}{\\sqrt{x^2+y^2}} = \\frac{k_e\\lambda y\\,dx}{(x^2+y^2)^{3/2}}$$\n- Integrando de $-L/2$ a $+L/2$ (sustitución $x = y\\tan\\theta$):\n$$\\boxed{E_y = \\frac{k_e\\lambda L}{y\\sqrt{(L/2)^2 + y^2}} = \\frac{\\lambda L}{4\\pi\\varepsilon_0 y\\sqrt{\\frac{L^2}{4}+y^2}}}$$",
+        "diagram": null
+      },
+      {
+        "num": 2,
+        "points": 2,
+        "type": "practica",
+        "ut": 6,
+        "ref_id": "P-UT06-04",
+        "title": "Anulación del campo magnético de una espira con un hilo infinito",
+        "prompt_md": "Por una espira plana de radio $R = 5\\text{ cm}$ en el plano $XZ$ y con centro en el origen circula una corriente de $1\\text{ A}$. Calcular cómo (en qué plano, eje, sentido, etc.) y a qué distancia se debe colocar un hilo infinito por el que circula una corriente de $10\\text{ A}$, que anule el campo magnético en el centro de la espira.",
+        "solution_md": "- Igualando módulos en el origen: $\\frac{\\mu_0 I_1}{2R} = \\frac{\\mu_0 I_2}{2\\pi d} \\implies d = \\frac{I_2 R}{\\pi I_1} = \\frac{10\\cdot 0{,}05}{\\pi\\cdot 1} \\approx 0{,}159\\text{ m} = 15{,}9\\text{ cm}$.\n- **Ubicación y sentido:** El hilo debe ubicarse en el **plano $XZ$** ($y=0$), a $15{,}9\\text{ cm}$ del origen, con sentido de $I_2$ tal que $\\vec{B}_{\\text{hilo}}(0)$ apunte sobre el eje $Y$ en sentido opuesto a $\\vec{B}_{\\text{esp}}(0)$ (por ejemplo, paralelo al eje $Z$ en $x = +15{,}9\\text{ cm}$ con $I_2$ en $+Z$ si $\\vec{B}_{\\text{esp}}$ es $+Y$).",
+        "diagram": {
+          "caption": "La espira en el plano XZ y el hilo paralelo al eje Z a d = 15,9 cm generan campos opuestos sobre el eje Y en el origen.",
+          "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Espira en plano XZ e hilo infinito a 15.9 cm anulando B en el centro\"><circle cx=\"150\" cy=\"92\" r=\"46\" fill=\"none\" stroke=\"var(--fbd-current)\" stroke-width=\"2.6\"/><circle cx=\"150\" cy=\"92\" r=\"4\" fill=\"var(--fbd-text)\"/><text x=\"150\" y=\"80\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">O (B=0)</text><line x1=\"335\" y1=\"20\" x2=\"335\" y2=\"165\" stroke=\"var(--fbd-pos)\" stroke-width=\"3.2\"/><text x=\"348\" y=\"46\" fill=\"var(--fbd-pos)\" font-size=\"11\" font-weight=\"700\">Hilo I₂=10A</text><line x1=\"150\" y1=\"92\" x2=\"335\" y2=\"92\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"242\" y=\"84\" fill=\"var(--fbd-muted)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">d = 15,9 cm</text></svg>"
+        }
+      },
+      {
+        "num": 3,
+        "points": 2,
+        "type": "practica",
+        "ut": 14,
+        "ref_id": "P-UT14-04",
+        "title": "Temperatura de equilibrio en calorímetro (agua + cobre)",
+        "prompt_md": "Calcular la temperatura de equilibrio a la que se llega dentro de un calorímetro que contiene medio litro de agua pura a $20^\\circ\\text{C}$, si se sumerge un trozo de cobre de $200\\text{ gramos}$ a $100^\\circ\\text{C}$ ($c_{\\text{Cu}} = 0{,}092\\text{ cal}/(\\text{g}\\cdot\\text{K})$).",
+        "solution_md": "- $m_{\\text{agua}} = 500\\text{ g}$, $c_{\\text{agua}} = 1\\text{ cal}/(\\text{g}\\cdot\\text{K})$.\n- Balance térmico: $500(1)(T_e - 20) + 200(0{,}092)(T_e - 100) = 0 \\implies 518{,}4\\,T_e = 11840 \\implies \\boxed{T_e \\approx 22{,}84^\\circ\\text{C}}$.",
+        "diagram": null
+      },
+      {
+        "num": 4,
+        "points": 1,
+        "type": "mc",
+        "ut": 7,
+        "ref_id": "MC-2026-01",
+        "title": "Ley de Lenz: imán acercándose a una espira",
+        "prompt_md": "Sea una espira circular en el plano de este papel. Si se acerca un imán con el polo Norte hacia la espira, la corriente inducida circulará en sentido: a) Horario · b) Antihorario · c) No hay corriente inducida.",
+        "solution_md": "**Correcta: b) Antihorario.** Al crecer el flujo entrante del polo Norte, la espira genera $\\vec{B}_{\\text{ind}}$ saliente (polo Norte enfrentado al imán) $\\implies$ corriente antihoraria.",
+        "diagram": null
+      },
+      {
+        "num": 5,
+        "points": 1,
+        "type": "mc",
+        "ut": 2,
+        "ref_id": "MC-2026-02",
+        "title": "Carga negativa en campo eléctrico uniforme",
+        "prompt_md": "Si una partícula con carga negativa se coloca en una región donde existe un campo eléctrico uniforme, la partícula se moverá: a) Hacia los puntos de menor potencial eléctrico · b) Hacia los puntos de menor energía potencial eléctrica · c) Hacia los puntos de mayor energía potencial eléctrica · d) En sentido del campo eléctrico.",
+        "solution_md": "**Correcta: b) Hacia los puntos de menor energía potencial eléctrica.** La fuerza eléctrica sobre $q < 0$ va en sentido opuesto a $\\vec{E}$ (hacia mayor $V$, pero con $\\Delta U = q\\Delta V < 0$).",
+        "diagram": null
+      },
+      {
+        "num": 6,
+        "points": 1,
+        "type": "mc",
+        "ut": 11,
+        "ref_id": "MC-2026-03",
+        "title": "Condiciones de interferencia entre dos ondas",
+        "prompt_md": "(No requiere justificación) Para que se pueda analizar el fenómeno de interferencia entre dos ondas, se propone que estas dos ondas tengan: a) Igual longitud de onda · b) Igual longitud de onda y amplitud · c) Igual longitud de onda, y cualquier amplitud · d) Cualquier longitud de onda y amplitud.",
+        "solution_md": "**Correcta: b) Igual longitud de onda y amplitud.** La cátedra considera ondas coherentes de igual $\\lambda$ y amplitud para obtener contraste completo ($I_{\\text{mín}}=0$).",
+        "diagram": null
+      },
+      {
+        "num": 7,
+        "points": 1,
+        "type": "demo",
+        "ut": 10,
+        "ref_id": "D-UT10-02",
+        "title": "Análisis dimensional de la amplitud del Vector de Poynting",
+        "prompt_md": "Realizar el análisis dimensional de la expresión de la amplitud del vector de Poynting ($S_0 = \\frac{E_0^2}{\\mu_0 c}$) de acuerdo a lo que esta magnitud representa.",
+        "solution_md": "- Con $[E_0] = \\frac{\\text{N}}{\\text{C}}$, $[\\mu_0] = \\frac{\\text{T}\\cdot\\text{m}}{\\text{A}} = \\frac{\\text{N}}{\\text{A}^2}$, $[c] = \\frac{\\text{m}}{\\text{s}}$ y $\\text{C} = \\text{A}\\cdot\\text{s}$:\n$$[S_0] = \\frac{(\\text{N}/\\text{C})^2}{(\\text{N}/\\text{A}^2)(\\text{m}/\\text{s})} = \\frac{\\text{N}^2\\cdot\\text{A}^2\\cdot\\text{s}}{(\\text{A}\\cdot\\text{s})^2\\cdot\\text{N}\\cdot\\text{m}} = \\frac{\\text{N}\\cdot\\text{m}}{\\text{s}\\cdot\\text{m}^2} = \\frac{\\text{J}}{\\text{s}\\cdot\\text{m}^2} = \\boxed{\\frac{\\text{W}}{\\text{m}^2}}$$\n- Representa **potencia por unidad de área** (intensidad instantánea máxima de flujo energético).",
+        "diagram": null
+      }
+    ]
+  }
+]

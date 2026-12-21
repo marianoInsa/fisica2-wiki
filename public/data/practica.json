@@ -3063,5 +3063,1405 @@
         }
       ]
     }
+  },
+  {
+    "id": "P-UT01-05",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Campo nulo entre carga puntual e hilo infinito (1er Parcial 2026 Com. 1)",
+    "source": "`1er Parcial 2026 Com. 1 Tema 1` (Problema 1, 2 pts)",
+    "statement_md": "Una carga puntual $q = 1\\,\\mu\\text{C}$ está ubicada en el origen de coordenadas y un hilo infinitamente largo con densidad lineal $\\lambda = 2\\times 10^{-6}\\,\\text{C/m}$, paralelo al eje $Y$, corta al eje $X$ en $x = d = 1\\text{ m}$. Determinar los puntos sobre el eje $X$ en los cuales el campo eléctrico neto se anula.",
+    "solution_md": "- **Datos (SI):** $q = 1\\times 10^{-6}\\,\\text{C}$ en $x=0$, $\\lambda = 2\\times 10^{-6}\\,\\text{C/m}$ en $x=1\\text{ m}$.\n- **Resultado:** $\\vec{E} = \\vec{0}$ únicamente en $x = \\frac{\\sqrt{17}-1}{8} \\approx 0{,}390\\text{ m}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Ubicamos la carga puntual en el origen y el hilo infinito en x = 1 m para analizar los sentidos de E sobre el eje X.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Representamos los campos E_q y E_hilo en las tres regiones del eje X y destacamos su oposición entre 0 y d.",
+              "diagram": {
+                "caption": "Entre q (x=0) y el hilo (x=1 m), el campo de q apunta en +x y el del hilo en -x, permitiendo anulación en x = 0,390 m.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 200\" aria-label=\"Diagrama de carga puntual en origen e hilo infinito en x igual 1 m\"><line x1=\"30\" y1=\"110\" x2=\"450\" y2=\"110\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.8\" marker-end=\"url(#fbd-arr-axis)\"/><text x=\"460\" y=\"114\" fill=\"var(--fbd-muted)\" font-size=\"13\" font-weight=\"700\">x</text><line x1=\"360\" y1=\"25\" x2=\"360\" y2=\"185\" stroke=\"var(--fbd-pos)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"372\" y=\"38\" fill=\"var(--fbd-pos)\" font-size=\"12\" font-weight=\"700\">Hilo (+λ)</text><text x=\"372\" y=\"178\" fill=\"var(--fbd-muted)\" font-size=\"11\">x = 1,00 m</text><circle cx=\"110\" cy=\"110\" r=\"11\" fill=\"var(--fbd-pos)\" stroke=\"var(--fbd-bg)\" stroke-width=\"1.5\"/><text x=\"110\" y=\"114\" fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\">+</text><text x=\"110\" y=\"88\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">q (+1 μC)</text><circle cx=\"208\" cy=\"110\" r=\"5\" fill=\"var(--fbd-text)\"/><text x=\"208\" y=\"92\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">P (E=0)</text><line x1=\"208\" y1=\"110\" x2=\"268\" y2=\"110\" stroke=\"var(--fbd-field)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-field)\"/><text x=\"240\" y=\"132\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">E_q (+x)</text><line x1=\"208\" y1=\"110\" x2=\"148\" y2=\"110\" stroke=\"var(--fbd-force)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-force)\"/><text x=\"176\" y=\"132\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">E_λ (-x)</text><text x=\"208\" y=\"165\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"middle\">x ≈ 0,390 m</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Expresamos carga, densidad lineal y distancia en unidades SI junto con los campos de carga puntual e hilo infinito.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Registramos las magnitudes eléctricas y geométricas del problema en el Sistema Internacional.",
+              "content_md": "- $q = 1{,}0\\times 10^{-6}\\,\\text{C}$ en $x = 0$\n- $\\lambda = 2{,}0\\times 10^{-6}\\,\\text{C/m}$ en $x = d = 1{,}0\\,\\text{m}$\n- $k_e = \\dfrac{1}{4\\pi\\varepsilon_0} = 8{,}99\\times 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Planteamos los módulos de campo eléctrico de la carga puntual y del hilo infinito.",
+              "content_md": "- Campo de carga puntual: $E_q = \\dfrac{k_e |q|}{r^2}$\n- Campo de hilo infinito: $E_{\\lambda} = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r'} = \\dfrac{2 k_e \\lambda}{r'}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Descartamos las zonas exteriores donde ambos campos se suman e igualamos módulos en el tramo interior.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Analizamos el signo de ambos campos en las tres regiones del eje X.",
+              "content_md": "Como $q > 0$ y $\\lambda > 0$, para $x < 0$ ambos campos apuntan en $-\\hat{\\imath}$, y para $x > 1$ ambos apuntan en $+\\hat{\\imath}$ (nunca se anulan). Solo en $0 < x < 1\\text{ m}$ tienen sentidos opuestos ($\\vec{E}_q$ en $+\\hat{\\imath}$ y $\\vec{E}_\\lambda$ en $-\\hat{\\imath}$)."
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Igualamos los módulos de campo eléctrico en 0 < x < 1 m y reducimos a una ecuación cuadrática.",
+              "content_md": "Con $r = x$ y $r' = 1 - x$:\n$$\\frac{k_e q}{x^2} = \\frac{2 k_e \\lambda}{1 - x} \\implies \\frac{1\\times 10^{-6}}{x^2} = \\frac{2(2\\times 10^{-6})}{1 - x} \\implies 4 x^2 + x - 1 = 0$$"
+            },
+            {
+              "label": "Paso 6",
+              "summary": "Resolvemos la ecuación cuadrática y conservamos la raíz perteneciente al intervalo (0, 1).",
+              "content_md": "$$x = \\frac{-1 \\pm \\sqrt{1 - 4(4)(-1)}}{8} = \\frac{-1 \\pm \\sqrt{17}}{8}$$\nLa raíz positiva dentro de $(0, 1)$ es $x = \\frac{\\sqrt{17}-1}{8} \\approx 0{,}390\\,\\text{m}$ (la raíz negativa $-0{,}640\\,\\text{m}$ se descarta porque en $x < 0$ ambos campos apuntan hacia $-\\hat{\\imath}$)."
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Indicamos la coordenada exacta sobre el eje X donde se anula el campo eléctrico.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo eléctrico neto es nulo únicamente en x = 0,390 m.",
+              "content_md": "$$\\boxed{x = \\frac{\\sqrt{17}-1}{8}\\,\\text{m} \\approx 0{,}390\\,\\text{m} \\quad \\text{(punto }(0{,}390;\\,0;\\,0)\\text{ m)}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT01-06",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Ley de Gauss con densidad esférica no uniforme $\\rho(r) = 3\\times 10^{-6}\\,r$ (1er Parcial 2026 Com. 2 T1)",
+    "source": "`1er Parcial 2026 Com. 2 Tema 1` (Problema 1, 2 pts)",
+    "statement_md": "Calcular el campo eléctrico creado por una distribución de cargas con simetría esférica de radio $R = 10\\text{ cm}$ y densidad volumétrica $\\rho(r) = 3\\times 10^{-6}\\,r$ (en unidades del SI), en el punto $r = 5\\text{ cm}$.",
+    "solution_md": "- **Datos (SI):** $R = 0{,}10\\text{ m}$, $r = 0{,}05\\text{ m}$, $\\rho(r') = 3\\times 10^{-6}r'\\,\\text{C/m}^3$.\n- **Resultado:** $E(0{,}05\\text{ m}) \\approx 211{,}9\\text{ N/C}$ radial saliente.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Trazamos una esfera gaussiana concéntrica de radio r = 5 cm dentro de la esfera cargada de radio R = 10 cm.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Representamos la esfera cargada de radio R y la superficie gaussiana interior de radio r con campo radial saliente.",
+              "diagram": {
+                "caption": "Por simetría esférica, E es radial y constante sobre la superficie gaussiana concéntrica de radio r = 5 cm.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 200\" aria-label=\"Esfera cargada de radio R con superficie gaussiana interior de radio r\"><circle cx=\"210\" cy=\"100\" r=\"76\" fill=\"none\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"100\" r=\"38\" fill=\"none\" stroke=\"var(--fbd-field)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"210\" cy=\"100\" r=\"3\" fill=\"var(--fbd-text)\"/><line x1=\"210\" y1=\"100\" x2=\"248\" y2=\"100\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.6\"/><text x=\"229\" y=\"94\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">r</text><line x1=\"210\" y1=\"100\" x2=\"156\" y2=\"154\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.5\"/><text x=\"173\" y=\"130\" fill=\"var(--fbd-muted)\" font-size=\"11\" font-weight=\"700\">R</text><line x1=\"248\" y1=\"100\" x2=\"282\" y2=\"100\" stroke=\"var(--fbd-field)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-field)\"/><line x1=\"210\" y1=\"62\" x2=\"210\" y2=\"28\" stroke=\"var(--fbd-field)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-field)\"/><text x=\"295\" y=\"104\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"700\">E(r)</text><text x=\"355\" y=\"75\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"600\">R = 0,10 m</text><text x=\"355\" y=\"98\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"600\">r = 0,05 m</text><text x=\"355\" y=\"121\" fill=\"var(--fbd-muted)\" font-size=\"11\">ρ(r) = 3·10⁻⁶ r</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos los radios a metros y planteamos la Ley de Gauss con carga encerrada por integración volumétrica.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Expresamos radios y densidad volumétrica en unidades del SI.",
+              "content_md": "- $R = 0{,}10\\,\\text{m}$, $r = 0{,}05\\,\\text{m}$\n- $\\rho(r') = k\\,r'$ con $k = 3\\times 10^{-6}\\,\\text{C/m}^4$\n- $\\varepsilon_0 = 8{,}85\\times 10^{-12}\\,\\text{C}^2/(\\text{N}\\cdot\\text{m}^2)$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Combinamos el flujo gaussiano esférico con la integral de la densidad radial.",
+              "content_md": "- Ley de Gauss: $\\oint \\vec{E}\\cdot d\\vec{A} = E(4\\pi r^2) = \\dfrac{Q_{\\text{enc}}}{\\varepsilon_0}$\n- Carga encerrada: $Q_{\\text{enc}} = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Integramos la carga encerrada hasta r = 0,05 m y despejamos el campo eléctrico.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos la carga encerrada dentro de la esfera de radio r integrando capas esféricas.",
+              "content_md": "$$Q_{\\text{enc}}(r) = \\int_0^r (k\\,r')(4\\pi r'^2)\\,dr' = 4\\pi k \\int_0^r r'^3\\,dr' = \\pi k r^4$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Sustituimos Q_enc en la Ley de Gauss y evaluamos en r = 0,05 m.",
+              "content_md": "$$E(4\\pi r^2) = \\frac{\\pi k r^4}{\\varepsilon_0} \\implies E(r) = \\frac{k\\,r^2}{4\\varepsilon_0}$$\n$$E(0{,}05\\,\\text{m}) = \\frac{(3\\times 10^{-6})(0{,}05)^2}{4(8{,}85\\times 10^{-12})} = \\frac{7{,}5\\times 10^{-9}}{3{,}54\\times 10^{-11}} \\approx 211{,}9\\,\\text{N/C}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Reportamos el módulo y la dirección radial del campo eléctrico en r = 5 cm.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo eléctrico a 5 cm del centro vale 211,9 N/C en dirección radial saliente.",
+              "content_md": "$$\\boxed{\\vec{E}(r=5\\,\\text{cm}) \\approx 211{,}9\\,\\hat{r}\\,\\text{N/C}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT01-07",
+    "ut": 1,
+    "bloque": "1. Electricidad",
+    "title": "Superposición de plano infinito e hilo infinito (Recu 1er Parcial 2026)",
+    "source": "`Recuperatorio 1er Parcial 2026` (Problema 1, 2 pts)",
+    "statement_md": "Un plano infinito contenido en el plano $YZ$ tiene una distribución superficial uniforme $\\sigma = 1\\text{ C/m}^2$. Paralelo a él, a una distancia $a = 0{,}5\\text{ m}$ sobre el eje $X$, se encuentra un hilo infinito paralelo al eje $Y$ con densidad lineal $\\lambda = 1\\text{ C/m}$. Determine el campo eléctrico creado por ambos en el punto $B$ situado sobre el eje $X$ a una distancia $r_B = 0{,}60\\text{ m}$ del plano.",
+    "solution_md": "- **Datos (SI):** $\\sigma = 1\\text{ C/m}^2$ en $x=0$; $\\lambda = 1\\text{ C/m}$ en $x=0{,}5\\text{ m}$; punto $B$ en $x = 0{,}60\\text{ m}$.\n- **Resultado:** $\\vec{E}_B \\approx 2{,}36\\times 10^{11}\\,\\hat{\\imath}\\,\\text{N/C}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Ubicamos el plano infinito en x = 0, el hilo en x = 0,5 m y el punto B en x = 0,60 m con ambos campos en +x.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Trazamos ambos vectores de campo eléctrico apuntando hacia +x en el punto B.",
+              "diagram": {
+                "caption": "En B (x = 0,60 m), tanto el plano (+σ) como el hilo (+λ) generan campos en sentido +x que se suman.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 200\" aria-label=\"Plano infinito en x=0, hilo infinito en x=0.5 m y punto B en x=0.60 m\"><line x1=\"40\" y1=\"115\" x2=\"445\" y2=\"115\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.8\" marker-end=\"url(#fbd-arr-axis)\"/><text x=\"455\" y=\"119\" fill=\"var(--fbd-muted)\" font-size=\"13\" font-weight=\"700\">x</text><rect x=\"72\" y=\"25\" width=\"12\" height=\"155\" fill=\"var(--fbd-pos)\" opacity=\"0.35\" stroke=\"var(--fbd-pos)\" stroke-width=\"2\"/><text x=\"78\" y=\"18\" fill=\"var(--fbd-pos)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Plano (+σ)</text><line x1=\"250\" y1=\"25\" x2=\"250\" y2=\"180\" stroke=\"var(--fbd-pos)\" stroke-width=\"3.5\"/><text x=\"250\" y=\"18\" fill=\"var(--fbd-pos)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Hilo (+λ, a=0,5 m)</text><circle cx=\"305\" cy=\"115\" r=\"5\" fill=\"var(--fbd-text)\"/><text x=\"305\" y=\"96\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">B (0,60 m)</text><line x1=\"310\" y1=\"110\" x2=\"375\" y2=\"110\" stroke=\"var(--fbd-field)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-field)\"/><text x=\"346\" y=\"98\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\">E_plano</text><line x1=\"310\" y1=\"122\" x2=\"415\" y2=\"122\" stroke=\"var(--fbd-force)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-force)\"/><text x=\"370\" y=\"142\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\">E_hilo</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos las densidades de carga y las expresiones de campo de plano e hilo infinito.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Determinamos la distancia desde el punto B al hilo infinito.",
+              "content_md": "- $\\sigma = 1{,}0\\,\\text{C/m}^2$, $\\lambda = 1{,}0\\,\\text{C/m}$\n- Distancia de $B$ al plano: $r_B = 0{,}60\\,\\text{m}$ (irrelevante para plano infinito)\n- Distancia de $B$ al hilo: $d_{\\text{hilo}} = r_B - a = 0{,}60 - 0{,}50 = 0{,}10\\,\\text{m}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Escribimos los campos del plano infinito y del hilo infinito por superposición.",
+              "content_md": "- $E_{\\text{plano}} = \\dfrac{\\sigma}{2\\varepsilon_0}$, $\\quad E_{\\text{hilo}} = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 d_{\\text{hilo}}}$\n- $\\vec{E}_B = \\vec{E}_{\\text{plano}} + \\vec{E}_{\\text{hilo}}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos ambos campos individuales y los sumamos en sentido +x.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos el aporte uniforme del plano infinito y el aporte radial del hilo.",
+              "content_md": "$$E_{\\text{plano}} = \\frac{1{,}0}{2(8{,}85\\times 10^{-12})} \\approx 5{,}65\\times 10^{10}\\,\\text{N/C}$$\n$$E_{\\text{hilo}} = \\frac{1{,}0}{2\\pi(8{,}85\\times 10^{-12})(0{,}10)} \\approx 1{,}798\\times 10^{11}\\,\\text{N/C}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Sumamos ambos módulos porque en x > 0,5 m apuntan en el mismo sentido (+x).",
+              "content_md": "$$E_B = 5{,}65\\times 10^{10} + 17{,}98\\times 10^{10} = 2{,}363\\times 10^{11}\\,\\text{N/C}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Expresamos el vector campo eléctrico total en el punto B.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo eléctrico total en B apunta en sentido +x con módulo 2,36 × 10^11 N/C.",
+              "content_md": "$$\\boxed{\\vec{E}_B \\approx 2{,}36\\times 10^{11}\\,\\hat{\\imath}\\,\\text{N/C}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT02-04",
+    "ut": 2,
+    "bloque": "1. Electricidad",
+    "title": "Diferencia de potencial entre interior y exterior de esfera conductora (1er Parcial 2026 Com. 1)",
+    "source": "`1er Parcial 2026 Com. 1 Tema 1` (Problema 2, 2 pts)",
+    "statement_md": "Sea una esfera conductora aislada de radio $R = 5\\text{ cm}$ con carga $Q = 1\\,\\mu\\text{C}$. Calcular la diferencia de potencial entre un punto $A$ ubicado a $2\\text{ cm}$ y otro punto $B$ a $7\\text{ cm}$, medidos ambos respecto del centro de la esfera.",
+    "solution_md": "- **Datos (SI):** $R = 0{,}05\\text{ m}$, $Q = 1\\times 10^{-6}\\text{ C}$, $r_A = 0{,}02\\text{ m}$, $r_B = 0{,}07\\text{ m}$.\n- **Resultado:** $V_A - V_B \\approx 5{,}14\\times 10^4\\text{ V}$ ($51{,}4\\text{ kV}$).",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Ubicamos el punto A dentro de la esfera conductora equipotencial y el punto B en el exterior.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Mostramos la esfera conductora de radio 5 cm, el punto interior A (2 cm) y el punto exterior B (7 cm).",
+              "diagram": {
+                "caption": "Dentro del conductor (r ≤ R), el campo es nulo y el potencial es constante igual al de la superficie V(R).",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 195\" aria-label=\"Esfera conductora de radio 5 cm con punto A interior y punto B exterior\"><circle cx=\"180\" cy=\"98\" r=\"62\" fill=\"none\" stroke=\"var(--fbd-pos)\" stroke-width=\"2.4\"/><circle cx=\"180\" cy=\"98\" r=\"3\" fill=\"var(--fbd-text)\"/><circle cx=\"205\" cy=\"98\" r=\"4.5\" fill=\"var(--fbd-field)\"/><text x=\"205\" y=\"84\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">A (2 cm)</text><circle cx=\"268\" cy=\"98\" r=\"4.5\" fill=\"var(--fbd-force)\"/><text x=\"276\" y=\"84\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">B (7 cm)</text><line x1=\"180\" y1=\"98\" x2=\"136\" y2=\"142\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.5\"/><text x=\"148\" y=\"118\" fill=\"var(--fbd-muted)\" font-size=\"11\" font-weight=\"700\">R = 5 cm</text><text x=\"355\" y=\"75\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"600\">V_A = k_e Q / R</text><text x=\"355\" y=\"100\" fill=\"var(--fbd-force)\" font-size=\"12\" font-weight=\"600\">V_B = k_e Q / r_B</text><text x=\"355\" y=\"125\" fill=\"var(--fbd-muted)\" font-size=\"11\">E = 0 en r &lt; R</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos radios y carga al SI y aplicamos la expresión de potencial de una esfera conductora.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Pasamos los radios a metros y la carga a Coulombs.",
+              "content_md": "- $R = 0{,}05\\,\\text{m}$, $r_A = 0{,}02\\,\\text{m} < R$, $r_B = 0{,}07\\,\\text{m} > R$\n- $Q = 1{,}0\\times 10^{-6}\\,\\text{C}$, $k_e = 8{,}99\\times 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Usamos el potencial constante en el interior del conductor y el potencial coulombiano en el exterior.",
+              "content_md": "- Interior ($r \\le R$): $V(r) = \\dfrac{k_e Q}{R}$\n- Exterior ($r \\ge R$): $V(r) = \\dfrac{k_e Q}{r}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Evaluamos V_A en la superficie R y V_B en r_B y restamos ambos valores.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos el potencial en A usando R = 0,05 m (no r_A) porque todo el conductor es equipotencial.",
+              "content_md": "$$V_A = V(R) = \\frac{(8{,}99\\times 10^9)(1\\times 10^{-6})}{0{,}05} = 1{,}798\\times 10^5\\,\\text{V}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Calculamos el potencial en B (r_B = 0,07 m) y obtenemos la diferencia de potencial.",
+              "content_md": "$$V_B = \\frac{(8{,}99\\times 10^9)(1\\times 10^{-6})}{0{,}07} = 1{,}284\\times 10^5\\,\\text{V}$$\n$$V_A - V_B = 1{,}798\\times 10^5 - 1{,}284\\times 10^5 = 5{,}14\\times 10^4\\,\\text{V}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Indicamos la diferencia de potencial entre el punto interior A y el exterior B.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La diferencia de potencial V_A - V_B es aproximadamente 51,4 kV.",
+              "content_md": "$$\\boxed{V_A - V_B \\approx 5{,}14\\times 10^4\\,\\text{V} = 51{,}4\\,\\text{kV}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT03-04",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "title": "Redistribución de carga al conectar dos capacitores en paralelo (Recu 1er Parcial 2026)",
+    "source": "`Recuperatorio 1er Parcial 2026` (Problema 2, 2 pts)",
+    "statement_md": "En el circuito de la figura los capacitores están inicialmente descargados. Se cierra el interruptor $A$ (con $B$ abierto) para cargar $C_1 = 22\\,\\mu\\text{F}$ con una fuente $V_0 = 24\\text{ V}$. Luego se abre $A$ y se cierra $B$ para conectar $C_1$ con $C_2 = 10\\,\\mu\\text{F}$. Calcule la carga final en el capacitor $C_2$.",
+    "solution_md": "- **Datos (SI):** $V_0 = 24\\text{ V}$, $C_1 = 22\\times 10^{-6}\\text{ F}$, $C_2 = 10\\times 10^{-6}\\text{ F}$.\n- **Resultado:** $Q_2 = 165\\,\\mu\\text{C}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos la etapa 1 de carga de C1 con la fuente y la etapa 2 de redistribución en paralelo entre C1 y C2.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos el circuito con los interruptores A y B entre la fuente V0 y los capacitores C1 y C2.",
+              "diagram": {
+                "caption": "Al abrir A y cerrar B, C1 y C2 quedan en paralelo compartiendo el voltaje final Vf y conservando la carga total Q0.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 190\" aria-label=\"Circuito con fuente V0, interruptores A y B y capacitores C1 y C2\"><polyline points=\"70,45 140,45\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><line x1=\"140\" y1=\"45\" x2=\"175\" y2=\"32\" stroke=\"var(--fbd-force)\" stroke-width=\"2.4\"/><text x=\"158\" y=\"25\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">A</text><polyline points=\"180,45 260,45\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><line x1=\"260\" y1=\"45\" x2=\"295\" y2=\"45\" stroke=\"var(--fbd-field)\" stroke-width=\"2.4\"/><text x=\"278\" y=\"33\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">B</text><polyline points=\"295,45 370,45 370,82\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><line x1=\"220\" y1=\"45\" x2=\"220\" y2=\"82\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><line x1=\"202\" y1=\"82\" x2=\"238\" y2=\"82\" stroke=\"var(--fbd-pos)\" stroke-width=\"3\"/><line x1=\"202\" y1=\"98\" x2=\"238\" y2=\"98\" stroke=\"var(--fbd-neg)\" stroke-width=\"3\"/><text x=\"186\" y=\"95\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"end\">C₁</text><line x1=\"352\" y1=\"82\" x2=\"388\" y2=\"82\" stroke=\"var(--fbd-pos)\" stroke-width=\"3\"/><line x1=\"352\" y1=\"98\" x2=\"388\" y2=\"98\" stroke=\"var(--fbd-neg)\" stroke-width=\"3\"/><text x=\"400\" y=\"95\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\">C₂</text><polyline points=\"220,98 220,145\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"370,98 370,145 70,145 70,103\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><line x1=\"70\" y1=\"45\" x2=\"70\" y2=\"85\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><line x1=\"55\" y1=\"85\" x2=\"85\" y2=\"85\" stroke=\"var(--fbd-pos)\" stroke-width=\"3\"/><line x1=\"61\" y1=\"103\" x2=\"79\" y2=\"103\" stroke=\"var(--fbd-neg)\" stroke-width=\"3\"/><text x=\"45\" y=\"98\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"end\">V₀=24V</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos capacidades y voltaje inicial junto con la conservación de la carga total.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Expresamos las capacidades en Farads y la tensión de la fuente en Volts.",
+              "content_md": "- $V_0 = 24\\,\\text{V}$\n- $C_1 = 22\\times 10^{-6}\\,\\text{F}$, $C_2 = 10\\times 10^{-6}\\,\\text{F}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Planteamos la carga inicial de C1 y la redistribución en paralelo a carga total constante.",
+              "content_md": "- Carga inicial: $Q_0 = C_1 V_0$\n- Conservación de carga en paralelo: $Q_0 = Q_1 + Q_2 = (C_1 + C_2)V_f$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos la carga inicial almacenada en C1, el voltaje final común y la carga transferida a C2.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Hallamos la carga inicial Q0 adquirida por C1 al cerrar el interruptor A.",
+              "content_md": "$$Q_0 = C_1 V_0 = (22\\,\\mu\\text{F})(24\\,\\text{V}) = 528\\,\\mu\\text{C}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Calculamos el voltaje final Vf tras abrir A y cerrar B y luego la carga en C2.",
+              "content_md": "$$V_f = \\frac{Q_0}{C_1 + C_2} = \\frac{528\\,\\mu\\text{C}}{22\\,\\mu\\text{F} + 10\\,\\mu\\text{F}} = \\frac{528}{32} = 16{,}5\\,\\text{V}$$\n$$Q_2 = C_2 V_f = (10\\,\\mu\\text{F})(16{,}5\\,\\text{V}) = 165\\,\\mu\\text{C}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Presentamos la carga final almacenada en el capacitor C2.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El capacitor C2 queda cargado con 165 μC.",
+              "content_md": "$$\\boxed{Q_2 = 165\\,\\mu\\text{C} = 1{,}65\\times 10^{-4}\\,\\text{C}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT04-04",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "title": "Circuito RC mixto en régimen estacionario (1er Parcial 2026 Com. 2 T2)",
+    "source": "`1er Parcial 2026 Com. 2 Tema 2` (Problema 1, 2 pts)",
+    "statement_md": "En un circuito conectado a una fuente $V_0 = 10\\text{ V}$, la resistencia $R_1 = 10\\,\\Omega$ está en serie con el paralelo formado por una rama con $C = 100\\text{ mF}$ en serie con $R_3 = 30\\,\\Omega$ y otra rama con $R_2 = 20\\,\\Omega$. Hallar la corriente que circula por $R_1$ en régimen estacionario (y comparar con $t = 0^+$).",
+    "solution_md": "- **Datos (SI):** $V_0 = 10\\text{ V}$, $R_1 = 10\\,\\Omega$, $R_2 = 20\\,\\Omega$, $R_3 = 30\\,\\Omega$, $C = 0{,}100\\text{ F}$.\n- **Resultado:** En régimen estacionario ($t\\to\\infty$), $I_1 = 1/3\\text{ A} \\approx 0{,}333\\text{ A}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos el circuito RC mixto y destacamos que en t → ∞ la rama del capacitor se abre.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos R1 en serie con las dos ramas paralelas (C+R3 y R2).",
+              "diagram": {
+                "caption": "En régimen estacionario, el capacitor C cargado bloquea la corriente de su rama (I3 = 0) y toda la corriente pasa por R1 y R2.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 190\" aria-label=\"Circuito RC mixto con R1 en serie y ramas paralelas C+R3 y R2\"><polyline points=\"70,45 130,45\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><rect x=\"130\" y=\"36\" width=\"50\" height=\"18\" rx=\"3\" fill=\"none\" stroke=\"var(--fbd-force)\" stroke-width=\"2\"/><text x=\"155\" y=\"28\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">R₁=10Ω</text><polyline points=\"180,45 370,45 370,70\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><line x1=\"250\" y1=\"45\" x2=\"250\" y2=\"70\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><line x1=\"236\" y1=\"70\" x2=\"264\" y2=\"70\" stroke=\"var(--fbd-muted)\" stroke-width=\"2.6\"/><line x1=\"236\" y1=\"80\" x2=\"264\" y2=\"80\" stroke=\"var(--fbd-muted)\" stroke-width=\"2.6\"/><text x=\"226\" y=\"78\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"end\">C</text><line x1=\"250\" y1=\"80\" x2=\"250\" y2=\"100\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><rect x=\"239\" y=\"100\" width=\"22\" height=\"34\" rx=\"3\" fill=\"none\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.8\"/><text x=\"228\" y=\"120\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"end\">R₃</text><line x1=\"250\" y1=\"134\" x2=\"250\" y2=\"155\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><rect x=\"359\" y=\"80\" width=\"22\" height=\"46\" rx=\"3\" fill=\"none\" stroke=\"var(--fbd-current)\" stroke-width=\"2\"/><text x=\"390\" y=\"106\" fill=\"var(--fbd-current)\" font-size=\"11\" font-weight=\"700\">R₂=20Ω</text><polyline points=\"370,126 370,155 70,155 70,105\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\" fill=\"none\"/><line x1=\"70\" y1=\"45\" x2=\"70\" y2=\"85\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><line x1=\"55\" y1=\"85\" x2=\"85\" y2=\"85\" stroke=\"var(--fbd-pos)\" stroke-width=\"3\"/><line x1=\"62\" y1=\"105\" x2=\"78\" y2=\"105\" stroke=\"var(--fbd-neg)\" stroke-width=\"3\"/><text x=\"46\" y=\"98\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"end\">10V</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos las resistencias y la regla de comportamiento asintótico del capacitor.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Listamos los parámetros del circuito en unidades del SI.",
+              "content_md": "- $V_0 = 10\\,\\text{V}$, $R_1 = 10\\,\\Omega$, $R_2 = 20\\,\\Omega$, $R_3 = 30\\,\\Omega$, $C = 0{,}100\\,\\text{F}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Aplicamos la regla del capacitor como circuito abierto en régimen estacionario y la Ley de Ohm.",
+              "content_md": "- En $t \\to \\infty$: $I_C = 0$ (rama de $C$ abierta)\n- Ley de Ohm: $I_1 = \\dfrac{V_0}{R_{\\text{eq}}}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos la corriente estacionaria por la malla R1–R2 y verificamos además el instante inicial t = 0+.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Resolvemos la malla única activa en régimen estacionario (t → ∞).",
+              "content_md": "Cuando $C$ está completamente cargado ($t \\to \\infty$), la corriente por la rama central ($C$ y $R_3$) es cero. Solo queda el lazo serie $R_1 + R_2$:\n$$R_{\\text{eq},\\infty} = R_1 + R_2 = 10\\,\\Omega + 20\\,\\Omega = 30\\,\\Omega \\implies I_1(\\infty) = \\frac{10\\,\\text{V}}{30\\,\\Omega} = \\frac{1}{3}\\,\\text{A} \\approx 0{,}333\\,\\text{A}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Verificamos como referencia el instante t = 0+ cuando el capacitor está descargado.",
+              "content_md": "*(Nota útil)* En $t = 0^+$, $C$ actúa como cortocircuito ($R_2 \\parallel R_3 = \\frac{20\\cdot 30}{50} = 12\\,\\Omega$), dando $I_1(0^+) = \\frac{10}{10+12} \\approx 0{,}455\\,\\text{A}$."
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Reportamos la corriente estacionaria que circula por R1.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "En régimen estacionario circula por R1 una corriente de 0,333 A.",
+              "content_md": "$$\\boxed{I_1 = \\frac{1}{3}\\,\\text{A} \\approx 0{,}333\\,\\text{A}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT05-04",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "title": "Frecuencia de un ciclotrón de protones (2do Parcial 2026 Com. 2)",
+    "source": "`2do Parcial 2026 Com. 2 Tema 1` (Problema 1, 2 pts)",
+    "statement_md": "Un ciclotrón diseñado para acelerar protones está provisto de un campo magnético de $0{,}45\\text{ T}$ y tiene un radio de $1{,}2\\text{ m}$. Calcular la frecuencia del ciclotrón. (Dato de cátedra: masa del protón $m_p = 1{,}6\\times 10^{-27}\\text{ kg}$).",
+    "solution_md": "- **Datos (SI):** $B = 0{,}45\\text{ T}$, $q = 1{,}6\\times 10^{-19}\\text{ C}$, $m_p = 1{,}6\\times 10^{-27}\\text{ kg}$, $R = 1{,}2\\text{ m}$.\n- **Resultado:** $f \\approx 7{,}16\\text{ MHz}$ (independiente del radio $R$).",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos un protón describiendo una órbita circular bajo la fuerza centrípeta magnética en el ciclotrón.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Dibujamos la trayectoria circular de radio R con la fuerza magnética apuntando al centro.",
+              "diagram": {
+                "caption": "La fuerza magnética Fm = qvB actúa como fuerza centrípeta; la frecuencia de giro no depende del radio R.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 190\" aria-label=\"Órbita circular de un protón en un ciclotrón con campo B uniforme\"><circle cx=\"190\" cy=\"95\" r=\"65\" fill=\"none\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><circle cx=\"190\" cy=\"30\" r=\"7\" fill=\"var(--fbd-pos)\"/><text x=\"190\" y=\"18\" fill=\"var(--fbd-pos)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">p⁺</text><line x1=\"190\" y1=\"30\" x2=\"245\" y2=\"30\" stroke=\"var(--fbd-vel)\" stroke-width=\"2.3\" marker-end=\"url(#fbd-arr-vel)\"/><text x=\"255\" y=\"34\" fill=\"var(--fbd-vel)\" font-size=\"11\" font-weight=\"700\">v</text><line x1=\"190\" y1=\"30\" x2=\"190\" y2=\"78\" stroke=\"var(--fbd-force)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-force)\"/><text x=\"202\" y=\"62\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\">F_m</text><text x=\"330\" y=\"75\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"700\">B = 0,45 T (⊗)</text><text x=\"330\" y=\"98\" fill=\"var(--fbd-muted)\" font-size=\"11\">R = 1,2 m (no afecta f)</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos masa, carga y campo magnético junto con la fórmula de frecuencia de ciclotrón.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Fijamos los valores en el SI e identificamos R = 1,2 m como dato distractor.",
+              "content_md": "- $B = 0{,}45\\,\\text{T}$, $q = 1{,}6\\times 10^{-19}\\,\\text{C}$, $m_p = 1{,}6\\times 10^{-27}\\,\\text{kg}$\n- $R = 1{,}2\\,\\text{m}$ (no interviene en $f$)"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Igualamos fuerza magnética y centrípeta para obtener la frecuencia de giro.",
+              "content_md": "- $q v B = \\dfrac{m_p v^2}{R} \\implies \\omega = \\dfrac{v}{R} = \\dfrac{q B}{m_p}$\n- Frecuencia de ciclotrón: $f = \\dfrac{\\omega}{2\\pi} = \\dfrac{q B}{2\\pi m_p}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Sustituimos los valores numéricos en la frecuencia de ciclotrón.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Evaluamos la frecuencia con la masa dada en el enunciado (1,6 × 10^-27 kg).",
+              "content_md": "$$f = \\frac{(1{,}6\\times 10^{-19}\\,\\text{C})(0{,}45\\,\\text{T})}{2\\pi (1{,}6\\times 10^{-27}\\,\\text{kg})} = \\frac{0{,}45\\times 10^8}{2\\pi} \\approx 7{,}16\\times 10^6\\,\\text{Hz} = 7{,}16\\,\\text{MHz}$$\n*(Nota: usando $m_p = 1{,}67\\times 10^{-27}\\,\\text{kg}$ resulta $6{,}86\\,\\text{MHz}$).* "
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Informamos la frecuencia de oscilación del ciclotrón en megahertz.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La frecuencia del ciclotrón es aproximadamente 7,16 MHz.",
+              "content_md": "$$\\boxed{f \\approx 7{,}16\\,\\text{MHz}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT06-04",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Anulación del campo magnético de una espira con un hilo infinito (Final 16/04/2026)",
+    "source": "`Final 16/04/2026` (Consigna 2, 2 pts)",
+    "statement_md": "Por una espira plana de radio $R = 5\\text{ cm}$ situada en el plano $XZ$ y con centro en el origen del sistema de referencia circula una corriente de $1\\text{ A}$. Calcular cómo (en qué plano, eje, sentido, etc.) y a qué distancia se debe colocar un hilo infinito por el que circula una corriente de $10\\text{ A}$, para que anule el campo magnético en el centro de la espira.",
+    "solution_md": "- **Datos (SI):** $R = 0{,}05\\text{ m}$, $I_1 = 1\\text{ A}$ en plano $XZ$, $I_2 = 10\\text{ A}$.\n- **Resultado:** En el plano $XZ$ ($y=0$), a distancia $d = \\frac{10\\cdot 0{,}05}{\\pi} \\approx 0{,}159\\text{ m} = 15{,}9\\text{ cm}$ del centro, con $I_2$ en sentido opuesto al aporte de $\\vec{B}_{\\text{esp}}$ en el eje $Y$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Colocamos la espira en el plano XZ y el hilo paralelo al eje Z dentro del mismo plano XZ para que ambos campos queden sobre el eje Y.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Representamos la geometría en el plano XZ y la oposición de los campos magnéticos en el origen.",
+              "diagram": {
+                "caption": "Vista desde arriba del plano XZ: la espira (I₁ = 1 A) genera B_esp en +Y; el hilo en x = +15,9 cm con I₂ = 10 A en +Z genera B_hilo en -Y.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 200\" aria-label=\"Espira en plano XZ y hilo infinito paralelo a Z a 15.9 cm anulando B en el origen\"><circle cx=\"150\" cy=\"100\" r=\"48\" fill=\"none\" stroke=\"var(--fbd-current)\" stroke-width=\"2.6\"/><circle cx=\"150\" cy=\"100\" r=\"4\" fill=\"var(--fbd-text)\"/><text x=\"150\" y=\"88\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">O (B=0)</text><text x=\"150\" y=\"164\" fill=\"var(--fbd-current)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Espira (R=5 cm, I₁=1A)</text><line x1=\"340\" y1=\"22\" x2=\"340\" y2=\"178\" stroke=\"var(--fbd-pos)\" stroke-width=\"3.2\"/><line x1=\"340\" y1=\"75\" x2=\"340\" y2=\"45\" stroke=\"var(--fbd-pos)\" stroke-width=\"2.6\" marker-end=\"url(#fbd-arr-force)\"/><text x=\"352\" y=\"52\" fill=\"var(--fbd-pos)\" font-size=\"11\" font-weight=\"700\">Hilo I₂=10A</text><line x1=\"150\" y1=\"100\" x2=\"340\" y2=\"100\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"245\" y=\"92\" fill=\"var(--fbd-muted)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">d = 15,9 cm</text><text x=\"352\" y=\"135\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"600\">B_esp (⊙ +Y)</text><text x=\"352\" y=\"154\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"600\">B_hilo (⊗ -Y)</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos el radio a metros y planteamos las fórmulas de campo en centro de espira e hilo infinito.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Listamos corrientes y radio en unidades del SI.",
+              "content_md": "- $R = 0{,}05\\,\\text{m}$, $I_1 = 1{,}0\\,\\text{A}$ (espira en plano $XZ$)\n- $I_2 = 10\\,\\text{A}$ (hilo recto infinito)"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Igualamos el módulo del campo de la espira en su centro con el del hilo infinito.",
+              "content_md": "- $B_{\\text{esp}} = \\dfrac{\\mu_0 I_1}{2R}$, $\\quad B_{\\text{hilo}} = \\dfrac{\\mu_0 I_2}{2\\pi d}$\n- Condición de anulación: $\\vec{B}_{\\text{esp}} + \\vec{B}_{\\text{hilo}} = \\vec{0}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Despejamos la distancia d y especificamos el plano y sentido de la corriente por regla de la mano derecha.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos la distancia perpendicular d igualando los módulos de campo.",
+              "content_md": "$$\\frac{\\mu_0 I_1}{2 R} = \\frac{\\mu_0 I_2}{2\\pi d} \\implies d = \\frac{I_2 R}{\\pi I_1} = \\frac{(10)(0{,}05)}{\\pi(1)} = \\frac{0{,}5}{\\pi} \\approx 0{,}159\\,\\text{m} = 15{,}9\\,\\text{cm}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Determinamos la orientación espacial del hilo y el sentido de I2 para que los campos sean colineales y opuestos.",
+              "content_md": "Como la espira está en el plano $XZ$, $\\vec{B}_{\\text{esp}}(0)$ apunta sobre el eje $Y$. Para que $\\vec{B}_{\\text{hilo}}(0)$ también sea paralelo al eje $Y$, el hilo debe ubicarse en el **mismo plano $XZ$** ($y = 0$), a distancia $d = 15{,}9\\,\\text{cm}$ del origen (sin cortar el centro; por ejemplo paralelo al eje $Z$ en $x = +15{,}9\\,\\text{cm}$). Aplicando la mano derecha, si $I_1$ genera $\\vec{B}_{\\text{esp}}$ en $+\\hat{\\jmath}$, entonces $I_2$ en $x = +15{,}9\\,\\text{cm}$ debe ir en sentido $+Z$ (o en $-Z$ si se coloca en $x = -15{,}9\\,\\text{cm}$) para producir $\\vec{B}_{\\text{hilo}}$ en $-\\hat{\\jmath}$."
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Resumimos la distancia exacta, el plano de ubicación y la condición de sentido.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El hilo debe colocarse en el plano XZ a 15,9 cm del origen con sentido antiparalelo en campo.",
+              "content_md": "$$\\boxed{d = \\frac{0{,}5}{\\pi}\\,\\text{m} \\approx 15{,}9\\,\\text{cm} \\quad \\text{en el plano }XZ\\; (y=0),\\; \\text{con }\\vec{B}_{\\text{hilo}} = -\\vec{B}_{\\text{esp}} \\text{ sobre el eje }Y}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT06-05",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Campo magnético resultante de tres conductores paralelos salientes (2do Parcial 2026 Com. 1)",
+    "source": "`2do Parcial 2026 Com. 1 Tema 1` (Problema 1, 2 pts)",
+    "statement_md": "Tres largos conductores paralelos llevan corrientes iguales $I = 2\\text{ A}$ saliendo de la página ($\\odot$). En el plano de la figura con $a = 1\\text{ cm}$, el punto $A$ está en $(0,0)$, $I_1$ en $(a, a)$, $I_2$ en $(a, -a)$ e $I_3$ en $(3a, 0)$. Determinar la magnitud y dirección del campo magnético resultante en el punto $A$.",
+    "solution_md": "- **Datos (SI):** $I = 2\\text{ A}$, $a = 0{,}01\\text{ m}$.\n- **Resultado:** $\\vec{B}_A \\approx -5{,}33\\times 10^{-5}\\,\\hat{\\jmath}\\,\\text{T}$ ($53{,}3\\,\\mu\\text{T}$ hacia abajo).",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Ubicamos los tres conductores salientes y trazamos los vectores B1, B2 y B3 en el punto A.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Mostramos la simetría de B1 y B2 respecto al eje horizontal y el aporte vertical de B3 en A.",
+              "diagram": {
+                "caption": "Por simetría, las componentes horizontales de B₁ y B₂ se cancelan; todas las componentes verticales apuntan hacia abajo (-y).",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 200\" aria-label=\"Tres conductores salientes y campo resultante hacia abajo en el punto A\"><line x1=\"50\" y1=\"100\" x2=\"410\" y2=\"100\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><circle cx=\"110\" cy=\"100\" r=\"5\" fill=\"var(--fbd-text)\"/><text x=\"92\" y=\"96\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\">A</text><circle cx=\"190\" cy=\"45\" r=\"10\" fill=\"var(--fbd-pos)\"/><circle cx=\"190\" cy=\"45\" r=\"3\" fill=\"#fff\"/><text x=\"210\" y=\"49\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\">I₁ (a, a)</text><circle cx=\"190\" cy=\"155\" r=\"10\" fill=\"var(--fbd-pos)\"/><circle cx=\"190\" cy=\"155\" r=\"3\" fill=\"#fff\"/><text x=\"210\" y=\"159\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\">I₂ (a, -a)</text><circle cx=\"350\" cy=\"100\" r=\"10\" fill=\"var(--fbd-pos)\"/><circle cx=\"350\" cy=\"100\" r=\"3\" fill=\"#fff\"/><text x=\"368\" y=\"94\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\">I₃ (3a, 0)</text><line x1=\"110\" y1=\"100\" x2=\"110\" y2=\"165\" stroke=\"var(--fbd-field)\" stroke-width=\"2.6\" marker-end=\"url(#fbd-arr-field)\"/><text x=\"122\" y=\"152\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"700\">B_A (-y)</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos la distancia a metros y aplicamos la fórmula del campo de cable recto infinito.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Determinamos las distancias desde cada conductor hasta el punto A.",
+              "content_md": "- $I = 2{,}0\\,\\text{A}$, $a = 0{,}01\\,\\text{m}$\n- $r_1 = r_2 = a\\sqrt{2}$, $\\quad r_3 = 3a$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Planteamos el módulo del campo magnético y su descomposición por ángulo 45°.",
+              "content_md": "- $B_i = \\dfrac{\\mu_0 I}{2\\pi r_i}$, con $\\mu_0 = 4\\pi\\times 10^{-7}\\,\\text{T}\\cdot\\text{m/A}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Sumamos las componentes verticales en -y por simetría y evaluamos el módulo total.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos el aporte conjunto de I1 e I2 y el aporte de I3 en dirección -y.",
+              "content_md": "Por regla de la mano derecha (corrientes $\\odot$), en $A$: $\\vec{B}_1$ apunta a $45^\\circ$ en $(-x, -y)$ y $\\vec{B}_2$ a $45^\\circ$ en $(+x, -y)$. Sus componentes en $x$ se cancelan y sus componentes en $y$ se suman:\n$$B_{1y} + B_{2y} = -2\\left(\\frac{\\mu_0 I}{2\\pi a\\sqrt{2}}\\right)\\cos 45^\\circ = -\\frac{\\mu_0 I}{2\\pi a}$$\nPara $I_3$ en $(3a, 0)$, $\\vec{B}_3$ apunta íntegramente en $-\\hat{\\jmath}$: $B_{3y} = -\\frac{\\mu_0 I}{2\\pi (3a)}$."
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Sumamos todas las contribuciones en -y y sustituimos los valores numéricos.",
+              "content_md": "$$B_A = \\frac{\\mu_0 I}{2\\pi a}\\left(1 + \\frac{1}{3}\\right) = \\frac{4}{3}\\frac{(2\\times 10^{-7})(2{,}0)}{0{,}01} = 5{,}33\\times 10^{-5}\\,\\text{T}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Expresamos el campo magnético resultante en el punto A.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo resultante en A apunta hacia abajo (-y) con módulo 53,3 μT.",
+              "content_md": "$$\\boxed{\\vec{B}_A \\approx -5{,}33\\times 10^{-5}\\,\\hat{\\jmath}\\,\\text{T} = 53{,}3\\,\\mu\\text{T}\\text{ (hacia abajo)}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT06-06",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Campo magnético en el centro de una espira cuadrada (2do Parcial 2026 Com. 2)",
+    "source": "`2do Parcial 2026 Com. 2 Tema 1` (Problema 2, 2 pts)",
+    "statement_md": "Un conductor que forma una espira cuadrada de lado $L = 0{,}4\\text{ m}$ lleva una corriente $I = 10\\text{ A}$. Calcular la magnitud y dirección del campo magnético en el centro del cuadrado.",
+    "solution_md": "- **Datos (SI):** $L = 0{,}4\\text{ m}$, $I = 10\\text{ A}$.\n- **Resultado:** $B = \\frac{2\\sqrt{2}\\,\\mu_0 I}{\\pi L} \\approx 2{,}83\\times 10^{-5}\\text{ T}$ perpendicular al plano.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Descomponemos la espira cuadrada en cuatro segmentos rectos finitos que aportan igual campo en el centro.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Trazamos la espira cuadrada de lado L y el aporte común de los cuatro lados en el centro.",
+              "diagram": {
+                "caption": "Los cuatro lados de longitud L están a distancia a = L/2 del centro y subtienden ángulos de ±45°, sumando sus campos perpendicularmente al plano.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 190\" aria-label=\"Espira cuadrada de lado L con corriente I y campo B en el centro\"><rect x=\"130\" y=\"35\" width=\"120\" height=\"120\" fill=\"none\" stroke=\"var(--fbd-current)\" stroke-width=\"2.6\"/><line x1=\"190\" y1=\"35\" x2=\"190\" y2=\"95\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"190\" y1=\"95\" x2=\"250\" y2=\"35\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><circle cx=\"190\" cy=\"95\" r=\"8\" fill=\"none\" stroke=\"var(--fbd-field)\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"95\" r=\"2.5\" fill=\"var(--fbd-field)\"/><text x=\"212\" y=\"99\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\">B_total (⊥ plano)</text><text x=\"190\" y=\"25\" fill=\"var(--fbd-current)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">L = 0,4 m · I = 10 A</text><text x=\"210\" y=\"64\" fill=\"var(--fbd-muted)\" font-size=\"10\">45°</text><text x=\"320\" y=\"90\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"600\">4 lados iguales</text><text x=\"320\" y=\"112\" fill=\"var(--fbd-muted)\" font-size=\"11\">a = L/2 = 0,2 m</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Fijamos el lado y la corriente en SI junto con la fórmula de Biot-Savart para segmento finito.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Identificamos la distancia perpendicular del centro a cada lado y los ángulos extremos.",
+              "content_md": "- $L = 0{,}4\\,\\text{m} \\implies a = L/2 = 0{,}2\\,\\text{m}$\n- $I = 10\\,\\text{A}$, $\\theta_1 = \\theta_2 = 45^\\circ$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Usamos el campo de un tramo recto finito y multiplicamos por 4 lados.",
+              "content_md": "- Un lado: $B_1 = \\dfrac{\\mu_0 I}{4\\pi a}(\\sin\\theta_1 + \\sin\\theta_2)$\n- Total: $B = 4 B_1$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Evaluamos el campo de un lado y lo multiplicamos por cuatro para hallar el módulo total.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Sustituimos a = L/2 y θ = 45° en la expresión de Biot-Savart.",
+              "content_md": "$$B = 4\\cdot\\frac{\\mu_0 I}{4\\pi (L/2)}(2\\sin 45^\\circ) = \\frac{2\\sqrt{2}\\,\\mu_0 I}{\\pi L}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Calculamos el valor numérico en Teslas.",
+              "content_md": "$$B = \\frac{2\\sqrt{2}(4\\pi\\times 10^{-7})(10)}{\\pi (0{,}4)} = 2\\sqrt{2}\\times 10^{-5}\\,\\text{T} \\approx 2{,}83\\times 10^{-5}\\,\\text{T}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Indicamos el módulo y la dirección perpendicular al plano según la regla de la mano derecha.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo magnético en el centro vale 28,3 μT perpendicular al plano de la espira.",
+              "content_md": "$$\\boxed{B \\approx 2{,}83\\times 10^{-5}\\,\\text{T} = 28{,}3\\,\\mu\\text{T} \\quad (\\perp\\text{ plano: saliente si }I\\text{ antihoraria, entrante si }I\\text{ horaria})}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT14-04",
+    "ut": 14,
+    "bloque": "4. Termodinámica",
+    "title": "Temperatura de equilibrio de cobre y agua en calorímetro (Final 16/04/2026)",
+    "source": "`Final 16/04/2026` (Consigna 3, 2 pts)",
+    "statement_md": "Calcular la temperatura de equilibrio a la que se llega dentro de un calorímetro ideal que contiene medio litro de agua pura a $20^\\circ\\text{C}$, si se sumerge un trozo de cobre de $200\\text{ gramos}$ a $100^\\circ\\text{C}$ (calor específico del cobre $c_{\\text{Cu}} = 0{,}092\\text{ cal}/(\\text{g}\\cdot\\text{K})$).",
+    "solution_md": "- **Datos:** $m_{\\text{agua}} = 500\\text{ g}$ a $20^\\circ\\text{C}$, $m_{\\text{Cu}} = 200\\text{ g}$ a $100^\\circ\\text{C}$.\n- **Resultado:** $T_e \\approx 22{,}84^\\circ\\text{C}$ ($295{,}99\\text{ K}$).",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos el calorímetro aislado con el cobre cediendo calor sensible al agua hasta alcanzar el equilibrio.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos el flujo de calor desde el cobre a 100 °C hacia el agua a 20 °C.",
+              "diagram": {
+                "caption": "En un calorímetro adiabático ideal, el calor cedido por el cobre (-Q_Cu) iguala al calor absorbido por el agua (+Q_agua).",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 190\" aria-label=\"Calorímetro con 500 g de agua a 20 °C y 200 g de cobre a 100 °C\"><rect x=\"120\" y=\"35\" width=\"160\" height=\"125\" rx=\"6\" fill=\"none\" stroke=\"var(--fbd-axis)\" stroke-width=\"2.6\"/><rect x=\"126\" y=\"72\" width=\"148\" height=\"82\" fill=\"var(--fbd-field)\" opacity=\"0.18\"/><rect x=\"175\" y=\"100\" width=\"50\" height=\"34\" rx=\"4\" fill=\"var(--fbd-heat)\" opacity=\"0.75\"/><text x=\"200\" y=\"121\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Cu 100°C</text><line x1=\"200\" y1=\"100\" x2=\"200\" y2=\"76\" stroke=\"var(--fbd-heat)\" stroke-width=\"2.2\" marker-end=\"url(#fbd-arr-heat)\"/><text x=\"200\" y=\"64\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Agua 500 g · 20°C</text><text x=\"355\" y=\"85\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\">Q_agua + Q_Cu = 0</text><text x=\"355\" y=\"108\" fill=\"var(--fbd-muted)\" font-size=\"11\">Te = 22,84 °C</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos el volumen de agua a masa en gramos y planteamos la ecuación de equilibrio calorimétrico.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Expresamos masas, calores específicos y temperaturas iniciales en unidades compatibles.",
+              "content_md": "- Agua: $V = 0{,}5\\,\\text{L} \\implies m_a = 500\\,\\text{g}$, $T_{a,i} = 20^\\circ\\text{C}$, $c_a = 1\\,\\text{cal}/(\\text{g}\\cdot\\text{K})$\n- Cobre: $m_{\\text{Cu}} = 200\\,\\text{g}$, $T_{\\text{Cu},i} = 100^\\circ\\text{C}$, $c_{\\text{Cu}} = 0{,}092\\,\\text{cal}/(\\text{g}\\cdot\\text{K})$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Planteamos la conservación de energía térmica sin cambios de fase.",
+              "content_md": "- $Q_{\\text{agua}} + Q_{\\text{Cu}} = 0 \\implies m_a c_a (T_e - T_{a,i}) + m_{\\text{Cu}} c_{\\text{Cu}} (T_e - T_{\\text{Cu},i}) = 0$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Sustituimos los datos y despejamos la temperatura final de equilibrio.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Reemplazamos en la ecuación de equilibrio aprovechando que ΔT(K) = ΔT(°C).",
+              "content_md": "$$500(1)(T_e - 20) + 200(0{,}092)(T_e - 100) = 0$$\n$$500\\,T_e - 10000 + 18{,}4\\,T_e - 1840 = 0$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Agrupamos términos y despejamos Te.",
+              "content_md": "$$518{,}4\\,T_e = 11840 \\implies T_e = \\frac{11840}{518{,}4} \\approx 22{,}84^\\circ\\text{C}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Reportamos la temperatura de equilibrio en grados Celsius y Kelvin.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La temperatura final de equilibrio de la mezcla es 22,84 °C.",
+              "content_md": "$$\\boxed{T_e \\approx 22{,}84^\\circ\\text{C} \\quad (295{,}99\\,\\text{K})}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT06-07",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "title": "Campo magnético de dos cables perpendiculares en ejes X e Y (Recu 2do Parcial 2025)",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Problema 9, 1 pt)",
+    "statement_md": "Un cable recto largo lleva una corriente $I_1 = 7{,}00\\text{ A}$ a lo largo del eje $+x$, y otro alambre recto largo lleva una corriente $I_2 = 6{,}00\\text{ A}$ a lo largo del eje $+y$. Calcular el campo magnético resultante en el punto $P(4\\text{ m}, 3\\text{ m})$.",
+    "solution_md": "- **Datos (SI):** $I_1 = 7{,}00\\text{ A}$ ($r_1 = 3\\text{ m}$), $I_2 = 6{,}00\\text{ A}$ ($r_2 = 4\\text{ m}$).\n- **Resultado:** $\\vec{B}_P \\approx +1{,}67\\times 10^{-7}\\,\\hat{k}\\,\\text{T}$ ($0{,}167\\,\\mu\\text{T}$ saliente).",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Ubicamos ambos cables sobre los ejes coordenados y determinamos la dirección saliente o entrante de cada campo en P.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Representamos los dos conductores perpendiculares y el punto P en el primer cuadrante.",
+              "diagram": {
+                "caption": "En P(4 m, 3 m), I₁ (+x) produce B₁ saliente (+z) e I₂ (+y) produce B₂ entrante (-z).",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 190\" aria-label=\"Dos cables perpendiculares en ejes X e Y y punto P en primer cuadrante\"><line x1=\"80\" y1=\"150\" x2=\"420\" y2=\"150\" stroke=\"var(--fbd-current)\" stroke-width=\"2.6\" marker-end=\"url(#fbd-arr-current)\"/><text x=\"428\" y=\"154\" fill=\"var(--fbd-current)\" font-size=\"11\" font-weight=\"700\">I₁=7A (+x)</text><line x1=\"100\" y1=\"168\" x2=\"100\" y2=\"24\" stroke=\"var(--fbd-pos)\" stroke-width=\"2.6\" marker-end=\"url(#fbd-arr-force)\"/><text x=\"112\" y=\"32\" fill=\"var(--fbd-pos)\" font-size=\"11\" font-weight=\"700\">I₂=6A (+y)</text><circle cx=\"290\" cy=\"68\" r=\"5\" fill=\"var(--fbd-text)\"/><text x=\"302\" y=\"64\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\">P (4 m, 3 m)</text><line x1=\"100\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><text x=\"195\" y=\"60\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"middle\">r₂ = 4 m</text><line x1=\"290\" y1=\"150\" x2=\"290\" y2=\"68\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><text x=\"325\" y=\"112\" fill=\"var(--fbd-muted)\" font-size=\"11\">r₁ = 3 m</text><text x=\"340\" y=\"88\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\">B₁(⊙) &gt; B₂(⊗)</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos las corrientes y distancias perpendiculares junto con la fórmula del cable recto infinito.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Identificamos las distancias perpendiculares de P a cada eje.",
+              "content_md": "- Cable en eje $x$: $I_1 = 7{,}00\\,\\text{A}$, distancia $r_1 = y_P = 3{,}00\\,\\text{m}$\n- Cable en eje $y$: $I_2 = 6{,}00\\,\\text{A}$, distancia $r_2 = x_P = 4{,}00\\,\\text{m}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Planteamos el módulo del campo de hilo infinito y la superposición vectorial en z.",
+              "content_md": "- $B_i = \\dfrac{\\mu_0 I_i}{2\\pi r_i}$, $\\quad \\vec{B}_P = \\vec{B}_1 + \\vec{B}_2$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos cada campo con su signo sobre el eje Z y sumamos vectorialmente.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Evaluamos B1 en +z y B2 en -z aplicando la regla de la mano derecha.",
+              "content_md": "$$\\vec{B}_1 = +\\frac{(2\\times 10^{-7})(7{,}00)}{3{,}00}\\,\\hat{k} = +4{,}67\\times 10^{-7}\\,\\hat{k}\\,\\text{T}$$\n$$\\vec{B}_2 = -\\frac{(2\\times 10^{-7})(6{,}00)}{4{,}00}\\,\\hat{k} = -3{,}00\\times 10^{-7}\\,\\hat{k}\\,\\text{T}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Sumamos ambas componentes sobre el eje Z.",
+              "content_md": "$$\\vec{B}_P = (4{,}67 - 3{,}00)\\times 10^{-7}\\,\\hat{k}\\,\\text{T} = +1{,}67\\times 10^{-7}\\,\\hat{k}\\,\\text{T}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Indicamos el vector campo magnético resultante en P.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo resultante en P es 0,167 μT saliente del plano (+z).",
+              "content_md": "$$\\boxed{\\vec{B}_P \\approx +1{,}67\\times 10^{-7}\\,\\hat{k}\\,\\text{T} = 0{,}167\\,\\mu\\text{T}\\text{ (saliente)}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT07-04",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "title": "Espira coplanar al eje de un solenoide con corriente variable (2do Parcial 2025)",
+    "source": "`2do Parcial 2025 Tema 1 y 2` (Problema 11, 1 pt)",
+    "statement_md": "Un solenoide de $12\\text{ cm}$ de longitud y sección circular de $5\\text{ cm}$ de diámetro lleva una corriente $i(t) = 0{,}5\\sin(\\pi t)$. En el interior del solenoide se aloja una espira rectangular de $9\\text{ cm}$ por $2\\text{ cm}$ contenida en un plano que contiene al eje del solenoide. Calcular la fem inducida en la espira.",
+    "solution_md": "- **Datos (SI):** $i(t) = 0{,}5\\sin(\\pi t)\\text{ A}$, ángulo entre $\\vec{B}$ y $\\hat{n}$ igual a $90^\\circ$.\n- **Resultado:** $\\Phi_B(t) = 0 \\implies \\varepsilon(t) = 0\\text{ V}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Mostramos el corte longitudinal del solenoide con la espira coplanar al eje y su normal perpendicular a B.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Visualizamos las líneas de B paralelas al eje del solenoide y paralelas al plano de la espira.",
+              "diagram": {
+                "caption": "Como la espira contiene al eje del solenoide, el vector B es paralelo a su plano (ángulo de 90° con la normal n̂) y el flujo es nulo.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Solenoide longitudinal con espira rectangular coplanar y flujo nulo\"><rect x=\"80\" y=\"35\" width=\"300\" height=\"115\" rx=\"4\" fill=\"none\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><line x1=\"110\" y1=\"92\" x2=\"350\" y2=\"92\" stroke=\"var(--fbd-field)\" stroke-width=\"2.2\" marker-end=\"url(#fbd-arr-field)\"/><text x=\"358\" y=\"96\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\">B(t)</text><rect x=\"145\" y=\"64\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"var(--fbd-current)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\"/><text x=\"230\" y=\"56\" fill=\"var(--fbd-current)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Espira abcd (9 cm × 2 cm)</text><text x=\"230\" y=\"170\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"middle\">n̂ ⊥ B ⇒ Φ_B(t) = 0 ⇒ ε(t) = 0</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos las dimensiones y planteamos el flujo magnético en función del ángulo entre B y la normal.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Identificamos la orientación relativa entre el campo del solenoide y la normal de la espira.",
+              "content_md": "- $\\vec{B}(t)$ del solenoide es paralelo al eje longitudinal.\n- La espira rectangular está contenida en un plano que contiene al eje $\\implies \\hat{n} \\perp \\vec{B}(t)$ ($\\theta = 90^\\circ$)."
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Aplicamos la definición de flujo magnético y la Ley de Faraday.",
+              "content_md": "- $\\Phi_B(t) = \\vec{B}(t)\\cdot\\vec{A} = B(t)\\,A\\cos\\theta$\n- $\\varepsilon(t) = -\\dfrac{d\\Phi_B}{dt}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Evaluamos el flujo magnético con θ = 90° y derivamos respecto del tiempo.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Comprobamos que ninguna línea de campo magnético atraviesa la superficie de la espira.",
+              "content_md": "Aunque la corriente $i(t) = 0{,}5\\sin(\\pi t)$ varía con el tiempo, en todo instante $\\theta = 90^\\circ$:\n$$\\Phi_B(t) = B(t)\\,A\\cos 90^\\circ = 0 \\implies \\varepsilon(t) = -\\frac{d(0)}{dt} = 0\\,\\text{V}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Concluimos que la fem inducida es idénticamente nula.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La fem inducida en la espira vale 0 V en todo instante.",
+              "content_md": "$$\\boxed{\\varepsilon(t) = 0\\,\\text{V} \\quad (\\text{las líneas de }\\vec{B}\\text{ son paralelas al plano de la espira})}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT07-05",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "title": "Número de espiras de un generador circular a 57 rpm (Recu 2do Parcial 2025)",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Problema 12, 1 pt)",
+    "statement_md": "Calcular el número de espiras que debe tener una bobina circular de radio $10\\text{ cm}$ para que, al girar a una velocidad de $57\\text{ rpm}$ en un campo magnético uniforme de $2\\text{ T}$, genere una fem máxima de $1{,}5\\text{ V}$.",
+    "solution_md": "- **Datos (SI):** $R = 0{,}10\\text{ m}$, $\\omega = 57\\text{ rpm} \\approx 5{,}969\\text{ rad/s}$, $B = 2\\text{ T}$, $\\varepsilon_{\\text{máx}} = 1{,}5\\text{ V}$.\n- **Resultado:** $N = 4\\text{ espiras}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos la bobina circular girando con velocidad angular ω en un campo B uniforme.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos la bobina rotatoria de N espiras y la dirección del campo magnético B.",
+              "diagram": {
+                "caption": "Al girar la bobina de área A = πR² a velocidad angular ω en campo B, la fem máxima inducida es ε_máx = N B A ω.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Bobina circular girando a velocidad angular omega en campo magnético B\"><line x1=\"60\" y1=\"55\" x2=\"140\" y2=\"55\" stroke=\"var(--fbd-field)\" stroke-width=\"2.2\" marker-end=\"url(#fbd-arr-field)\"/><line x1=\"60\" y1=\"95\" x2=\"140\" y2=\"95\" stroke=\"var(--fbd-field)\" stroke-width=\"2.2\" marker-end=\"url(#fbd-arr-field)\"/><line x1=\"60\" y1=\"135\" x2=\"140\" y2=\"135\" stroke=\"var(--fbd-field)\" stroke-width=\"2.2\" marker-end=\"url(#fbd-arr-field)\"/><text x=\"95\" y=\"42\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">B = 2 T</text><ellipse cx=\"240\" cy=\"95\" rx=\"26\" ry=\"56\" fill=\"none\" stroke=\"var(--fbd-current)\" stroke-width=\"2.8\"/><line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"165\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"278\" y=\"65\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\">ω = 57 rpm</text><text x=\"278\" y=\"88\" fill=\"var(--fbd-muted)\" font-size=\"11\">R = 0,10 m</text><text x=\"278\" y=\"110\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\">ε_máx = 1,5 V</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos el radio a metros y las rpm a rad/s para despejar N de la fem máxima.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Pasamos todas las magnitudes al Sistema Internacional.",
+              "content_md": "- $R = 0{,}10\\,\\text{m} \\implies A = \\pi R^2 = \\pi(0{,}10)^2 \\approx 0{,}03142\\,\\text{m}^2$\n- $\\omega = 57\\,\\text{rpm} = \\dfrac{57\\cdot 2\\pi}{60} \\approx 5{,}969\\,\\text{rad/s}$\n- $B = 2{,}0\\,\\text{T}$, $\\quad \\varepsilon_{\\text{máx}} = 1{,}5\\,\\text{V}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Usamos la amplitud de la fem en un generador de CA.",
+              "content_md": "- $\\varepsilon_{\\text{máx}} = N B A \\omega \\implies N = \\dfrac{\\varepsilon_{\\text{máx}}}{B A \\omega}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Sustituimos los datos en SI y redondeamos al entero de espiras.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos el número de espiras N.",
+              "content_md": "$$N = \\frac{1{,}5}{(2{,}0)(0{,}03142)(5{,}969)} = \\frac{1{,}5}{0{,}3750} = 4{,}00$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Informamos la cantidad entera de espiras requerida.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La bobina debe tener exactamente 4 espiras.",
+              "content_md": "$$\\boxed{N = 4\\text{ espiras}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT08-03",
+    "ut": 8,
+    "bloque": "2. Magnetismo",
+    "title": "Campo B en toroide con núcleo de susceptibilidad $\\chi_m = 4\\times 10^{-2}$ (2do Parcial 2025)",
+    "source": "`2do Parcial 2025 Tema 1 y 2` (Problema 12, 1 pt)",
+    "statement_md": "Sobre una muestra toroidal de un material cuya susceptibilidad magnética es $\\chi_m = 4\\times 10^{-2}$, se han devanado $4000$ espiras por las que circula una corriente de $3\\text{ A}$. El toroide tiene una longitud media de $15\\text{ cm}$. Calcular el campo magnético $B$ resultante tanto de la corriente libre como de la magnetización del material.",
+    "solution_md": "- **Datos (SI):** $N = 4000$, $I = 3\\text{ A}$, $L = 0{,}15\\text{ m}$, $\\chi_m = 0{,}04$.\n- **Resultado:** $B \\approx 0{,}1045\\text{ T}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos el toroide con núcleo paramagnético lineal donde B resulta de H más la magnetización M.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos el núcleo toroidal de longitud media 15 cm y los vectores colineales H, M y B.",
+              "diagram": {
+                "caption": "En el núcleo lineal del toroide, H = NI/L y el campo total resulta B = μ₀(1 + χm)H.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Toroide con núcleo magnético lineal de susceptibilidad 0.04\"><circle cx=\"180\" cy=\"92\" r=\"62\" fill=\"none\" stroke=\"var(--fbd-axis)\" stroke-width=\"16\" opacity=\"0.28\"/><circle cx=\"180\" cy=\"92\" r=\"62\" fill=\"none\" stroke=\"var(--fbd-field)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"180\" y=\"96\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">N=4000 · I=3A</text><text x=\"305\" y=\"72\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\">H = 80.000 A/m</text><text x=\"305\" y=\"95\" fill=\"var(--fbd-muted)\" font-size=\"11\">χ_m = 0,04 ⇒ μ_r = 1,04</text><text x=\"305\" y=\"118\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"700\">B = 0,1045 T</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos la longitud media a metros y planteamos H y B en medios lineales.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Registramos las magnitudes del toroide en el SI.",
+              "content_md": "- $N = 4000$, $I = 3{,}0\\,\\text{A}$, $L = 0{,}15\\,\\text{m}$, $\\chi_m = 4\\times 10^{-2}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Relacionamos la intensidad magnética H con el campo total B.",
+              "content_md": "- $H = \\dfrac{N I}{L}$, $\\quad \\mu_r = 1 + \\chi_m$, $\\quad B = \\mu_0(H + M) = \\mu_0(1 + \\chi_m)H$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos primero H a partir de la corriente libre y luego B multiplicando por μ0 y (1 + χm).",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos la intensidad magnética H en el núcleo.",
+              "content_md": "$$H = \\frac{4000 \\cdot 3{,}0}{0{,}15} = 80\\,000\\,\\text{A/m}$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Calculamos el campo magnético total B incluyendo la magnetización.",
+              "content_md": "$$B = (4\\pi\\times 10^{-7})(1 + 0{,}04)(80\\,000) = (4\\pi\\times 10^{-7})(83\\,200) \\approx 0{,}1045\\,\\text{T}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Presentamos el campo magnético total en el interior del toroide.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo magnético resultante vale 0,1045 T.",
+              "content_md": "$$\\boxed{B \\approx 0{,}1045\\,\\text{T}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT09-03",
+    "ut": 9,
+    "bloque": "1. Electricidad",
+    "title": "Circuito RLC serie en resonancia con $V(t) = 220\\cos(200t)$ (2do Parcial 2025)",
+    "source": "`2do Parcial 2025 Tema 1 y 2` (Problema 13, 1 pt)",
+    "statement_md": "Un circuito RLC serie está compuesto por una resistencia $R = 20\\,\\Omega$, una inductancia $L = 2{,}00\\text{ H}$ y un capacitor $C = 12{,}5\\,\\mu\\text{F}$. Si la diferencia de potencial aplicada está dada por $V(t) = 220\\cos(200t)$ con $V(t)$ en voltios y $t$ en segundos, hallar la corriente eficaz que circula por $R$.",
+    "solution_md": "- **Datos (SI):** $R = 20\\,\\Omega$, $L = 2{,}00\\text{ H}$, $C = 12{,}5\\times 10^{-6}\\text{ F}$, $V_0 = 220\\text{ V}$, $\\omega = 200\\text{ rad/s}$.\n- **Resultado:** $X_L = X_C = 400\\,\\Omega \\implies Z = R = 20\\,\\Omega \\implies I_{\\text{ef}} \\approx 7{,}78\\text{ A}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos el circuito RLC serie y verificamos la cancelación fasorial de reactancias.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos el circuito RLC serie alimentado por la fuente alterna.",
+              "diagram": {
+                "caption": "Como XL = XC = 400 Ω, el circuito está en resonancia (Z = R = 20 Ω) y toda la tensión eficaz cae sobre la resistencia.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Circuito RLC serie en resonancia con XL igual a XC\"><rect x=\"85\" y=\"52\" width=\"310\" height=\"82\" fill=\"none\" stroke=\"var(--fbd-axis)\" stroke-width=\"2\"/><rect x=\"130\" y=\"42\" width=\"48\" height=\"20\" fill=\"var(--fbd-bg)\" stroke=\"var(--fbd-force)\" stroke-width=\"2\"/><text x=\"154\" y=\"33\" fill=\"var(--fbd-force)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">R=20Ω</text><rect x=\"215\" y=\"42\" width=\"50\" height=\"20\" fill=\"var(--fbd-bg)\" stroke=\"var(--fbd-field)\" stroke-width=\"2\"/><text x=\"240\" y=\"33\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">L=2H</text><rect x=\"300\" y=\"42\" width=\"46\" height=\"20\" fill=\"var(--fbd-bg)\" stroke=\"var(--fbd-current)\" stroke-width=\"2\"/><text x=\"323\" y=\"33\" fill=\"var(--fbd-current)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">C=12,5μF</text><text x=\"240\" y=\"154\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">V(t) = 220 cos(200t) · Resonancia (Z = R)</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Extraemos la amplitud y frecuencia angular de V(t) junto con las fórmulas de reactancia e impedancia.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Identificamos los parámetros del circuito y de la señal senoidal.",
+              "content_md": "- $R = 20\\,\\Omega$, $L = 2{,}00\\,\\text{H}$, $C = 12{,}5\\times 10^{-6}\\,\\text{F}$\n- $V_0 = 220\\,\\text{V}$, $\\omega = 200\\,\\text{rad/s}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Planteamos reactancias, impedancia total y corriente eficaz.",
+              "content_md": "- $X_L = \\omega L$, $\\quad X_C = \\dfrac{1}{\\omega C}$, $\\quad Z = \\sqrt{R^2 + (X_L - X_C)^2}$\n- $V_{\\text{ef}} = \\dfrac{V_0}{\\sqrt{2}}$, $\\quad I_{\\text{ef}} = \\dfrac{V_{\\text{ef}}}{Z}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos XL, XC, Z y finalmente la corriente eficaz.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos las reactancias y comprobamos que el circuito está en resonancia.",
+              "content_md": "$$X_L = (200)(2{,}00) = 400\\,\\Omega, \\qquad X_C = \\frac{1}{(200)(12{,}5\\times 10^{-6})} = \\frac{1}{2{,}5\\times 10^{-3}} = 400\\,\\Omega$$\nComo $X_L = X_C$, la impedancia es mínima: $Z = R = 20\\,\\Omega$."
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Calculamos la tensión eficaz y la corriente eficaz por el circuito.",
+              "content_md": "$$V_{\\text{ef}} = \\frac{220}{\\sqrt{2}} \\approx 155{,}56\\,\\text{V} \\implies I_{\\text{ef}} = \\frac{155{,}56}{20} \\approx 7{,}778\\,\\text{A}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Informamos la corriente eficaz que circula por la resistencia R.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La corriente eficaz que circula por R es 7,78 A.",
+              "content_md": "$$\\boxed{I_{\\text{ef}} \\approx 7{,}78\\,\\text{A}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT10-03",
+    "ut": 10,
+    "bloque": "2. Magnetismo",
+    "title": "Campo magnético máximo $B_0$ de una fuente puntual de 50 W (3er Parcial 2025)",
+    "source": "`3er Parcial 2025 Curso Intensivo Tema 1` (Consigna 11, 1 pt)",
+    "statement_md": "Una bombilla eléctrica emite ondas electromagnéticas esféricas uniformemente en todas direcciones. Calcular el módulo del campo magnético máximo $B_0$ a una distancia de $3\\text{ m}$ de la bombilla, suponiendo que se emiten $50\\text{ W}$ de radiación electromagnética.",
+    "solution_md": "- **Datos (SI):** $P = 50\\text{ W}$, $r = 3\\text{ m}$, $c = 3\\times 10^8\\text{ m/s}$.\n- **Resultado:** $B_0 \\approx 6{,}09\\times 10^{-8}\\text{ T} = 60{,}9\\text{ nT}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos la fuente puntual irradiando potencia P de forma isótropa sobre una esfera de radio 3 m.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Dibujamos la fuente puntual en el centro y la superficie esférica de radio r = 3 m.",
+              "diagram": {
+                "caption": "La potencia P = 50 W se reparte uniformemente sobre el área esférica 4πr², determinando la intensidad I y luego B₀.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Fuente electromagnética puntual de 50 W irradiando sobre esfera de radio 3 m\"><circle cx=\"175\" cy=\"92\" r=\"62\" fill=\"none\" stroke=\"var(--fbd-field)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"175\" cy=\"92\" r=\"7\" fill=\"var(--fbd-heat)\"/><line x1=\"175\" y1=\"92\" x2=\"237\" y2=\"92\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.6\"/><text x=\"206\" y=\"84\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">r = 3 m</text><text x=\"315\" y=\"72\" fill=\"var(--fbd-text)\" font-size=\"12\" font-weight=\"700\">P = 50 W</text><text x=\"315\" y=\"95\" fill=\"var(--fbd-muted)\" font-size=\"11\">I = P / (4πr²)</text><text x=\"315\" y=\"118\" fill=\"var(--fbd-field)\" font-size=\"12\" font-weight=\"700\">B₀ = 60,9 nT</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos potencia, distancia y constantes junto con las fórmulas de intensidad y Poynting.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Listamos los datos en unidades del Sistema Internacional.",
+              "content_md": "- $P = 50\\,\\text{W}$, $r = 3{,}0\\,\\text{m}$\n- $\\mu_0 = 4\\pi\\times 10^{-7}\\,\\text{T}\\cdot\\text{m/A}$, $c = 3{,}0\\times 10^8\\,\\text{m/s}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Relacionamos intensidad esférica con amplitud del campo magnético B0.",
+              "content_md": "- $I = \\dfrac{P}{4\\pi r^2} = \\dfrac{c\\,B_0^2}{2\\mu_0} \\implies B_0 = \\sqrt{\\dfrac{2\\mu_0 I}{c}}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos la intensidad a 3 m y despejamos B0.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos la intensidad electromagnética I sobre la esfera de radio 3 m.",
+              "content_md": "$$I = \\frac{50}{4\\pi(3{,}0)^2} = \\frac{50}{36\\pi} \\approx 0{,}4421\\,\\text{W/m}^2$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Despejamos el campo magnético máximo B0.",
+              "content_md": "$$B_0 = \\sqrt{\\frac{2(4\\pi\\times 10^{-7})(0{,}4421)}{3{,}0\\times 10^8}} = \\sqrt{3{,}704\\times 10^{-15}} \\approx 6{,}09\\times 10^{-8}\\,\\text{T}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Presentamos el módulo del campo magnético máximo en nanoteslas.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El campo magnético máximo a 3 m vale 60,9 nT.",
+              "content_md": "$$\\boxed{B_0 \\approx 6{,}09\\times 10^{-8}\\,\\text{T} = 60{,}9\\,\\text{nT}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT11-03",
+    "ut": 11,
+    "bloque": "3. Óptica",
+    "title": "Longitud de onda en doble rendija a partir de la interfranja (3er Parcial 2025)",
+    "source": "`3er Parcial 2025 Curso Intensivo Tema 1` (Consigna 13, 1 pt)",
+    "statement_md": "Una pantalla se encuentra a $0{,}7\\text{ m}$ de una fuente de luz compuesta por dos rendijas. La separación entre las rendijas es de $0{,}02\\text{ mm}$. Si la distancia de separación entre dos franjas brillantes consecutivas es de $22{,}5\\text{ mm}$, calcular la longitud de onda empleada.",
+    "solution_md": "- **Datos (SI):** $L = 0{,}7\\text{ m}$, $d = 2\\times 10^{-5}\\text{ m}$, $\\Delta y = 2{,}25\\times 10^{-2}\\text{ m}$.\n- **Resultado:** $\\lambda \\approx 643\\text{ nm}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Representamos la doble rendija de separación d proyectando franjas separadas Δy sobre la pantalla a distancia L.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Esquematizamos las dos rendijas y la interfranja Δy en la pantalla.",
+              "diagram": {
+                "caption": "La distancia entre dos máximos brillantes consecutivos es Δy = λL/d.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Doble rendija de separación d y pantalla a distancia L\"><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"78\" stroke=\"var(--fbd-axis)\" stroke-width=\"3\"/><line x1=\"90\" y1=\"90\" x2=\"90\" y2=\"100\" stroke=\"var(--fbd-axis)\" stroke-width=\"3\"/><line x1=\"90\" y1=\"112\" x2=\"90\" y2=\"160\" stroke=\"var(--fbd-axis)\" stroke-width=\"3\"/><text x=\"75\" y=\"99\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"end\">d=0,02mm</text><line x1=\"360\" y1=\"25\" x2=\"360\" y2=\"165\" stroke=\"var(--fbd-axis)\" stroke-width=\"2.6\"/><circle cx=\"360\" cy=\"95\" r=\"4\" fill=\"var(--fbd-ray)\"/><circle cx=\"360\" cy=\"60\" r=\"4\" fill=\"var(--fbd-ray)\"/><text x=\"372\" y=\"80\" fill=\"var(--fbd-ray)\" font-size=\"11\" font-weight=\"700\">Δy = 22,5 mm</text><line x1=\"90\" y1=\"145\" x2=\"360\" y2=\"145\" stroke=\"var(--fbd-muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><text x=\"225\" y=\"138\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"middle\">L = 0,7 m</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos milímetros a metros y planteamos la fórmula de interfranja de Young.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Pasamos separación entre rendijas e interfranja a metros.",
+              "content_md": "- $L = 0{,}7\\,\\text{m}$, $d = 0{,}02\\,\\text{mm} = 2{,}0\\times 10^{-5}\\,\\text{m}$\n- $\\Delta y = 22{,}5\\,\\text{mm} = 2{,}25\\times 10^{-2}\\,\\text{m}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Despejamos la longitud de onda desde la separación entre máximos.",
+              "content_md": "- $\\Delta y = \\dfrac{\\lambda L}{d} \\implies \\lambda = \\dfrac{\\Delta y \\cdot d}{L}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Sustituimos las magnitudes en SI y convertimos el resultado a nanómetros.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos λ en metros y lo expresamos en nanómetros.",
+              "content_md": "$$\\lambda = \\frac{(2{,}25\\times 10^{-2}\\,\\text{m})(2{,}0\\times 10^{-5}\\,\\text{m})}{0{,}7\\,\\text{m}} = 6{,}429\\times 10^{-7}\\,\\text{m} \\approx 643\\,\\text{nm}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Indicamos la longitud de onda de la luz empleada.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La longitud de onda empleada es aproximadamente 643 nm (luz roja).",
+              "content_md": "$$\\boxed{\\lambda \\approx 643\\,\\text{nm} = 6{,}43\\times 10^{-7}\\,\\text{m}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT12-03",
+    "ut": 12,
+    "bloque": "3. Óptica",
+    "title": "Separación entre 1ª y 3ª franja oscura en rendija simple (3er Parcial 2025 IQ)",
+    "source": "`3er Parcial 2025 IQ` (Consigna 10, 1 pt)",
+    "statement_md": "Determine la distancia de separación entre la primera y la tercera franja oscura para una sola rendija de $0{,}5\\text{ mm}$ de ancho sobre una pantalla ubicada a $1\\text{ m}$ de la misma si se emplea luz de $500\\text{ nm}$ de longitud de onda.",
+    "solution_md": "- **Datos (SI):** $a = 5\\times 10^{-4}\\text{ m}$, $L = 1\\text{ m}$, $\\lambda = 5\\times 10^{-7}\\text{ m}$.\n- **Resultado:** $y_3 - y_1 = 2{,}0\\text{ mm}$.",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Ubicamos los mínimos de difracción m = 1 y m = 3 del mismo lado del máximo central.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Representamos la rendija de ancho a y las posiciones y₁ y y₃ en la pantalla.",
+              "diagram": {
+                "caption": "Los mínimos oscuros de una rendija simple se ubican en y_m = mλL/a.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Difracción por rendija simple con mínimos m=1 y m=3\"><line x1=\"90\" y1=\"25\" x2=\"90\" y2=\"82\" stroke=\"var(--fbd-axis)\" stroke-width=\"3\"/><line x1=\"90\" y1=\"108\" x2=\"90\" y2=\"165\" stroke=\"var(--fbd-axis)\" stroke-width=\"3\"/><text x=\"76\" y=\"99\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"end\">a=0,5mm</text><line x1=\"360\" y1=\"20\" x2=\"360\" y2=\"165\" stroke=\"var(--fbd-axis)\" stroke-width=\"2.6\"/><circle cx=\"360\" cy=\"95\" r=\"3.5\" fill=\"var(--fbd-muted)\"/><circle cx=\"360\" cy=\"75\" r=\"4\" fill=\"var(--fbd-neg)\"/><text x=\"372\" y=\"79\" fill=\"var(--fbd-neg)\" font-size=\"11\" font-weight=\"700\">m=1 (1 mm)</text><circle cx=\"360\" cy=\"35\" r=\"4\" fill=\"var(--fbd-neg)\"/><text x=\"372\" y=\"39\" fill=\"var(--fbd-neg)\" font-size=\"11\" font-weight=\"700\">m=3 (3 mm)</text><text x=\"225\" y=\"148\" fill=\"var(--fbd-muted)\" font-size=\"11\" text-anchor=\"middle\">L = 1,0 m · λ = 500 nm</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Convertimos ancho de rendija y longitud de onda a metros y aplicamos mínimos de Fraunhofer.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Expresamos a, L y λ en metros.",
+              "content_md": "- $a = 0{,}5\\,\\text{mm} = 5{,}0\\times 10^{-4}\\,\\text{m}$, $L = 1{,}0\\,\\text{m}$, $\\lambda = 500\\,\\text{nm} = 5{,}0\\times 10^{-7}\\,\\text{m}$"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Usamos la posición lineal de los mínimos en ángulo pequeño.",
+              "content_md": "- $y_m = \\dfrac{m\\lambda L}{a} \\implies y_3 - y_1 = \\dfrac{(3 - 1)\\lambda L}{a} = \\dfrac{2\\lambda L}{a}$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Calculamos directamente la distancia entre el primer y el tercer mínimo.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Evaluamos Δy entre m = 1 y m = 3.",
+              "content_md": "$$y_3 - y_1 = \\frac{2(5{,}0\\times 10^{-7}\\,\\text{m})(1{,}0\\,\\text{m})}{5{,}0\\times 10^{-4}\\,\\text{m}} = 2{,}0\\times 10^{-3}\\,\\text{m} = 2{,}0\\,\\text{mm}$$"
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Reportamos la separación en milímetros.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "La separación entre la primera y tercera franja oscura es 2,0 mm.",
+              "content_md": "$$\\boxed{\\Delta y_{1,3} = 2{,}0\\,\\text{mm}}$$"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "P-UT13-03",
+    "ut": 13,
+    "bloque": "3. Óptica",
+    "title": "Altura del Sol sobre agua para polarización total por reflexión (3er Parcial 2025 ISI A)",
+    "source": "`3er Parcial 2025 ISI A` (Consigna 9, 1 pt)",
+    "statement_md": "a) ¿Qué altura (ángulo sobre el horizonte) debe tener el Sol para que la luz procedente de él y reflejada sobre una superficie de agua en calma ($n = 1{,}33$) esté completamente polarizada? b) ¿Cuál es el plano del vector $\\vec{E}$ en la luz reflejada?",
+    "solution_md": "- **Datos:** $n_1 = 1{,}00$, $n_2 = 1{,}33$.\n- **Resultado:** a) $\\alpha = 90^\\circ - \\theta_B \\approx 36{,}9^\\circ$ sobre el horizonte; b) plano horizontal (perpendicular al plano de incidencia).",
+    "images": [],
+    "resolution": {
+      "sections": [
+        {
+          "title": "1. Diagrama de cuerpo libre y escenario",
+          "summary": "Trazamos el rayo incidente al ángulo de Brewster θ_B respecto a la normal y su complemento α respecto al horizonte.",
+          "steps": [
+            {
+              "label": "Paso 1",
+              "summary": "Mostramos la relación geométrica entre θ_B (desde la normal) y la altura solar α (desde la superficie).",
+              "diagram": {
+                "caption": "Para polarización total por reflexión, θ_B = arctan(n₂/n₁) = 53,1°, por lo que la altura sobre el horizonte es α = 90° - 53,1° = 36,9°.",
+                "svg": "<svg class=\"fbd-svg\" role=\"img\" viewBox=\"0 0 480 185\" aria-label=\"Reflexión de luz solar en agua al ángulo de Brewster\"><line x1=\"50\" y1=\"115\" x2=\"430\" y2=\"115\" stroke=\"var(--fbd-field)\" stroke-width=\"2.4\"/><line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"165\" stroke=\"var(--fbd-axis)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"115\" y1=\"42\" x2=\"240\" y2=\"115\" stroke=\"var(--fbd-ray)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-ray)\"/><line x1=\"240\" y1=\"115\" x2=\"365\" y2=\"42\" stroke=\"var(--fbd-ray)\" stroke-width=\"2.4\" marker-end=\"url(#fbd-arr-ray)\"/><text x=\"212\" y=\"62\" fill=\"var(--fbd-text)\" font-size=\"11\" font-weight=\"700\">θ_B=53,1°</text><text x=\"135\" y=\"105\" fill=\"var(--fbd-heat)\" font-size=\"11\" font-weight=\"700\">α=36,9°</text><text x=\"355\" y=\"142\" fill=\"var(--fbd-field)\" font-size=\"11\" font-weight=\"600\">Agua (n=1,33)</text></svg>"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. Datos (SI) y fórmulas clave",
+          "summary": "Registramos los índices de refracción y planteamos la Ley de Brewster.",
+          "steps": [
+            {
+              "label": "Paso 2 · Datos (SI)",
+              "summary": "Fijamos los índices de refracción del aire y del agua.",
+              "content_md": "- $n_1 = 1{,}00$ (aire), $n_2 = 1{,}33$ (agua)"
+            },
+            {
+              "label": "Paso 3 · Fórmulas clave",
+              "summary": "Calculamos el ángulo de Brewster desde la normal y su complemento sobre el horizonte.",
+              "content_md": "- $\\tan\\theta_B = \\dfrac{n_2}{n_1}$, $\\quad \\alpha = 90^\\circ - \\theta_B$"
+            }
+          ]
+        },
+        {
+          "title": "3. Desarrollo paso a paso",
+          "summary": "Evaluamos θ_B, despejamos la altura solar α y determinamos la polarización del rayo reflejado.",
+          "steps": [
+            {
+              "label": "Paso 4",
+              "summary": "Calculamos θ_B y la altura α sobre el horizonte.",
+              "content_md": "$$\\theta_B = \\arctan(1{,}33) \\approx 53{,}06^\\circ \\implies \\alpha = 90^\\circ - 53{,}06^\\circ \\approx 36{,}9^\\circ$$"
+            },
+            {
+              "label": "Paso 5",
+              "summary": "Determinamos el plano de oscilación del vector campo eléctrico en la luz reflejada.",
+              "content_md": "Al ángulo de Brewster la componente paralela al plano de incidencia se transmite íntegramente (no se refleja), por lo que la luz reflejada queda $100\\%$ polarizada en dirección **perpendicular al plano de incidencia**, es decir, **paralela a la superficie del agua (plano horizontal)**."
+            }
+          ]
+        },
+        {
+          "title": "4. Resultado final",
+          "summary": "Resumimos la altura solar y el plano de polarización de la luz reflejada.",
+          "steps": [
+            {
+              "label": "Resultado",
+              "summary": "El Sol debe estar a 36,9° sobre el horizonte y la luz reflejada queda polarizada horizontalmente.",
+              "content_md": "$$\\boxed{\\text{a) }\\alpha \\approx 36{,}9^\\circ \\text{ sobre el horizonte} \\qquad \\text{b) }\\vec{E}\\text{ horizontal (}\\perp\\text{ al plano de incidencia)}}$$"
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

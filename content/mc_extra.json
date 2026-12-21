@@ -1,0 +1,678 @@
+[
+  {
+    "id": "MC-2026-01",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`Final 16/04/2026` (Consigna 4, 1 pt)",
+    "question_md": "Sea una espira circular en el plano de este papel. Si se acerca un imán con el polo Norte hacia la espira, la corriente inducida circulará en sentido:",
+    "options": [
+      {"letra": "a", "texto": "Horario"},
+      {"letra": "b", "texto": "Antihorario"},
+      {"letra": "c", "texto": "No hay corriente inducida"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "Al acercar el polo Norte, el flujo magnético entrante hacia el papel aumenta; por Ley de Lenz, la espira induce un campo magnético saliente (cara Norte enfrentando al imán), lo que por regla de la mano derecha requiere corriente en sentido antihorario.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-02",
+    "ut": 2,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`Final 16/04/2026` (Consigna 5, 1 pt)",
+    "question_md": "Si una partícula con carga negativa se coloca en una región donde existe un campo eléctrico uniforme y se la deja en libertad, la partícula se moverá:",
+    "options": [
+      {"letra": "a", "texto": "Hacia los puntos de menor potencial eléctrico"},
+      {"letra": "b", "texto": "Hacia los puntos de menor energía potencial eléctrica"},
+      {"letra": "c", "texto": "Hacia los puntos de mayor energía potencial eléctrica"},
+      {"letra": "d", "texto": "En sentido del campo eléctrico"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "La fuerza eléctrica $\\vec{F}_e = q\\vec{E}$ sobre una carga negativa apunta en sentido opuesto a $\\vec{E}$, moviéndola hacia regiones de mayor potencial eléctrico ($\\Delta V > 0$), pero como $q < 0$, su energía potencial eléctrica $\\Delta U = q\\Delta V$ disminuye ($\\Delta U < 0$).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-03",
+    "ut": 11,
+    "bloque": "3. Óptica",
+    "origin": "modelos",
+    "source": "`Final 16/04/2026` (Consigna 6, 1 pt)",
+    "question_md": "Para que se pueda analizar el fenómeno de interferencia entre dos ondas, se propone que estas dos ondas tengan:",
+    "options": [
+      {"letra": "a", "texto": "Igual longitud de onda"},
+      {"letra": "b", "texto": "Igual longitud de onda y amplitud"},
+      {"letra": "c", "texto": "Igual longitud de onda, y cualquier amplitud"},
+      {"letra": "d", "texto": "Cualquier longitud de onda y amplitud"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "En el tratamiento estándar de cátedra (doble rendija ideal), se asumen ondas coherentes de igual longitud de onda y misma amplitud para que la interferencia destructiva produzca anulación total ($I_{\\text{mín}} = 0$).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-04",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 1 Tema 1` (P1OM, 1 pt)",
+    "question_md": "Dos alambres de cobre tienen la misma longitud, pero uno tiene el doble de diámetro que el otro. ¿En cuánto disminuye la resistencia del alambre más grueso?",
+    "options": [
+      {"letra": "a", "texto": "Ambas resistencias son iguales."},
+      {"letra": "b", "texto": "La resistencia baja en un factor de cuatro."},
+      {"letra": "c", "texto": "La resistencia baja en un factor de tres."},
+      {"letra": "d", "texto": "La resistencia baja en un factor de dos."},
+      {"letra": "e", "texto": "Ninguna de las opciones."}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "Como $R = \\rho L / A$ y el área circular es $A = \\pi D^2/4$, duplicar el diámetro cuadruplica el área y reduce la resistencia a la cuarta parte.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-05",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 1 Tema 1` (P2OM, 1 pt)",
+    "question_md": "En un circuito con dos resistencias en serie, para que en una resistencia se produzca una caída de tensión $10$ veces mayor que en la otra:",
+    "options": [
+      {"letra": "a", "texto": "La resistencia mayor debe ser 10 veces mayor que la pequeña."},
+      {"letra": "b", "texto": "La suma de ambas resistencias debe dar 10."},
+      {"letra": "c", "texto": "La resistencia pequeña debe ser 9 veces mayor que la mayor."},
+      {"letra": "d", "texto": "La resistencia mayor debe ser 9 veces mayor que la pequeña."},
+      {"letra": "e", "texto": "Ninguna de las opciones."}
+    ],
+    "correct": ["a"],
+    "correct_text": "a",
+    "justification": "En serie ambas resistencias llevan la misma corriente $I$, por lo que $\\Delta V_1 / \\Delta V_2 = (I R_1)/(I R_2) = R_1/R_2 = 10$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-06",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 1 Tema 1` (P3OM, 1 pt)",
+    "question_md": "Un circuito contiene tres lámparas idénticas ($100\\text{ W}$ nominales) conectadas a $E = 110\\text{ V}$: la lámpara $A$ está en serie con el conjunto en paralelo formado por las lámparas $B$ y $C$. ¿Qué lámpara (o lámparas) es más brillante?",
+    "options": [
+      {"letra": "a", "texto": "Las tres brillan igual."},
+      {"letra": "b", "texto": "B y C."},
+      {"letra": "c", "texto": "C."},
+      {"letra": "d", "texto": "A"},
+      {"letra": "e", "texto": "B"},
+      {"letra": "f", "texto": "Ninguna de las anteriores"}
+    ],
+    "correct": ["d"],
+    "correct_text": "d",
+    "justification": "Por la lámpara $A$ circula la corriente total $I$, mientras que por $B$ y $C$ circula $I/2$ en cada rama; como $P = I^2 R$, la lámpara $A$ disipa cuatro veces más potencia que $B$ o $C$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-07",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 1` (POM1, 1 pt)",
+    "question_md": "Dos alambres de cobre tienen el mismo diámetro, pero uno es tres veces más largo que el otro. ¿En cuánto aumenta su resistencia comparándolo con el otro alambre de cobre?",
+    "options": [
+      {"letra": "a", "texto": "Ambas resistencias son iguales."},
+      {"letra": "b", "texto": "Se duplica la resistencia."},
+      {"letra": "c", "texto": "Se triplica la resistencia."},
+      {"letra": "d", "texto": "Se cuadriplica la resistencia."}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "A igual material ($\\rho$) y diámetro ($A$), la resistencia $R = \\rho L/A$ es directamente proporcional a la longitud $L$, por lo que se triplica.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-08",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 1` (POM2, 1 pt)",
+    "question_md": "Cuando un alambre delgado se conecta con los terminales de una batería de $6\\text{ V}$, la corriente es de $1\\text{ A}$. ¿Cuál será la corriente si se conecta el mismo alambre a los terminales de una batería de $12\\text{ V}$?",
+    "options": [
+      {"letra": "a", "texto": "4 A"},
+      {"letra": "b", "texto": "3 A"},
+      {"letra": "c", "texto": "2 A"},
+      {"letra": "d", "texto": "6 A"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Por Ley de Ohm ($I = V/R$), manteniendo la resistencia $R = 6\\,\\Omega$ constante, al duplicar el voltaje a $12\\text{ V}$ la corriente se duplica a $2\\text{ A}$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-09",
+    "ut": 4,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 1` (POM3, 1 pt)",
+    "question_md": "¿Cómo se conecta un amperímetro a un circuito?",
+    "options": [
+      {"letra": "a", "texto": "En serie"},
+      {"letra": "b", "texto": "En paralelo"},
+      {"letra": "c", "texto": "Depende del circuito"}
+    ],
+    "correct": ["a"],
+    "correct_text": "a",
+    "justification": "El amperímetro mide la corriente que atraviesa la rama y posee resistencia interna muy baja, por lo que debe conectarse en serie.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-10",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 2` (POM1, 1 pt)",
+    "question_md": "El espacio entre las placas de un capacitor de placas paralelas está ocupado por una placa de dieléctrico de constante $K > 1$. A continuación se extrae el dieléctrico manteniendo las cargas $+Q$ y $-Q$ constantes. ¿Cómo es la energía almacenada después de quitar el dieléctrico?",
+    "options": [
+      {"letra": "a", "texto": "Mayor"},
+      {"letra": "b", "texto": "Menor"},
+      {"letra": "c", "texto": "No cambia"}
+    ],
+    "correct": ["a"],
+    "correct_text": "a",
+    "justification": "Al quitar el dieléctrico con $Q$ constante, la capacidad baja de $K C_0$ a $C_0$, de modo que $U = Q^2/(2C)$ aumenta en un factor $K$ (debido al trabajo mecánico externo al extraer el dieléctrico).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-11",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 2` (POM2, 1 pt)",
+    "question_md": "Hay una diferencia de potencial $V$ constante entre dos placas paralelas cercanas que portan cargas opuestas $+Q$ y $-Q$. ¿Cuál de las siguientes acciones **NO** incrementa la magnitud de la carga que se puede poner sobre las placas?",
+    "options": [
+      {"letra": "a", "texto": "Aumentar la diferencia de potencial V"},
+      {"letra": "b", "texto": "Llenar con papel el espacio entre las placas"},
+      {"letra": "c", "texto": "Alejar las placas entre sí"},
+      {"letra": "d", "texto": "Aumentar el tamaño de las placas"},
+      {"letra": "e", "texto": "Ninguna de las anteriores"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Como $Q = C V = \\frac{\\kappa\\varepsilon_0 A}{d} V$, alejar las placas aumenta $d$, disminuye la capacidad $C$ y por lo tanto reduce la carga $Q$ a voltaje fijo.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-12",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 2` (POM3, 1 pt)",
+    "question_md": "Considere dos capacitores idénticos $C_1 = C_2 = 10\\,\\mu\\text{F}$. ¿Cuáles son las capacidades equivalentes que pueden obtenerse conectando estos capacitores en serie y luego en paralelo?",
+    "options": [
+      {"letra": "a", "texto": "$5\\,\\mu\\text{F}$ y $10\\,\\mu\\text{F}$"},
+      {"letra": "b", "texto": "$0{,}5\\,\\mu\\text{F}$ y $10\\,\\mu\\text{F}$"},
+      {"letra": "c", "texto": "$0{,}2\\,\\mu\\text{F}$ y $20\\,\\mu\\text{F}$"},
+      {"letra": "d", "texto": "$10\\,\\mu\\text{F}$ y $20\\,\\mu\\text{F}$"},
+      {"letra": "e", "texto": "$5\\,\\mu\\text{F}$ y $20\\,\\mu\\text{F}$"}
+    ],
+    "correct": ["e"],
+    "correct_text": "e",
+    "justification": "En serie: $C_S = (10\\cdot 10)/(10+10) = 5\\,\\mu\\text{F}$; en paralelo: $C_P = 10 + 10 = 20\\,\\mu\\text{F}$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-13",
+    "ut": 3,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`1er Parcial 2026 Com. 2 Tema 2` (POM4, 1 pt)",
+    "question_md": "Si se disminuye la separación entre las placas de un capacitor de placas paralelas manteniendo la carga eléctrica $Q$ constante, ¿qué ocurre con el campo eléctrico $E$?",
+    "options": [
+      {"letra": "a", "texto": "Disminuye"},
+      {"letra": "b", "texto": "Permanece constante"},
+      {"letra": "c", "texto": "Aumenta"},
+      {"letra": "d", "texto": "No hay campo entre las placas"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "El campo uniforme entre placas ideales es $E = \\sigma/\\varepsilon_0 = Q/(\\varepsilon_0 A)$, independiente de la separación $d$ mientras $Q$ permanezca constante.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-14",
+    "ut": 2,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`Recuperatorio 1er Parcial 2026` (POM4, 1 pt)",
+    "question_md": "Entre dos puntos $A$ y $B$, separados una distancia $d$, existe un campo eléctrico $E$ uniforme, dirigido de $A$ a $B$. En el punto $A$ se encuentra una carga $q$ de masa $m$ sin velocidad inicial. La magnitud de la diferencia de potencial entre $A$ y $B$ es:",
+    "options": [
+      {"letra": "a", "texto": "$E \\cdot q$"},
+      {"letra": "b", "texto": "$E \\cdot q / d$"},
+      {"letra": "c", "texto": "$E \\cdot q \\cdot d$"},
+      {"letra": "d", "texto": "$2 E \\cdot q \\cdot s / m$"},
+      {"letra": "e", "texto": "$E \\cdot d$"},
+      {"letra": "f", "texto": "Ninguna opción es correcta."}
+    ],
+    "correct": ["e"],
+    "correct_text": "e",
+    "justification": "En un campo eléctrico uniforme paralelo al desplazamiento de longitud $d$, $|\\Delta V| = \\int_A^B E\\,dl = E\\,d$, independiente de la carga $q$ y la masa $m$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-15",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2026 Com. 1` (P2OM, 1 pt)",
+    "question_md": "Dos partículas cargadas (de igual signo) se proyectan en una región en la cual el campo magnético es perpendicular a sus velocidades. Después de que entran al campo magnético:",
+    "options": [
+      {"letra": "a", "texto": "Se desplazan en trayectorias circulares pero en sentidos opuestos."},
+      {"letra": "b", "texto": "Se desplazan en trayectorias circulares de igual sentido."},
+      {"letra": "c", "texto": "Las cargas se desvían en direcciones opuestas."},
+      {"letra": "d", "texto": "Continúan moviéndose en línea recta."}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "Al tener el mismo signo de carga y entrar perpendiculares al mismo campo $\\vec{B}$, la fuerza $\\vec{F}_m = q\\vec{v}\\times\\vec{B}$ curva ambas trayectorias en círculo con el mismo sentido de giro.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-16",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2026 Com. 1` (P3OM, 1 pt)",
+    "question_md": "Un alambre largo y recto transporta una corriente $i$ **constante** hacia la derecha. Justo por encima del alambre, en el mismo plano, se ubica una espira circular. ¿Qué dirección sigue la corriente inducida en la espira?",
+    "options": [
+      {"letra": "a", "texto": "La dirección contraria a las agujas del reloj"},
+      {"letra": "b", "texto": "La dirección de las agujas del reloj"},
+      {"letra": "c", "texto": "No hay corriente inducida"},
+      {"letra": "d", "texto": "Ninguna de las opciones"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Como la corriente $i$ es constante y la espira está fija, el flujo magnético $\\Phi_B$ a través de la espira no varía con el tiempo ($d\\Phi_B/dt = 0$), por lo que no se induce fem ni corriente.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-17",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2026 Com. 2` (OM1, 1 pt)",
+    "question_md": "Un campo magnético de $1{,}9\\text{ T}$ forma un ángulo de $60^\\circ$ con la normal a la superficie de una espira cuadrada de $50\\text{ cm}$ de lado. El flujo magnético a través de la espira será:",
+    "options": [
+      {"letra": "a", "texto": "$0{,}24\\text{ T}\\cdot\\text{m}^2$"},
+      {"letra": "b", "texto": "$0{,}41\\text{ T}\\cdot\\text{m}^2$"},
+      {"letra": "c", "texto": "$0{,}48\\text{ T}\\cdot\\text{m}^2$"},
+      {"letra": "d", "texto": "$0{,}75\\text{ T}\\cdot\\text{m}^2$"}
+    ],
+    "correct": ["a"],
+    "correct_text": "a",
+    "justification": "El área es $A = (0{,}50\\text{ m})^2 = 0{,}25\\text{ m}^2$, luego $\\Phi_B = B A\\cos 60^\\circ = (1{,}9)(0{,}25)(0{,}5) = 0{,}2375 \\approx 0{,}24\\text{ T}\\cdot\\text{m}^2$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-18",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2026 Com. 2` (OM2, 1 pt)",
+    "question_md": "El flujo magnético que atraviesa una espira **NO** depende de:",
+    "options": [
+      {"letra": "a", "texto": "El área de la espira"},
+      {"letra": "b", "texto": "El valor del campo magnético"},
+      {"letra": "c", "texto": "El ángulo entre el campo y la normal"},
+      {"letra": "d", "texto": "La resistencia eléctrica de la espira"}
+    ],
+    "correct": ["d"],
+    "correct_text": "d",
+    "justification": "El flujo magnético $\\Phi_B = \\iint \\vec{B}\\cdot d\\vec{A} = B A\\cos\\theta$ depende solo del campo, del área y de la orientación; la resistencia eléctrica afecta a la corriente inducida, no al flujo.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2026-19",
+    "ut": 8,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2026 Com. 1 y Com. 2` (P4OM / OM4, 1 pt)",
+    "question_md": "Un material diamagnético colocado en un campo magnético externo:",
+    "options": [
+      {"letra": "a", "texto": "Es débilmente atraído"},
+      {"letra": "b", "texto": "Es débilmente repelido"},
+      {"letra": "c", "texto": "Es fuertemente atraído"},
+      {"letra": "d", "texto": "Conserva magnetización permanente"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "Los materiales diamagnéticos tienen susceptibilidad magnética negativa y muy pequeña ($\\chi_m < 0$, $\\mu_r < 1$), por lo que inducen dipolos opuestos al campo aplicado y son débilmente repelidos.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-01",
+    "ut": 8,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2025 Tema 1 y 2` (Consigna 4, 0.5 pt)",
+    "question_md": "¿Para qué tipo de material se emplea el modelo clásico de dos electrones moviéndose en una órbita con igual velocidad pero en sentido contrario?",
+    "options": [
+      {"letra": "a", "texto": "Ferromagnético"},
+      {"letra": "b", "texto": "Diamagnético"},
+      {"letra": "c", "texto": "Paramagnético"},
+      {"letra": "d", "texto": "Neumoferroso"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "En los materiales diamagnéticos los momentos dipolares orbitales de los dos electrones se compensan exactamente en ausencia de campo ($\\vec{\\mu}_{\\text{neto}}=\\vec{0}$); al aplicar $\\vec{B}$ uno acelera y el otro frena, induciendo un dipolo neto opuesto a $\\vec{B}$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-02",
+    "ut": 9,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`2do Parcial 2025 Tema 1 y 2` (Consigna 6, 0.5 pt)",
+    "question_md": "El valor eficaz (RMS) de una función periódica es:",
+    "options": [
+      {"letra": "a", "texto": "El valor promedio de la función durante un período"},
+      {"letra": "b", "texto": "El área total bajo la curva durante un período"},
+      {"letra": "c", "texto": "El valor máximo que alcanza la función en un período"},
+      {"letra": "d", "texto": "La raíz cuadrada del valor medio del cuadrado de la función en un período"}
+    ],
+    "correct": ["d"],
+    "correct_text": "d",
+    "justification": "RMS significa Root Mean Square: $I_{\\text{ef}} = \\sqrt{\\frac{1}{T}\\int_0^T i^2(t)\\,dt}$, que equivale a la corriente continua que disipa igual potencia media en una resistencia.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-03",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2025 Tema 1` (Consigna 7, 0.5 pt)",
+    "question_md": "En un selector de velocidades de un espectrómetro de masas, una partícula de carga $q > 0$ sale perpendicularmente del plano del papel ($\\vec{v}$ saliente, $\\odot$). Si el campo magnético apunta hacia la derecha ($\\vec{B} \\rightarrow$), ¿cuál orientación del campo eléctrico $\\vec{E}$ permite que la partícula no se desvíe?",
+    "options": [
+      {"letra": "a", "texto": "$\\vec{E}$ hacia abajo ($\\downarrow$), $\\vec{B}$ hacia la derecha ($\\rightarrow$)"},
+      {"letra": "b", "texto": "$\\vec{E}$ hacia la derecha ($\\rightarrow$), $\\vec{B}$ hacia la derecha ($\\rightarrow$)"},
+      {"letra": "c", "texto": "$\\vec{E}$ hacia la izquierda ($\\leftarrow$), $\\vec{B}$ hacia la derecha ($\\rightarrow$)"},
+      {"letra": "d", "texto": "$\\vec{E}$ hacia arriba ($\\uparrow$), $\\vec{B}$ hacia la derecha ($\\rightarrow$)"}
+    ],
+    "correct": ["a"],
+    "correct_text": "a",
+    "justification": "Con $\\vec{v}$ saliente ($+\\hat{k}$) y $\\vec{B}$ hacia $+\\hat{\\imath}$, la fuerza magnética $\\vec{F}_m = q(\\vec{v}\\times\\vec{B})$ apunta hacia arriba ($+\\hat{\\jmath}$); para equilibrarla ($\\vec{F}_e = -\\vec{F}_m$), $\\vec{E}$ debe apuntar hacia abajo ($-\\hat{\\jmath}$).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-04",
+    "ut": 7,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`2do Parcial 2025 Tema 1 y 2` (Consigna 8, 0.5 pt)",
+    "question_md": "Una bobina cuadrada y plana de alambre se jala con velocidad constante completamente inmersa dentro de una región extensa de campo magnético uniforme perpendicular al plano de la bobina. ¿Se induce corriente en la bobina?",
+    "options": [
+      {"letra": "a", "texto": "Sí, en el sentido contrario a las agujas del reloj"},
+      {"letra": "b", "texto": "No"},
+      {"letra": "c", "texto": "Sí, en el sentido de las agujas del reloj"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "Mientras toda la bobina permanezca dentro del campo magnético uniforme, el flujo magnético $\\Phi_B = B A$ es constante ($d\\Phi_B/dt = 0$), por lo que no se induce fem ni corriente.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-05",
+    "ut": 9,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Consigna 3, 0.5 pt)",
+    "question_md": "Un circuito de corriente alterna donde la corriente adelanta a la tensión en $\\pi/2$ es un circuito que contiene la fuente de tensión alterna y:",
+    "options": [
+      {"letra": "a", "texto": "Una resistencia"},
+      {"letra": "b", "texto": "Un capacitor"},
+      {"letra": "c", "texto": "Un inductor"},
+      {"letra": "d", "texto": "Un capacitor y un inductor"},
+      {"letra": "e", "texto": "Un inductor y una resistencia"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "En un capacitor puro, $i(t) = C\\frac{dv}{dt}$ adelanta $90^\\circ$ ($\\pi/2$) a la tensión aplicada (regla CIVIL: en C, I adelanta a V).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-06",
+    "ut": 8,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Consigna 4, 0.5 pt)",
+    "question_md": "Un valor de susceptibilidad magnética $\\chi_m = +1{,}10\\times 10^{-6}$ corresponde a un material:",
+    "options": [
+      {"letra": "a", "texto": "Paramagnético"},
+      {"letra": "b", "texto": "Diamagnético"},
+      {"letra": "c", "texto": "Ferromagnético"},
+      {"letra": "d", "texto": "Micromagnético"}
+    ],
+    "correct": ["a"],
+    "correct_text": "a",
+    "justification": "Una susceptibilidad magnética positiva y pequeña ($0 < \\chi_m \\ll 1$) es característica de los materiales paramagnéticos (los diamagnéticos tienen $\\chi_m < 0$ y los ferromagnéticos $\\chi_m \\gg 1$).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-07",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Consigna 5, 0.5 pt)",
+    "question_md": "Se aumenta el radio de una espira circular por $4$. ¿Por cuánto hay que multiplicar la corriente que circula por ella para que produzca el mismo campo magnético en su centro?",
+    "options": [
+      {"letra": "a", "texto": "Por 2"},
+      {"letra": "b", "texto": "Por 4"},
+      {"letra": "c", "texto": "Por 16"},
+      {"letra": "d", "texto": "Es indiferente, porque el campo en el centro es nulo"}
+    ],
+    "correct": ["b"],
+    "correct_text": "b",
+    "justification": "El campo en el centro de una espira es $B = \\frac{\\mu_0 I}{2R}$; si $R$ se cuadruplica, la corriente $I$ también debe multiplicarse por $4$ para mantener $B$ constante.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-08",
+    "ut": 6,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Consigna 7, 0.5 pt)",
+    "question_md": "La circulación del campo magnético $\\oint \\vec{B}\\cdot d\\vec{l}$ a lo largo de una circunferencia interior de radio $r_m$ dentro del núcleo de un toroide de $N$ vueltas por el que circula una corriente $I$ vale:",
+    "options": [
+      {"letra": "a", "texto": "$0$"},
+      {"letra": "b", "texto": "$\\mu_0 I / r_m$"},
+      {"letra": "c", "texto": "$\\mu_0 I^2 / (2\\pi r_m)$"},
+      {"letra": "d", "texto": "$\\mu_0 N I$"},
+      {"letra": "e", "texto": "$\\mu_0 I / (2\\pi r_m)$"}
+    ],
+    "correct": ["d"],
+    "correct_text": "d",
+    "justification": "Por la Ley de Ampère, $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}$; como la circunferencia de radio $r_m$ dentro del núcleo enlaza las $N$ espiras, la corriente encerrada es $N I$ y la circulación vale $\\mu_0 N I$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-09",
+    "ut": 5,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`Recu 2do Parcial 2025 Tema 1` (Consigna 8, 0.5 pt)",
+    "question_md": "El ciclotrón es un dispositivo utilizado para:",
+    "options": [
+      {"letra": "a", "texto": "Contar ciclos"},
+      {"letra": "b", "texto": "Encontrar la relación carga/masa de diferentes partículas"},
+      {"letra": "c", "texto": "Acelerar partículas"},
+      {"letra": "d", "texto": "Detectar y medir campos magnéticos"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "El ciclotrón acelera partículas cargadas mediante un campo eléctrico alterno sincronizado en las brechas entre dos \"des\" inmersas en un campo magnético uniforme.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-10",
+    "ut": 9,
+    "bloque": "1. Electricidad",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 Curso Intensivo Tema 1` (Consigna 3, 0.5 pt)",
+    "question_md": "Cuando un inductor particular se conecta a una fuente fem que varía sinusoidalmente, con amplitud constante y frecuencia de $60\\text{ Hz}$, la corriente eficaz es $3{,}00\\text{ A}$. ¿Cuál es la corriente eficaz si la frecuencia de la fuente se duplica?",
+    "options": [
+      {"letra": "a", "texto": "12,0 A"},
+      {"letra": "b", "texto": "6,00 A"},
+      {"letra": "c", "texto": "4,24 A"},
+      {"letra": "d", "texto": "3,00 A"},
+      {"letra": "e", "texto": "1,50 A"}
+    ],
+    "correct": ["e"],
+    "correct_text": "e",
+    "justification": "La reactancia inductiva es $X_L = 2\\pi f L$; al duplicar la frecuencia $f$, $X_L$ se duplica y a voltaje constante la corriente $I_{\\text{ef}} = V_{\\text{ef}}/X_L$ cae a la mitad ($1{,}50\\text{ A}$).",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-11",
+    "ut": 10,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 Curso Intensivo Tema 1` (Consigna 8, 0.5 pt)",
+    "question_md": "En muchas cocinas se utilizan hornos de microondas para preparar los alimentos. La frecuencia de las microondas es del orden de $10^{10}\\text{ Hz}$. La longitud de onda de estas microondas es del orden de:",
+    "options": [
+      {"letra": "a", "texto": "kilómetros"},
+      {"letra": "b", "texto": "metros"},
+      {"letra": "c", "texto": "centímetros"},
+      {"letra": "d", "texto": "micras"},
+      {"letra": "e", "texto": "nanómetros"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Usando $\\lambda = c/f = (3\\times 10^8\\text{ m/s})/(10^{10}\\text{ Hz}) = 3\\times 10^{-2}\\text{ m} = 3\\text{ cm}$, del orden de los centímetros.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-12",
+    "ut": 10,
+    "bloque": "2. Magnetismo",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 IQ` (Consigna 4, 0.5 pt)",
+    "question_md": "De la Ley de Gauss en el vacío para una onda electromagnética plana se puede deducir:",
+    "options": [
+      {"letra": "a", "texto": "La perpendicularidad entre el campo E y B"},
+      {"letra": "b", "texto": "El paralelismo entre B y k"},
+      {"letra": "c", "texto": "La perpendicularidad entre E y la dirección de propagación de la onda"},
+      {"letra": "d", "texto": "La perpendicularidad entre E y el vector de Poynting"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Al aplicar $\\nabla\\cdot\\vec{E} = 0$ a una onda plana $\\vec{E}_0 e^{i(\\vec{k}\\cdot\\vec{r}-\\omega t)}$, resulta $\\vec{k}\\cdot\\vec{E} = 0$, es decir, $\\vec{E}$ es perpendicular a la dirección de propagación $\\vec{k}$.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-13",
+    "ut": 13,
+    "bloque": "3. Óptica",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 IQ` (Consigna 5, 0.5 pt)",
+    "question_md": "En una lámina de Polaroid, la dirección de transmisión máxima en relación con las cadenas largas de hidrocarburos es:",
+    "options": [
+      {"letra": "a", "texto": "Paralela"},
+      {"letra": "b", "texto": "45 grados"},
+      {"letra": "c", "texto": "Perpendicular"},
+      {"letra": "d", "texto": "30 grados"},
+      {"letra": "e", "texto": "60 grados"}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Las cadenas largas de hidrocarburos absorben la componente del campo eléctrico paralela a ellas, por lo que el eje de transmisión máxima es perpendicular a las cadenas.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-14",
+    "ut": 12,
+    "bloque": "3. Óptica",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 IQ` (Consigna 8, 0.5 pt)",
+    "question_md": "En un experimento de doble rendija real, las franjas brillantes no presentan la misma intensidad en toda la pantalla, sino que atenúan su brillo al alejarse del centro. Esta variación se debe principalmente a:",
+    "options": [
+      {"letra": "a", "texto": "La diferencia de fase inicial entre las dos fuentes coherentes generadas por las rendijas."},
+      {"letra": "b", "texto": "La variación de la longitud de onda de la luz al propagarse desde las rendijas hasta la pantalla."},
+      {"letra": "c", "texto": "La modulación del patrón de interferencia por el patrón de difracción producido por cada rendija individual, que atenúa las franjas lejanas del máximo central."},
+      {"letra": "d", "texto": "El hecho de que las franjas brillantes alternan entre polarización lineal y circular al alejarse del centro."}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "En rendijas de ancho finito $a$, la intensidad total es $I = I_0\\cos^2(\\phi/2)\\left[\\frac{\\sin(\\beta/2)}{\\beta/2}\\right]^2$: el factor de interferencia queda modulado por la envolvente de difracción de una rendija.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-15",
+    "ut": 13,
+    "bloque": "3. Óptica",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 ISI A` (Consigna 4, 0.5 pt)",
+    "question_md": "Tenemos dos polarizadores cruzados (ejes a $90^\\circ$, primero vertical y luego horizontal). Si agregamos un tercer polarizador **después** del polarizador horizontal, con su eje a $45^\\circ$ respecto de este último, siendo $I_0$ la luz no polarizada incidente antes del vertical, ¿cuánta luz pasaría a través del polarizador de $45^\\circ$?",
+    "options": [
+      {"letra": "a", "texto": "$\\frac{1}{4} I_0$"},
+      {"letra": "b", "texto": "$\\frac{1}{2} I_0$"},
+      {"letra": "c", "texto": "$\\frac{1}{8} I_0$"},
+      {"letra": "d", "texto": "Cero"},
+      {"letra": "e", "texto": "Ninguna de las opciones"}
+    ],
+    "correct": ["d"],
+    "correct_text": "d",
+    "justification": "Como el tercer polarizador se coloca **después** de los dos cruzados a $90^\\circ$ (no en el medio), tras el segundo filtro la intensidad transmitida ya es $0$, y por lo tanto no pasa luz por el tercero.",
+    "nota_moodle": null,
+    "images": []
+  },
+  {
+    "id": "MC-2025-16",
+    "ut": 11,
+    "bloque": "3. Óptica",
+    "origin": "modelos",
+    "source": "`3er Parcial 2025 ISI A` (Consigna 5, 0.5 pt)",
+    "question_md": "Luz solar incide perpendicularmente sobre una doble rendija de $3\\text{ mm}$ de ancho separadas entre sí una distancia de $12\\text{ mm}$. Si se coloca una pantalla a $1\\text{ m}$ de distancia y considerando que a la misma solo llega la luz proveniente de las dos rendijas, se podrá observar sobre esta pantalla:",
+    "options": [
+      {"letra": "a", "texto": "Un patrón de difracción."},
+      {"letra": "b", "texto": "Un patrón de interferencia."},
+      {"letra": "c", "texto": "Dos puntos brillantes."},
+      {"letra": "d", "texto": "Un patrón de interferencia superpuesto al de difracción."},
+      {"letra": "e", "texto": "Ninguna de las opciones."}
+    ],
+    "correct": ["c"],
+    "correct_text": "c",
+    "justification": "Aberturas de $3\\text{ mm}$ separadas $12\\text{ mm}$ son miles de veces mayores que $\\lambda$ y la luz solar es policromática e incoherente, por lo que rige la óptica geométrica y solo se ven dos manchas/puntos brillantes.",
+    "nota_moodle": null,
+    "images": []
+  }
+]
